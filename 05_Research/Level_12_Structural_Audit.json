@@ -1,0 +1,870 @@
+{
+  "date": "2026-10-17",
+  "sourcePath": "C:/Users/jakka/.codex/visualizations/2026/10/17/01a14a9a-38a9-7962-9433-e5eb1aac2715/bloom-bounce-level-12.html",
+  "sourceSha256": "f5c50d348395012790cd66944fb43e5f611bf6c0a09577d2d280e97be4d19679",
+  "scope": "Exhaustive paths using raw step; the UI stops earlier when resolved detects an unwinnable state. No human difficulty rating is inferred from counts alone.",
+  "board": {
+    "id": "level12-concept",
+    "name": "The shared crossing",
+    "charm": "Crossing blossom",
+    "size": 5,
+    "buds": [
+      {
+        "id": "A",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "id": "B",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "id": "C",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "id": "D",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "id": "E",
+        "x": 0,
+        "y": 4
+      },
+      {
+        "id": "F",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "id": "G",
+        "x": 1,
+        "y": 2
+      }
+    ],
+    "ponds": [
+      {
+        "x": 4,
+        "y": 3
+      }
+    ],
+    "rocks": [
+      {
+        "x": 1,
+        "y": 4
+      }
+    ],
+    "pets": [
+      {
+        "id": "Pip",
+        "x": 1,
+        "y": 3,
+        "home": {
+          "x": 0,
+          "y": 1
+        }
+      },
+      {
+        "id": "Nori",
+        "x": 3,
+        "y": 3,
+        "home": {
+          "x": 2,
+          "y": 0
+        }
+      }
+    ],
+    "intro": "Bring Pip and Nori home. A pushes both: choose when to bloom it.",
+    "hints": {
+      "B": "B moves Nori up, away from the pond beside A.",
+      "C": "C pushes Nori left, into position above A.",
+      "A": "A now pushes Pip left and Nori up safely.",
+      "D": "D pushes Nori up into Nori’s home.",
+      "E": "E pushes Pip up. Keep F unused for the final push.",
+      "F": "F pushes Pip up into Pip’s home."
+    }
+  },
+  "uniqueNonterminalStates": 28,
+  "uniqueStateTransitions": 55,
+  "terrainSwapEquivalentTransitions": 55,
+  "terrainSwapMeaning": "Swap every pond and rock. Positions, consumed buds, saved creatures, win/fail outcomes and failed landing locations stay identical; explanation wording is excluded.",
+  "winningSequences": [
+    [
+      "B",
+      "C",
+      "A",
+      "D",
+      "E",
+      "F"
+    ],
+    [
+      "B",
+      "C",
+      "A",
+      "E",
+      "D",
+      "F"
+    ],
+    [
+      "B",
+      "C",
+      "A",
+      "E",
+      "F",
+      "D"
+    ]
+  ],
+  "shortestSolution": 6,
+  "longestSolution": 6,
+  "viableStates": [
+    {
+      "exampleHistory": [],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "A",
+          "immediateFailure": true,
+          "winnable": false
+        },
+        {
+          "id": "B",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "A",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "C",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "A",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C",
+        "A"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "E",
+          "immediateFailure": false,
+          "winnable": true
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "E",
+          "immediateFailure": false,
+          "winnable": true
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C",
+        "A",
+        "D",
+        "E"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C",
+        "A",
+        "E"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C",
+        "A",
+        "E",
+        "F"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": true
+        }
+      ]
+    }
+  ],
+  "allStates": [
+    {
+      "exampleHistory": [],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "A",
+          "immediateFailure": true,
+          "winnable": false
+        },
+        {
+          "id": "B",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "A",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "C",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "A"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "C",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "E",
+          "immediateFailure": false,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "A",
+        "C"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "E",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "G",
+          "immediateFailure": false,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "A",
+        "C",
+        "E"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "A",
+        "C",
+        "E",
+        "F"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "G",
+          "immediateFailure": false,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "A",
+        "C",
+        "E",
+        "F",
+        "G"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "D",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "A",
+        "C",
+        "G"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "D",
+          "immediateFailure": true,
+          "winnable": false
+        },
+        {
+          "id": "E",
+          "immediateFailure": false,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "A",
+        "C",
+        "G",
+        "E"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "D",
+          "immediateFailure": true,
+          "winnable": false
+        },
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "A",
+        "D"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "E",
+          "immediateFailure": false,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "A",
+        "D",
+        "E"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "A",
+        "D",
+        "E",
+        "F"
+      ],
+      "winnable": false,
+      "choices": []
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "A",
+        "E"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "C",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "A",
+        "E",
+        "F"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "C",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "A",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C",
+        "A"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "E",
+          "immediateFailure": false,
+          "winnable": true
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "E",
+          "immediateFailure": false,
+          "winnable": true
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C",
+        "A",
+        "D",
+        "E"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C",
+        "A",
+        "E"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": true
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C",
+        "A",
+        "E",
+        "F"
+      ],
+      "winnable": true,
+      "choices": [
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": true
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C",
+        "F"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "G",
+          "immediateFailure": false,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "C",
+        "F",
+        "G"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "D",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "D"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "A",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "F",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "G",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "D",
+        "F"
+      ],
+      "winnable": false,
+      "choices": []
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "F"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "C",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "B",
+        "F",
+        "D"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "A",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "F"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "B",
+          "immediateFailure": false,
+          "winnable": false
+        },
+        {
+          "id": "D",
+          "immediateFailure": false,
+          "winnable": false
+        }
+      ]
+    },
+    {
+      "exampleHistory": [
+        "F",
+        "D"
+      ],
+      "winnable": false,
+      "choices": [
+        {
+          "id": "A",
+          "immediateFailure": true,
+          "winnable": false
+        },
+        {
+          "id": "B",
+          "immediateFailure": true,
+          "winnable": false
+        }
+      ]
+    }
+  ]
+}

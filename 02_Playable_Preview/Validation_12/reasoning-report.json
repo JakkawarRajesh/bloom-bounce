@@ -1,0 +1,279 @@
+{
+  "checkedOn": "2026-10-26",
+  "passed": true,
+  "rulesVersion": 5,
+  "puzzleRevision": 4,
+  "definition": "Minimum decision states over every winning route: a winning action and a physically safe losing alternative. Delayed alternatives admit a further safe action. Counts do not measure human difficulty.",
+  "criteria": {
+    "minimumDecisions": 2,
+    "minimumDelayedDecisions": 1
+  },
+  "levels": [
+    {
+      "number": 1,
+      "before": {
+        "minDecisions": 0,
+        "minDelayed": 0,
+        "maxTrapDepth": 0
+      },
+      "after": {
+        "minDecisions": 3,
+        "minDelayed": 3,
+        "maxTrapDepth": 3
+      },
+      "waterLinks": [],
+      "currents": []
+    },
+    {
+      "number": 2,
+      "before": {
+        "minDecisions": 1,
+        "minDelayed": 0,
+        "maxTrapDepth": 1
+      },
+      "after": {
+        "minDecisions": 4,
+        "minDelayed": 4,
+        "maxTrapDepth": 3
+      },
+      "waterLinks": [
+        {
+          "bud": "D",
+          "solutionsWithout": 0
+        }
+      ],
+      "currents": []
+    },
+    {
+      "number": 3,
+      "before": {
+        "minDecisions": 0,
+        "minDelayed": 0,
+        "maxTrapDepth": 0
+      },
+      "after": {
+        "minDecisions": 4,
+        "minDelayed": 4,
+        "maxTrapDepth": 4
+      },
+      "waterLinks": [
+        {
+          "bud": "B",
+          "solutionsWithout": 0
+        }
+      ],
+      "currents": []
+    },
+    {
+      "number": 4,
+      "before": {
+        "minDecisions": 3,
+        "minDelayed": 2,
+        "maxTrapDepth": 3
+      },
+      "after": {
+        "minDecisions": 3,
+        "minDelayed": 2,
+        "maxTrapDepth": 3
+      },
+      "waterLinks": [
+        {
+          "bud": "A",
+          "solutionsWithout": 0
+        }
+      ],
+      "currents": []
+    },
+    {
+      "number": 5,
+      "before": {
+        "minDecisions": 3,
+        "minDelayed": 3,
+        "maxTrapDepth": 5
+      },
+      "after": {
+        "minDecisions": 2,
+        "minDelayed": 2,
+        "maxTrapDepth": 4
+      },
+      "waterLinks": [
+        {
+          "bud": "C",
+          "solutionsWithout": 0
+        }
+      ],
+      "currents": []
+    },
+    {
+      "number": 6,
+      "before": {
+        "minDecisions": 3,
+        "minDelayed": 3,
+        "maxTrapDepth": 3
+      },
+      "after": {
+        "minDecisions": 3,
+        "minDelayed": 3,
+        "maxTrapDepth": 3
+      },
+      "waterLinks": [
+        {
+          "bud": "E",
+          "solutionsWithout": 0
+        }
+      ],
+      "currents": []
+    },
+    {
+      "number": 7,
+      "before": {
+        "minDecisions": 2,
+        "minDelayed": 1,
+        "maxTrapDepth": 3
+      },
+      "after": {
+        "minDecisions": 5,
+        "minDelayed": 5,
+        "maxTrapDepth": 6
+      },
+      "waterLinks": [
+        {
+          "bud": "B",
+          "solutionsWithout": 0
+        }
+      ],
+      "currents": []
+    },
+    {
+      "number": 8,
+      "before": {
+        "minDecisions": 4,
+        "minDelayed": 3,
+        "maxTrapDepth": 5
+      },
+      "after": {
+        "minDecisions": 4,
+        "minDelayed": 3,
+        "maxTrapDepth": 5
+      },
+      "waterLinks": [
+        {
+          "bud": "B",
+          "solutionsWithout": 0
+        }
+      ],
+      "currents": []
+    },
+    {
+      "number": 9,
+      "before": {
+        "minDecisions": 2,
+        "minDelayed": 2,
+        "maxTrapDepth": 4
+      },
+      "after": {
+        "minDecisions": 4,
+        "minDelayed": 2,
+        "maxTrapDepth": 4
+      },
+      "waterLinks": [
+        {
+          "bud": "A",
+          "solutionsWithout": 0
+        },
+        {
+          "bud": "H",
+          "solutionsWithout": 0
+        }
+      ],
+      "currents": []
+    },
+    {
+      "number": 10,
+      "before": {
+        "minDecisions": 2,
+        "minDelayed": 2,
+        "maxTrapDepth": 4
+      },
+      "after": {
+        "minDecisions": 3,
+        "minDelayed": 3,
+        "maxTrapDepth": 5
+      },
+      "waterLinks": [
+        {
+          "bud": "A",
+          "solutionsWithout": 0
+        }
+      ],
+      "currents": [
+        {
+          "x": 3,
+          "y": 1,
+          "solutionsWithout": 0
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "before": {
+        "minDecisions": 5,
+        "minDelayed": 3,
+        "maxTrapDepth": 6
+      },
+      "after": {
+        "minDecisions": 3,
+        "minDelayed": 3,
+        "maxTrapDepth": 5
+      },
+      "waterLinks": [
+        {
+          "bud": "E",
+          "solutionsWithout": 0
+        },
+        {
+          "bud": "D",
+          "solutionsWithout": 0
+        }
+      ],
+      "currents": [
+        {
+          "x": 1,
+          "y": 2,
+          "solutionsWithout": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "solutionsWithout": 3
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "before": {
+        "minDecisions": 5,
+        "minDelayed": 4,
+        "maxTrapDepth": 6
+      },
+      "after": {
+        "minDecisions": 7,
+        "minDelayed": 6,
+        "maxTrapDepth": 8
+      },
+      "waterLinks": [
+        {
+          "bud": "C",
+          "solutionsWithout": 0
+        }
+      ],
+      "currents": [
+        {
+          "x": 3,
+          "y": 1,
+          "solutionsWithout": 0
+        }
+      ]
+    }
+  ]
+}

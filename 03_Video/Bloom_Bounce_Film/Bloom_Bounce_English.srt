@@ -1,0 +1,87 @@
+1
+00:00:00,800 --> 00:00:10,498
+Meet Pip. This little creature wants to get home. In Bloom Bounce, you choose which flowers to open, and use their gentle pushes to guide Pip to the door.
+
+2
+00:00:15,000 --> 00:00:22,276
+Here is your only move. Tap a flower bud. It blooms, and pushes a creature immediately beside it one square away.
+
+3
+00:00:25,000 --> 00:00:34,042
+A bud on the left pushes Pip right. A bud below pushes Pip up. Only the four touching sides count. A diagonal creature does not move.
+
+4
+00:00:37,000 --> 00:00:45,806
+Each bud works once. After it opens, the flower stays on that square and blocks it. You cannot land on a grown flower, or another creature.
+
+5
+00:00:47,000 --> 00:00:56,883
+Pip can stand on an unopened bud, but you cannot tap it while Pip is there. A distant bud still gets used up. There is no timer, so look before you tap.
+
+6
+00:00:59,000 --> 00:01:05,131
+Now, a complete level. Pip starts here. Home is at the top right, and the pond is directly above Pip.
+
+7
+00:01:07,000 --> 00:01:15,340
+First, tap A. It is on Pip's left, so it pushes Pip right. Notice the flower left behind. A is now used, and cannot push again.
+
+8
+00:01:19,000 --> 00:01:28,192
+Next, tap B. It is now directly below Pip. Pip bounces up one square, away from the pond. We have kept C unopened for the final push.
+
+9
+00:01:31,000 --> 00:01:38,437
+Finally, tap C. Pip is above it now, so the push goes up, straight into home. Three planned taps. One happy creature.
+
+10
+00:01:41,000 --> 00:01:49,290
+Let's rewind and try a mistake. Tap D first, and Pip goes up into the pond. The game shows the exact push that went wrong.
+
+11
+00:01:51,000 --> 00:02:00,620
+Undo brings back Pip and the bud. Here is a different mistake: tapping B before Pip is beside it wastes that flower. Now the route cannot be finished.
+
+12
+00:02:01,500 --> 00:02:09,420
+Undo one move, or retry the same board for free. Falling into water, leaving the board, or a blocked landing also gives a clear reason to retry.
+
+13
+00:02:11,000 --> 00:02:20,782
+Later, two creatures share the garden. This is where the planning grows. Tap the middle bud too soon, and Pip reaches home, but Nori gets pushed into the pond.
+
+14
+00:02:24,000 --> 00:02:31,818
+So move Nori first. Tap B, below Nori, to push Nori up. Pip stays still, because Pip is not beside that bud.
+
+15
+00:02:35,000 --> 00:02:43,194
+Then tap C, to Nori's right. That pushes Nori left, directly above the middle bud. Both creatures are now in safe positions.
+
+16
+00:02:45,000 --> 00:02:51,720
+Now tap A. Both creatures move at the same time, away from the flower. Two homes. One beautiful finish.
+
+17
+00:02:53,000 --> 00:03:05,420
+Every newly completed board earns a permanent garden charm. This first one remembers Pip's rescue. It stays in your collection, even when you retry. Repeating a board does not duplicate its charm.
+
+18
+00:03:06,000 --> 00:03:18,058
+Place your charms in a tiny living garden. Complete a themed set to unlock a new garden setting. The collection gives each solved puzzle a lasting reward, beyond a score on a screen.
+
+19
+00:03:21,000 --> 00:03:31,849
+Levels grow from one creature to several, with ponds, stones, and shared buds. The basic move never changes. The challenge is finding a safe order for everyone.
+
+20
+00:03:33,000 --> 00:03:42,720
+A daily garden gives friends the same puzzle. Share your finished garden or challenge a friend. Main levels have no countdown, and retrying never costs a life.
+
+21
+00:03:44,000 --> 00:03:54,920
+The proposed business model is optional decoration packs and rewarded hints. Basic undo and retry stay free. The goal is to make the puzzle satisfying before asking players to buy anything.
+
+22
+00:03:56,000 --> 00:04:03,930
+That is Bloom Bounce. Think about the order. Tap a bud. Watch the bounce. Bring everyone home, and keep a little piece of the garden.

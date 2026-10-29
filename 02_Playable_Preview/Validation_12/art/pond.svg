@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<style>:root{color-scheme:light dark;--rim:light-dark(#adc394,#708968);--edge:light-dark(#68afa8,#8abeb1);--deep:light-dark(#78c8c6,#3c858e);--water:light-dark(#98dcd5,#569fa4);--light:light-dark(#d9f4df,#a1d6ca);--reed:light-dark(#759657,#a5bd7d)}</style>
+<path d="M13 38C18 15 42 13 59 15C83 7 108 23 109 46C118 65 108 99 87 105C67 112 39 106 25 106C5 99 4 73 10 56Z" fill="var(--rim)"/>
+<path d="M17 39C21 21 43 18 60 20C80 13 102 27 103 47C111 65 102 94 84 99C66 106 40 100 27 100C12 93 10 73 16 57Z" fill="var(--deep)" stroke="var(--edge)" stroke-width="2"/>
+<path d="M18 43C23 24 45 22 62 24C83 20 98 31 99 48C104 64 95 83 81 88C61 94 41 88 26 89C15 79 15 59 18 43Z" fill="var(--water)"/>
+<path d="M30 39Q43 32 58 37M68 76Q80 80 91 73M23 64Q33 58 42 63" fill="none" stroke="var(--light)" stroke-width="3.5" stroke-linecap="round"/>
+<ellipse cx="72" cy="33" rx="8" ry="3" fill="var(--light)" opacity=".65"/>
+<path d="M11 89L8 75M12 89L17 79M96 24L101 15M97 23L94 13" fill="none" stroke="var(--reed)" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="26" cy="104" rx="6" ry="3" fill="var(--rim)"/><ellipse cx="95" cy="102" rx="4" ry="3" fill="var(--rim)"/>
+</svg>

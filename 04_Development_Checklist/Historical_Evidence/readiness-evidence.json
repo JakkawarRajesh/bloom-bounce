@@ -1,0 +1,334 @@
+{
+  "auditDate": "2026-10-15",
+  "sourceSha256": "479b3b0f80b1e23487e6b289dc1a7b6c3478e4ab55cbbbe231f742811fbc558b",
+  "checks": [
+    {
+      "name": "Orthogonal pushes are exactly one square",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Diagonal and distant buds do not move pets but are spent",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Unknown, occupied and already-used buds have no effect",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Unopened buds are legal landing squares",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Pond landing fails",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Out-of-bounds landing fails",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Stone landing fails",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Grown flower landing fails",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Stationary active creature blocks a landing",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Four adjacent creatures move simultaneously",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Saved creatures are no longer pushed",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Only the matching home rescues a creature",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Win requires all creatures safe; moves stop after terminal states",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Transitions do not mutate board or prior state",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "beginner reachable transitions agree with independent physical oracle",
+      "status": "pass",
+      "detail": {
+        "comparisons": 64,
+        "scope": "Saved counts on failed turns audited separately"
+      }
+    },
+    {
+      "name": "duo reachable transitions agree with independent physical oracle",
+      "status": "pass",
+      "detail": {
+        "comparisons": 33,
+        "scope": "Saved counts on failed turns audited separately"
+      }
+    },
+    {
+      "name": "Demo undo restores prior moves, used buds and failure state",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Demo reward survives undo and retry within the session",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Demo restores reward and board when host supplies widgetState",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "Demo hint after A explains why B is useful",
+      "status": "pass",
+      "detail": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "name": "Saved count on a failed simultaneous move depends on pet array order",
+      "forwardSaved": [
+        "Pip"
+      ],
+      "reverseSaved": [],
+      "forwardOutcome": "failed",
+      "reverseOutcome": "failed"
+    },
+    {
+      "id": "F02",
+      "name": "Saved pets remain in the model but their tiles stop blocking",
+      "outcome": "playing",
+      "petPositions": [
+        {
+          "id": "P",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "id": "Q",
+          "x": 0,
+          "y": 2
+        }
+      ],
+      "saved": [
+        "P"
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "A creature initially at home is not initially saved",
+      "state": {
+        "pets": [
+          {
+            "id": "P",
+            "x": 0,
+            "y": 0,
+            "home": {
+              "x": 0,
+              "y": 0
+            },
+            "color": "#FFC45B"
+          }
+        ],
+        "used": [],
+        "saved": [],
+        "outcome": "playing",
+        "reason": ""
+      }
+    },
+    {
+      "id": "F04",
+      "name": "Duplicate bud IDs are accepted and share one used flag",
+      "budIds": [
+        "A",
+        "A"
+      ],
+      "used": [
+        "A"
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "Fresh launch without host state has no persistent reward",
+      "collection": "Collection: no garden charm yet"
+    },
+    {
+      "id": "F06",
+      "name": "Demo detects dead ends but film rule engine leaves them playing",
+      "tap": "B",
+      "demo": "failed",
+      "film": "playing",
+      "remainingSolutions": 0
+    },
+    {
+      "id": "F07",
+      "name": "Malformed host save is accepted without semantic validation",
+      "movesDisplayed": "-5 taps",
+      "statusDisplayed": "Malformed save accepted"
+    }
+  ],
+  "levels": [
+    {
+      "name": "beginner",
+      "states": 16,
+      "edges": 18,
+      "playing": 12,
+      "won": 2,
+      "failed": 2,
+      "deadPlaying": 7,
+      "solutions": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        [
+          "A",
+          "D",
+          "B",
+          "C"
+        ]
+      ],
+      "shortest": 3,
+      "shortestSolutions": [
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "deadRoutes": [
+        [
+          "B"
+        ],
+        [
+          "C"
+        ],
+        [
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "C",
+          "D"
+        ]
+      ]
+    },
+    {
+      "name": "duo",
+      "states": 11,
+      "edges": 10,
+      "playing": 8,
+      "won": 1,
+      "failed": 2,
+      "deadPlaying": 5,
+      "solutions": [
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      "shortest": 3,
+      "shortestSolutions": [
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      "deadRoutes": [
+        [
+          "C"
+        ],
+        [
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "solver": [
+    {
+      "buds": 4,
+      "solutionCount": 0,
+      "elapsedMs": 0.15,
+      "recursiveStatesForThisFixture": 65,
+      "uniqueUsedSubsets": 16
+    },
+    {
+      "buds": 6,
+      "solutionCount": 0,
+      "elapsedMs": 7.43,
+      "recursiveStatesForThisFixture": 1957,
+      "uniqueUsedSubsets": 64
+    },
+    {
+      "buds": 8,
+      "solutionCount": 0,
+      "elapsedMs": 167.41,
+      "recursiveStatesForThisFixture": 109601,
+      "uniqueUsedSubsets": 256
+    }
+  ]
+}

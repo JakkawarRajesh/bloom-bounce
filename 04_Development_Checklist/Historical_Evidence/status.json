@@ -1,0 +1,17 @@
+{
+  "stage": "complete",
+  "percent": 100,
+  "output": "C:\\Users\\jakka\\Documents\\Codex\\2026-10-12\\role-goal-act-as-an-expert\\outputs\\Bloom_Bounce_Film\\Bloom_Bounce_Explained.mp4",
+  "sizeBytes": 14734015,
+  "durationSeconds": 246.016,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "qualityChecks": [
+    "Both demonstrated puzzle solutions validated",
+    "Full video and audio decode passed",
+    "Exported opening, reward and closing frames visually checked",
+    "Exported AAC audio has signal and no clipping"
+  ],
+  "updatedAt": "2026-10-14T05:41:10.5637286Z"
+}

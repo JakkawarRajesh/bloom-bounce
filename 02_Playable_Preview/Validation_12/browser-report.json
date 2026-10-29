@@ -1,0 +1,307 @@
+{
+  "checkedOn": "2026-10-26",
+  "puzzleRevision": 4,
+  "passed": true,
+  "browser": "Chromium",
+  "cases": 48,
+  "viewports": [
+    320,
+    736
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "stateWrites": 592,
+  "animationAndFailureUndo": true,
+  "reports": [
+    {
+      "number": 1,
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 2,
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 3,
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 4,
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 5,
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 6,
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 7,
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 8,
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 9,
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 10,
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 11,
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 12,
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 1,
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 2,
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 3,
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 4,
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 5,
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 6,
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 7,
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 8,
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 9,
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 10,
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 11,
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 12,
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 1,
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 2,
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 3,
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 4,
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 5,
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 6,
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 7,
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 8,
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 9,
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 10,
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 11,
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 12,
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "number": 1,
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 2,
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 3,
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 4,
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 5,
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 6,
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 7,
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 8,
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 9,
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 10,
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 11,
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "number": 12,
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    }
+  ]
+}

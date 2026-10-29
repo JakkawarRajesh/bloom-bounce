@@ -1,0 +1,33 @@
+{
+  "checkedOn": "2026-10-26",
+  "puzzleRevision": 4,
+  "passed": true,
+  "rulesVersion": 5,
+  "legacyCharmsPreserved": 12,
+  "resetBoards": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "wrongHomePath": [
+    "D",
+    "K",
+    "G",
+    "E",
+    "F",
+    "C",
+    "B"
+  ],
+  "flowerPushCurrentOrder": true,
+  "delayedArrival": true,
+  "interruptibleUndoRetry": true
+}

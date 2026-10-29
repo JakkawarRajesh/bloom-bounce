@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><defs><linearGradient id="mint" x2=".7" y2="1"><stop stop-color="#BFE3BC"/><stop offset="1" stop-color="#70BAA8"/></linearGradient></defs><rect width="108" height="108" fill="url(#mint)"/><circle cx="48" cy="40" r="37" fill="#FFFBE1" opacity=".17"/><g transform="translate(54 54) scale(1.36) translate(-54 -54)"><g transform="translate(49 54) scale(.49)" fill="none">
+  <ellipse cy="45" rx="40" ry="8" fill="#315B3A" opacity=".15"/>
+  <ellipse cx="-23" cy="36" rx="15" ry="7" fill="#D98947"/><ellipse cx="23" cy="36" rx="15" ry="7" fill="#D98947"/>
+  <path d="M-41 20 Q-55 4 -44 -7 Q-29 -12 -29 9Z M41 20 Q55 4 44 -7 Q29 -12 29 9Z" fill="#FFC45B"/>
+  <path d="M-39 18 Q-49 -15 -26 -35 Q-18 -43 -13 -48 Q-3 -59 5 -43 Q16 -51 26 -40 Q47 -25 43 11 Q42 42 0 42 Q-35 44 -39 18Z" fill="#FFC45B" stroke="#795735" stroke-width="2.5" stroke-linejoin="round"/>
+  <ellipse cx="-16" cy="-22" rx="15" ry="8" fill="#FFF8DE" opacity=".48"/>
+  <ellipse cx="-18" cy="-5" rx="7" ry="10" fill="#263D37"/><ellipse cx="18" cy="-5" rx="7" ry="10" fill="#263D37"/>
+  <circle cx="-20" cy="-9" r="2.3" fill="#FFFDF4"/><circle cx="16" cy="-9" r="2.3" fill="#FFFDF4"/>
+  <path d="M-7 11 Q0 19 7 11" stroke="#263D37" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="10" rx="8" ry="4" fill="#F18089" opacity=".68"/><ellipse cx="30" cy="10" rx="8" ry="4" fill="#F18089" opacity=".68"/>
+
+</g><g transform="translate(74 65)"><path d="M0 4Q-2 10-1 15" fill="none" stroke="#477F4E" stroke-width="2.5" stroke-linecap="round"/><path d="M-1 12Q-9 13-10 6Q-3 5-1 12M-1 11Q5 4 9 6Q8 12-1 12" fill="#5C995B"/><g fill="#F397B7" stroke="#CE708F" stroke-width=".45"><ellipse cx="0" cy="-5.3" rx="4.2" ry="5.2" transform="rotate(0)"/><ellipse cx="0" cy="-5.3" rx="4.2" ry="5.2" transform="rotate(60)"/><ellipse cx="0" cy="-5.3" rx="4.2" ry="5.2" transform="rotate(120)"/><ellipse cx="0" cy="-5.3" rx="4.2" ry="5.2" transform="rotate(180)"/><ellipse cx="0" cy="-5.3" rx="4.2" ry="5.2" transform="rotate(240)"/><ellipse cx="0" cy="-5.3" rx="4.2" ry="5.2" transform="rotate(300)"/></g><circle r="4" fill="#FFDE79"/><ellipse cy="-1" rx="2.5" ry="1.5" fill="#FFF0A9"/></g></g></svg>

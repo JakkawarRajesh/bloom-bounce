@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-18",
+  "passed": true,
+  "browser": "Chromium",
+  "cases": 12,
+  "levels": [1, 5, 12],
+  "viewports": [320, 736],
+  "themes": ["light", "dark"],
+  "stateWrites": 132,
+  "animationAndFailureUndo": true,
+  "imageDecodeChecks": "Every character and home illustration loaded in each case",
+  "visualReview": ["Level 3, light, 736px: both characters and cottages", "Level 12, dark, 320px: occupied buds, names and small-scale art"],
+  "gameplayChanges": false,
+  "stateFormatChanged": false
+}

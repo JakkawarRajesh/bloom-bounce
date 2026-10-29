@@ -1,0 +1,16 @@
+{
+  "checkedOn": "2026-10-26",
+  "puzzleRevision": 4,
+  "passed": true,
+  "rulesVersion": 5,
+  "checks": [
+    "dry tap feedback without spending a turn",
+    "shore bloom watering",
+    "visible droplet and delayed waking",
+    "undo restores dryness",
+    "interrupted ripple cleanup",
+    "lily arrival watering",
+    "lily departure and undo",
+    "pond label separation"
+  ]
+}

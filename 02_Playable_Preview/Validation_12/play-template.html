@@ -1,0 +1,119 @@
+<div id="bloom-validation" class="viz-dotted-background">
+<style>
+#bloom-validation{color-scheme:light dark;padding:12px 0}
+#bloom-validation *{box-sizing:border-box}
+#bloom-validation .garden{--paper:light-dark(#fff9ed,#202d28);--tile:light-dark(#e3eccd,#43583c);--board:light-dark(#c8d8ac,#334730);--ink:light-dark(#253c31,#edf1df);--muted:light-dark(#526653,#c2cfb9);--panel:light-dark(#fffdf5,#2b3b30);--line:light-dark(#cbd8bb,#53684c);--green:light-dark(#385c36,#bed998);--on-green:light-dark(#fffdf2,#213020);--pink:light-dark(#ed9cba,#dd96b0);--pip:light-dark(#f4c960,#dfbd6c);--nori:light-dark(#8bcfc4,#8dc3ba);--face:light-dark(#293b32,#24362d);--water:light-dark(#acd8df,#36626b);--wave:light-dark(#e8fbf7,#c9e7dc);--lily:light-dark(#679644,#9cc878);--stone:light-dark(#788273,#a5b49d);--error:light-dark(#a12640,#ffb4bd);--error-bg:light-dark(#ffe5e0,#503039);max-width:440px;margin:auto;background:var(--paper);color:var(--ink);padding:20px 14px 16px;border-radius:24px;font:15px/1.4 ui-rounded,'Trebuchet MS',system-ui,sans-serif}
+#bloom-validation .mast{padding-right:86px;margin-bottom:16px}
+#bloom-validation .brand{font-size:12px;color:var(--muted);letter-spacing:1px}
+#bloom-validation h2{font:500 25px/1.15 ui-rounded,'Trebuchet MS',system-ui,sans-serif;margin:5px 0 0}
+#bloom-validation .level-row{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:12px}
+#bloom-validation .level-picker{display:grid;gap:5px;margin-bottom:12px;font-size:12px;color:var(--muted)}
+#bloom-validation select{font:inherit;font-size:16px;width:100%;min-width:0;min-height:44px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+#bloom-validation .collection{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#bloom-validation .counter{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+#bloom-validation .board{width:100%;aspect-ratio:1;position:relative;background:var(--board);border-radius:17px;isolation:isolate;margin-bottom:14px}
+#bloom-validation .cell{position:absolute;border-radius:10px;background:var(--tile)}
+#bloom-validation .current{background:var(--water)}
+#bloom-validation .terrain-art{position:absolute;inset:1%;width:98%;height:98%;object-fit:contain;pointer-events:none}
+#bloom-validation .stone .terrain-art{inset:4%;width:92%;height:92%}
+#bloom-validation .pond-label{position:absolute;top:2%;left:6%;right:6%;text-align:center;font-size:11px;line-height:1.2;background:var(--panel);color:var(--ink);border-radius:8px;z-index:5}
+#bloom-validation .lily-art{position:absolute;inset:10%;width:80%;height:80%;opacity:0;scale:.65;transition:opacity .25s,scale .25s;pointer-events:none}
+#bloom-validation .lily .lily-art{opacity:1;scale:1}
+#bloom-validation .pond:after{content:'';position:absolute;inset:12%;border:2px solid var(--wave);border-radius:45%;opacity:0;pointer-events:none}
+#bloom-validation .rippling:after{animation:bb-water-ring .65s ease-out}
+#bloom-validation .water-drop{position:absolute;width:12px;height:12px;border-radius:70% 70% 65% 10%;rotate:-45deg;background:var(--water);border:1px solid var(--green);z-index:7;pointer-events:none;translate:-50% -50%}
+#bloom-validation .bud-state{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:11px;line-height:1.2;color:var(--ink);background:var(--panel);border-radius:6px}
+#bloom-validation .dry .flower{filter:saturate(.35);transform:rotate(-12deg) scale(.88);transform-origin:50% 90%;opacity:.7}
+#bloom-validation .occupied .bud-state{display:none}
+#bloom-validation .watered .flower{animation:bb-wake .45s ease-out}
+@keyframes bb-water-ring{0%{scale:.45;opacity:.9}100%{scale:1.05;opacity:0}}
+@keyframes bb-wake{0%{transform:rotate(-12deg) scale(.88)}65%{transform:rotate(4deg) scale(1.08)}100%{transform:none}}
+#bloom-validation .current .arrow{position:absolute;top:2%;right:4%;width:22px;height:19px;display:grid;place-items:center;background:var(--panel);border-radius:8px;color:var(--ink);font:18px/1 system-ui,sans-serif;z-index:5}
+#bloom-validation .danger{outline:3px solid var(--error);outline-offset:-3px}
+#bloom-validation .home{position:absolute;inset:1% 2% 3%;pointer-events:none}
+#bloom-validation .home-art{position:absolute;left:6%;top:0;width:88%;height:80%;object-fit:contain}
+#bloom-validation .home-label{position:absolute;bottom:0;left:0;right:0;text-align:center;color:var(--ink);font-size:11px;line-height:1.1}
+#bloom-validation .home-saved{position:absolute;right:-2%;top:0;width:18px;height:18px;display:grid;place-items:center;background:var(--green);color:var(--on-green);border-radius:50%;font:12px/1 system-ui}
+#bloom-validation button{font:inherit;touch-action:manipulation}
+#bloom-validation .bud{position:absolute;background:transparent;border:0;border-radius:10px;padding:0;color:var(--ink);z-index:2}
+#bloom-validation .bud-label{position:absolute;left:4%;top:4%;width:19px;height:19px;border-radius:50%;background:var(--panel);font-size:12px;display:grid;place-items:center;z-index:3}
+#bloom-validation .bud.occupied{z-index:5}
+#bloom-validation .bud.occupied .flower{opacity:.15}
+#bloom-validation .flower{position:absolute;inset:14% 19% 9%;pointer-events:none}
+#bloom-validation .stem{position:absolute;left:46%;top:33%;bottom:4%;width:8%;border-radius:6px;background:var(--lily)}
+#bloom-validation .leaf{position:absolute;left:10%;top:56%;width:40%;height:25%;border-radius:0 90% 0 90%;background:var(--lily)}
+#bloom-validation .leaf-right{left:51%;top:48%;width:36%;height:23%;border-radius:90% 0 90% 0}
+#bloom-validation .petals{position:absolute;left:50%;top:28%;width:65%;height:54%;translate:-50% -50%;scale:.8 1;transition:scale .48s cubic-bezier(.2,.8,.25,1)}
+#bloom-validation .petal{position:absolute;left:26%;top:20%;width:48%;height:60%;border-radius:50%;background:var(--pink);transform-origin:50% 70%;rotate:calc((var(--p) - 2.5)*2deg);scale:.8 1;transition:rotate .42s cubic-bezier(.22,.8,.2,1.1),scale .42s;transition-delay:calc(var(--p)*18ms)}
+#bloom-validation .petal:nth-child(even){background:color-mix(in srgb,var(--pink) 78%,var(--panel))}
+#bloom-validation .center{position:absolute;left:34%;top:43%;width:34%;height:32%;background:var(--pip);border-radius:50%;scale:0;transition:scale .24s cubic-bezier(.15,.8,.3,1.3) .2s}
+#bloom-validation .calyx{position:absolute;top:42%;left:31%;width:38%;height:12%;background:var(--lily);border-radius:0 0 65% 65%;transition:scale .3s,opacity .3s}
+#bloom-validation .used .petals{scale:1.2}
+#bloom-validation .used .petal{rotate:calc(var(--p)*60deg);scale:1}
+#bloom-validation .used .center{scale:1}
+#bloom-validation .used .calyx{scale:.5;opacity:0}
+#bloom-validation .bloom-wave{position:absolute;inset:10%;border-radius:50%;background:color-mix(in srgb,var(--pink) 30%,transparent);opacity:0;pointer-events:none}
+#bloom-validation .blooming .bloom-wave{animation:bb-bloom-wave .64s ease-out}
+#bloom-validation .blooming .flower{animation:bb-bloom-lift .6s ease-out}
+#bloom-validation .flowing .arrow{animation:bb-current .42s ease-in-out}
+#bloom-validation .arriving .home-art{animation:bb-home .5s ease-out}
+@keyframes bb-bloom-wave{0%{scale:.3;opacity:.65}80%{opacity:.12}100%{scale:1.2;opacity:0}}
+@keyframes bb-bloom-lift{0%{transform:scale(.94)}42%{transform:translateY(-3%) scale(1.06)}100%{transform:none}}
+@keyframes bb-current{0%,100%{scale:1}50%{scale:1.25}}
+@keyframes bb-home{0%,100%{transform:none}45%{transform:translateY(-5%) scale(1.08)}}
+#bloom-validation .bud.hinted{outline:2px dashed var(--green);outline-offset:-3px}
+#bloom-validation .pet{position:absolute;z-index:4;pointer-events:none;aspect-ratio:1;translate:-50% -50%;transition:left .36s ease-in-out,top .36s ease-in-out,opacity .18s}
+#bloom-validation .pet-art{position:absolute;left:4%;top:0;width:92%;height:90%;object-fit:contain}
+#bloom-validation .pet.on-pond .pet-art{top:26%;height:62%}
+#bloom-validation .pet.on-current .pet-art{top:38%;height:50%}
+#bloom-validation .pet-name{position:absolute;left:0;right:0;bottom:-2%;text-align:center;color:var(--ink);font-size:11px;line-height:1.1}
+#bloom-validation .pet.entering .pet-name{visibility:hidden}
+#bloom-validation .saved{opacity:0}
+#bloom-validation .status{background:var(--panel);border-radius:12px;padding:11px 12px;min-height:62px;margin-bottom:10px;font-size:14px}
+#bloom-validation .status.failed{background:var(--error-bg);color:var(--error)}
+#bloom-validation .status.won{background:var(--green);color:var(--on-green)}
+#bloom-validation .next{display:block;width:100%;min-height:46px;border:0;border-radius:12px;padding:11px 10px;background:var(--green);color:var(--on-green);margin-bottom:10px;font-weight:500}
+#bloom-validation .finish{padding:0 4px 12px;color:var(--green);font-size:14px}
+#bloom-validation .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#bloom-validation .action{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:10px 5px;min-height:44px}
+#bloom-validation button:disabled{opacity:.45}
+#bloom-validation .bud:disabled{opacity:1}
+#bloom-validation .meta-row{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#bloom-validation .text-action{background:transparent;border:0;color:var(--muted);padding:9px 2px;min-height:44px;font-size:12px}
+#bloom-validation .taps{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#bloom-validation .legend{display:flex;gap:6px 12px;flex-wrap:wrap;padding:10px 0 0;font-size:12px;color:var(--muted)}
+#bloom-validation .rules{margin-top:7px;padding:10px 12px;background:var(--panel);border-radius:12px;font-size:13px}
+#bloom-validation .rules ul{padding-left:18px;margin:0}
+#bloom-validation .rules li{margin:6px 0}
+#bloom-validation .reward{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;font-size:13px}
+#bloom-validation .charm{width:38px;height:38px;position:relative;flex:none;opacity:.28}
+#bloom-validation .charm.earned{opacity:1}
+#bloom-validation .reward-copy{display:flex;flex-direction:column;gap:2px}
+#bloom-validation .reward-state{color:var(--muted);font-size:12px}
+#bloom-validation [hidden]{display:none!important}
+@media(max-width:350px){#bloom-validation .garden{padding:18px 10px 12px}#bloom-validation h2{font-size:23px}#bloom-validation .cell{border-radius:7px}}
+#bloom-validation.instant *{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){#bloom-validation *,#bloom-validation *:after{transition:none!important;animation:none!important}}
+</style>
+<div class="garden">
+  <div class="mast"><div class="brand">BLOOM BOUNCE</div><h2 data-ui="name"></h2></div>
+  <label class="level-picker">Choose a level<select class="cursor-interaction" data-ui="level-select" aria-label="Choose a level"></select></label>
+  <div class="level-row"><span data-ui="level"></span><span class="collection" data-ui="collection"></span></div>
+  <div class="level-row"><span class="counter" data-ui="counter"></span><span class="collection">Match each named home</span></div>
+  <div class="board" data-ui="board" role="group" aria-label="Garden puzzle"></div>
+  <div class="status" data-ui="status" role="status" aria-live="polite"></div>
+  <button type="button" class="next cursor-interaction" data-ui="next" hidden>Play next level</button>
+  <div class="finish" data-ui="finish" hidden></div>
+  <div class="actions"><button type="button" class="action cursor-interaction" data-ui="undo">Undo</button><button type="button" class="action cursor-interaction" data-ui="hint">Hint</button><button type="button" class="action cursor-interaction" data-ui="retry">Retry</button></div>
+  <div class="meta-row"><button type="button" class="text-action cursor-interaction" data-ui="check">Check route</button><span class="taps" data-ui="taps"></span><button type="button" class="text-action cursor-interaction" data-ui="rules-toggle" aria-expanded="false" aria-controls="bloom-validation-rules">Rules</button></div>
+  <div class="legend" data-ui="legend"></div>
+  <div id="bloom-validation-rules" class="rules" data-ui="rules" hidden></div>
+  <div class="reward"><div class="charm used" data-ui="charm"></div><div class="reward-copy"><span data-ui="reward-name"></span><span class="reward-state" data-ui="reward-state"></span></div></div>
+</div>
+<script>
+/* BB_ENGINE */
+/* BB_SESSION */
+/* BB_DATA */
+/* BB_UI */
+</script>
+</div>

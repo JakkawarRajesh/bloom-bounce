@@ -1,0 +1,29 @@
+{
+  "checkedOn": "2026-10-26",
+  "passed": true,
+  "puzzleRevision": 4,
+  "routeRecovery": true,
+  "occupiedCurrentArrows": true,
+  "records": [
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "passed": true
+    },
+    {
+      "width": 736,
+      "colorScheme": "light",
+      "passed": true
+    },
+    {
+      "width": 736,
+      "colorScheme": "dark",
+      "passed": true
+    }
+  ]
+}

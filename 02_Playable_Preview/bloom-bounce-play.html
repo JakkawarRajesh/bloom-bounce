@@ -1,0 +1,201 @@
+<div id="bloom-bounce-play" class="viz-dotted-background">
+<style>
+#bloom-bounce-play{padding:18px 4px;color-scheme:light dark}
+#bloom-bounce-play *{box-sizing:border-box}
+#bloom-bounce-play .game{--bb-bg:light-dark(#fff8eb,#202b27);--bb-paper:light-dark(#fffdf6,#293831);--bb-ink:light-dark(#274238,#edf3dd);--bb-muted:light-dark(#607266,#b9c7b5);--bb-green:light-dark(#426b47,#bedb9b);--bb-on-green:light-dark(#fffdf4,#203322);--bb-board:light-dark(#cbdca9,#40523b);--bb-cell:light-dark(#e5edcc,#566747);--bb-shadow:light-dark(#9fb783,#2c402b);--bb-flower:light-dark(#ed92ad,#e49bb4);--bb-flower2:light-dark(#ffb3c6,#f5b6ce);--bb-stem:light-dark(#4e8a54,#9abb7c);--bb-pip:light-dark(#ffd16f,#dfb758);--bb-nori:light-dark(#8bd1c1,#74b2a6);--bb-face:light-dark(#3e4730,#253629);--bb-water:light-dark(#9bd9d4,#365f61);--bb-wave:light-dark(#eaffee,#b1dbd0);--bb-error:light-dark(#a62e45,#ffb4bc);--bb-error-bg:light-dark(#ffe7df,#54343a);--bb-line:light-dark(#d9dfc6,#4f624e);--bb-glass:light-dark(#e8f3e2,#374c3d);max-width:460px;margin:auto;padding:22px 18px 18px;border-radius:28px;background:var(--bb-bg);color:var(--bb-ink);font:15px/1.4 ui-rounded,'Trebuchet MS',system-ui,sans-serif;box-shadow:0 8px 28px light-dark(#33442115,#00000025)}
+#bloom-bounce-play .mast{padding-right:78px;margin-bottom:18px}
+#bloom-bounce-play h2{font:500 27px/1.1 ui-rounded,'Trebuchet MS',system-ui,sans-serif;letter-spacing:-.7px;margin:4px 0 5px;color:var(--bb-ink)}
+#bloom-bounce-play .eyebrow{font-size:11px;letter-spacing:1.7px;color:var(--bb-muted)}
+#bloom-bounce-play .sub{font-size:13px;color:var(--bb-muted)}
+#bloom-bounce-play .levelbar{display:flex;gap:12px;align-items:end;justify-content:space-between;margin-bottom:13px}
+#bloom-bounce-play .levelpick{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+#bloom-bounce-play label{font-size:12px;color:var(--bb-muted)}
+#bloom-bounce-play select{font:inherit;color:var(--bb-ink);background:var(--bb-paper);border:1px solid var(--bb-line);border-radius:12px;padding:10px 25px 10px 10px;width:100%;min-height:44px}
+#bloom-bounce-play .tally{white-space:nowrap;padding-bottom:10px;font-size:13px;font-variant-numeric:tabular-nums}
+#bloom-bounce-play .board{position:relative;width:100%;aspect-ratio:1;border-radius:20px;background:var(--bb-board);box-shadow:0 6px 0 var(--bb-shadow);margin-bottom:17px;isolation:isolate}
+#bloom-bounce-play .cell{position:absolute;border-radius:13px;background:var(--bb-cell);box-shadow:0 3px 0 color-mix(in srgb,var(--bb-shadow) 65%,transparent)}
+#bloom-bounce-play .cell.pond{background:var(--bb-water)}
+#bloom-bounce-play .pond:before,#bloom-bounce-play .pond:after{content:'';position:absolute;width:55%;height:15%;left:22%;top:37%;border-top:3px solid var(--bb-wave);border-radius:50%}
+#bloom-bounce-play .pond:after{left:32%;top:56%;width:35%}
+#bloom-bounce-play .stone:before{content:'';position:absolute;inset:20%;background:var(--bb-muted);clip-path:polygon(15% 22%,64% 6%,96% 45%,79% 90%,20% 94%,1% 58%)}
+#bloom-bounce-play .cell.danger{outline:3px solid var(--bb-error);outline-offset:-3px}
+#bloom-bounce-play .home{position:absolute;width:72%;height:70%;left:14%;top:12%;pointer-events:none;color:var(--bb-pip)}
+#bloom-bounce-play .home.nori{color:var(--bb-nori)}
+#bloom-bounce-play .home:before{content:'';position:absolute;inset:27% 18% 13%;background:var(--bb-paper);border-radius:4px 4px 9px 9px;border:1px solid color-mix(in srgb,var(--bb-ink) 30%,transparent)}
+#bloom-bounce-play .roof{position:absolute;inset:1% 1% 50%;background:currentColor;border-radius:70% 70% 20% 20%;border-bottom:2px solid color-mix(in srgb,var(--bb-ink) 20%,transparent)}
+#bloom-bounce-play .door{position:absolute;background:var(--bb-green);width:22%;height:31%;left:39%;top:42%;border-radius:20px 20px 0 0;color:var(--bb-on-green);display:flex;align-items:center;justify-content:center;font-size:12px}
+#bloom-bounce-play .home-label{position:absolute;bottom:-10%;left:-10%;width:120%;text-align:center;font-size:11px;color:var(--bb-ink);white-space:nowrap}
+#bloom-bounce-play button{font:inherit;touch-action:manipulation}
+#bloom-bounce-play .bud{position:absolute;border:0;background:transparent;padding:0;border-radius:14px;z-index:2;color:var(--bb-ink)}
+#bloom-bounce-play .bud.hint{background:color-mix(in srgb,var(--bb-paper) 60%,transparent);outline:2px dashed var(--bb-green);outline-offset:-2px}
+#bloom-bounce-play .bud:disabled{cursor:default}
+#bloom-bounce-play .bud-label{position:absolute;left:7%;top:6%;font-size:12px;font-weight:500;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--bb-paper);color:var(--bb-ink);z-index:3}
+#bloom-bounce-play .flower{position:absolute;inset:12% 20% 8%;pointer-events:none}
+#bloom-bounce-play .stem{position:absolute;left:46%;top:39%;width:9%;height:51%;border-radius:9px;background:var(--bb-stem)}
+#bloom-bounce-play .leaf{position:absolute;width:38%;height:21%;left:12%;top:59%;border-radius:0 90% 0 90%;background:var(--bb-stem);rotate:8deg}
+#bloom-bounce-play .leaf.right{left:49%;top:52%;rotate:-75deg}
+#bloom-bounce-play .petals{position:absolute;left:50%;top:27%;width:63%;height:52%;translate:-50% -50%;scale:.53 1;transition:scale .34s ease}
+#bloom-bounce-play .petal{position:absolute;left:26%;top:19%;width:48%;height:60%;border-radius:50%;background:var(--bb-flower);transform-origin:50% 70%;rotate:0deg;transition:rotate .34s ease,translate .34s ease}
+#bloom-bounce-play .petal:nth-child(even){background:var(--bb-flower2)}
+#bloom-bounce-play .center{position:absolute;left:34%;top:42%;width:34%;height:35%;border-radius:50%;background:var(--bb-pip);scale:0;transition:scale .34s ease}
+#bloom-bounce-play .used .petals{scale:1.25}
+#bloom-bounce-play .used .petal{rotate:calc(var(--p) * 60deg);translate:0 -13%}
+#bloom-bounce-play .used .center{scale:1}
+#bloom-bounce-play .pet{position:absolute;z-index:4;pointer-events:none;transition:left .42s cubic-bezier(.2,.7,.2,1),top .42s cubic-bezier(.2,.7,.2,1),opacity .22s .3s,scale .22s .3s;translate:-50% -50%;color:var(--bb-pip);width:17%;aspect-ratio:1}
+#bloom-bounce-play .pet.nori{color:var(--bb-nori)}
+#bloom-bounce-play .creature{position:absolute;width:76%;height:77%;left:12%;top:6%;border-radius:43% 47% 34% 37%;background:currentColor;box-shadow:inset 0 -4px 0 color-mix(in srgb,var(--bb-ink) 13%,transparent),0 3px 0 color-mix(in srgb,var(--bb-shadow) 70%,transparent)}
+#bloom-bounce-play .creature:before{content:'';position:absolute;width:25%;height:24%;left:21%;top:-8%;background:currentColor;border-radius:80% 20% 0 0;rotate:20deg}
+#bloom-bounce-play .creature:after{content:'';position:absolute;width:29%;height:13%;left:17%;top:14%;background:var(--bb-paper);opacity:.4;border-radius:50%}
+#bloom-bounce-play .eye{position:absolute;width:10%;height:18%;left:28%;top:35%;background:var(--bb-face);border-radius:50%;z-index:1}
+#bloom-bounce-play .eye.r{left:64%}
+#bloom-bounce-play .cheek{position:absolute;width:16%;height:9%;left:13%;top:56%;border-radius:50%;background:var(--bb-flower)}
+#bloom-bounce-play .cheek.r{left:73%}
+#bloom-bounce-play .mouth{position:absolute;left:44%;top:56%;width:15%;height:12%;border:2px solid var(--bb-face);border-top:0;border-radius:0 0 12px 12px}
+#bloom-bounce-play .worried .mouth{rotate:180deg}
+#bloom-bounce-play .pet-name{position:absolute;left:-10%;width:120%;bottom:-9%;font-size:11px;text-align:center;color:var(--bb-ink);font-weight:500}
+#bloom-bounce-play .pet.saved{opacity:0;scale:.3}
+#bloom-bounce-play .pet.hopping .creature{animation:bb-play-hop .42s ease}
+@keyframes bb-play-hop{0%,100%{translate:0 0}50%{translate:0 -10px;rotate:-6deg}}
+#bloom-bounce-play .status{min-height:57px;display:flex;align-items:center;padding:11px 13px;background:var(--bb-paper);border-radius:14px;font-size:14px;margin:0 0 12px}
+#bloom-bounce-play .status.fail{color:var(--bb-error);background:var(--bb-error-bg)}
+#bloom-bounce-play .status.win{color:var(--bb-on-green);background:var(--bb-green)}
+#bloom-bounce-play .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#bloom-bounce-play .action{display:flex;gap:5px;justify-content:center;align-items:center;border:1px solid var(--bb-line);background:var(--bb-paper);color:var(--bb-ink);padding:12px 6px;border-radius:13px;min-height:46px}
+#bloom-bounce-play .action:disabled{opacity:.45}
+#bloom-bounce-play .next{width:100%;margin-top:11px;border:0;border-radius:13px;padding:12px;background:var(--bb-green);color:var(--bb-on-green);min-height:46px}
+#bloom-bounce-play [hidden]{display:none!important}
+#bloom-bounce-play .collection{margin-top:20px;padding-top:15px;border-top:1px solid var(--bb-line)}
+#bloom-bounce-play .collection-heading{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:10px}
+#bloom-bounce-play .charms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#bloom-bounce-play .charm{min-width:0;background:var(--bb-glass);border-radius:17px;padding:9px 3px 7px;text-align:center;font-size:11px}
+#bloom-bounce-play .charm-visual{position:relative;height:43px;width:45px;margin:0 auto 5px;opacity:.28;filter:grayscale(1)}
+#bloom-bounce-play .charm.earned .charm-visual{opacity:1;filter:none}
+#bloom-bounce-play .charm:not(.earned){background:color-mix(in srgb,var(--bb-glass) 45%,var(--bb-bg));color:var(--bb-muted)}
+#bloom-bounce-play .charm .flower{inset:0 8%}
+#bloom-bounce-play .footer{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:12px}
+#bloom-bounce-play .textbutton{padding:9px 2px;background:transparent;color:var(--bb-muted);border:0;min-height:44px;font-size:12px}
+#bloom-bounce-play .rules{padding:10px 12px;border-radius:12px;background:var(--bb-paper);font-size:13px;margin-top:5px}
+#bloom-bounce-play .rules ul{padding-left:18px;margin:0}
+#bloom-bounce-play .rules li{margin:6px 0}
+@media(max-width:370px){#bloom-bounce-play .game{padding:20px 12px 13px;border-radius:22px}#bloom-bounce-play .levelbar{display:block;position:relative}#bloom-bounce-play .levelpick label{padding-right:85px}#bloom-bounce-play .tally{position:absolute;right:0;top:0;padding:0;font-size:12px}#bloom-bounce-play .actions{gap:5px}}
+@media(prefers-reduced-motion:reduce){#bloom-bounce-play .pet,#bloom-bounce-play .petals,#bloom-bounce-play .petal,#bloom-bounce-play .center{transition:none}#bloom-bounce-play .pet.hopping .creature{animation:none}}
+</style>
+<div class="game">
+  <div class="mast"><div class="eyebrow">A LITTLE GARDEN PUZZLE</div><h2>Bloom Bounce</h2><div class="sub">Tap flowers. Bring everyone home.</div></div>
+  <div class="levelbar"><div class="levelpick"><label for="bb-play-level">Choose a garden</label><select id="bb-play-level" class="cursor-interaction"><option value="0">1 · First bloom</option><option value="1">2 · Around the pond</option><option value="2">3 · Clear the path</option><option value="3">4 · Together, safely</option></select></div><div class="tally" data-bb="tally">0 / 1 home</div></div>
+  <div class="board" data-bb="board" role="group" aria-label="Garden puzzle"></div>
+  <div class="status" data-bb="status" role="status" aria-live="polite"></div>
+  <div class="actions">
+    <button type="button" class="action cursor-interaction" data-bb="undo"><i data-lucide="undo-2" aria-hidden="true"></i>Undo</button>
+    <button type="button" class="action cursor-interaction" data-bb="hint"><i data-lucide="lightbulb" aria-hidden="true"></i>Hint</button>
+    <button type="button" class="action cursor-interaction" data-bb="retry"><i data-lucide="rotate-ccw" aria-hidden="true"></i>Retry</button>
+  </div>
+  <button type="button" class="next cursor-interaction" data-bb="next" hidden>Next garden</button>
+  <div class="collection"><div class="collection-heading"><span>Your garden charms</span><span data-bb="collection-count">0 / 4 collected</span></div><div class="charms" data-bb="charms"></div></div>
+  <div class="footer"><button type="button" class="textbutton cursor-interaction" data-bb="rules-toggle" aria-expanded="false" aria-controls="bb-play-rules">How to play</button><span class="sub" data-bb="moves">0 taps · No timer</span></div>
+  <div class="rules" id="bb-play-rules" hidden><ul><li>Tap a bud beside a creature. It pushes one square away.</li><li>One bloom can push several creatures at once.</li><li>Each bud works once. Open flowers block the path.</li><li>A creature may stand on a closed bud, but you cannot tap it then.</li><li>A bud too far away does nothing and stays available.</li><li>Avoid ponds, edges and occupied landing squares.</li><li>Match each creature to its own house. Undo and retry are free; collected charms stay yours.</li></ul></div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('bloom-bounce-play');
+  const el=k=>root.querySelector('[data-bb="'+k+'"]');
+  const picker=root.querySelector('#bb-play-level');
+  const levels=[
+    {id:'first',name:'First bloom',charm:'First bloom',size:4,buds:[{id:'A',x:1,y:2}],ponds:[],rocks:[],pets:[{id:'Pip',x:2,y:2,home:{x:3,y:2}}],intro:'Tap A. The flower pushes Pip one square away, into home.',hints:{A:'A is left of Pip, so it pushes Pip right into home.'}},
+    {id:'pond',name:'Around the pond',charm:'Pond lily',size:4,buds:[{id:'A',x:1,y:2},{id:'B',x:3,y:3},{id:'C',x:3,y:2},{id:'D',x:2,y:3}],ponds:[{x:2,y:1}],rocks:[],pets:[{id:'Pip',x:2,y:2,home:{x:3,y:0}}],intro:'The pond is above Pip. Find a safe way around it.',hints:{A:'A pushes Pip right, away from the pond.',B:'B is below Pip. It pushes Pip up; keep C for later.',C:'Pip is now above C. C pushes Pip up into home.'}},
+    {id:'path',name:'Clear the path',charm:'Helping hand',size:4,buds:[{id:'A',x:0,y:2},{id:'B',x:2,y:3},{id:'C',x:1,y:2}],ponds:[],rocks:[],pets:[{id:'Pip',x:1,y:2,home:{x:3,y:2}},{id:'Nori',x:2,y:2,home:{x:2,y:1}}],intro:'Nori blocks Pip’s landing. Who needs to move first?',hints:{B:'B sends Nori home, clearing Pip’s landing square.',A:'With Nori safe, A can push Pip right.',C:'C is now behind Pip. One more push reaches home.'}},
+    {id:'together',name:'Together, safely',charm:'Better together',size:5,buds:[{id:'A',x:2,y:2},{id:'B',x:3,y:3},{id:'C',x:4,y:1}],ponds:[{x:4,y:2}],rocks:[],pets:[{id:'Pip',x:1,y:2,home:{x:0,y:2}},{id:'Nori',x:3,y:2,home:{x:2,y:0}}],intro:'A can push both friends. Make both landing squares safe.',hints:{B:'Move Nori first: B pushes Nori up, away from the pond.',C:'C moves Nori left, directly above the shared flower A.',A:'Both are lined up. A sends Pip left and Nori up into home.'}}
+  ];
+  const same=(a,b)=>a.x===b.x&&a.y===b.y;
+  const clone=v=>JSON.parse(JSON.stringify(v));
+  const initial=b=>({pets:clone(b.pets),used:[],saved:[],outcome:'playing',reason:'',bad:[]});
+  function usable(b,s,id){const v=b.buds.find(q=>q.id===id);return !!v&&s.outcome==='playing'&&!s.used.includes(id)&&!s.pets.some(p=>!s.saved.includes(p.id)&&same(p,v))&&s.pets.some(p=>!s.saved.includes(p.id)&&Math.abs(p.x-v.x)+Math.abs(p.y-v.y)===1);}
+  function step(b,s,id){
+    if(!usable(b,s,id))return s;
+    const bud=b.buds.find(q=>q.id===id),n=clone(s);n.used.push(id);n.bad=[];
+    n.pets=n.pets.map(p=>s.saved.includes(p.id)||Math.abs(p.x-bud.x)+Math.abs(p.y-bud.y)!==1?p:{...p,x:p.x+(p.x-bud.x),y:p.y+(p.y-bud.y)});
+    for(const p of n.pets.filter(p=>!s.saved.includes(p.id))){
+      let why='';
+      if(p.x<0||p.y<0||p.x>=b.size||p.y>=b.size)why=p.id+' would leave the garden.';
+      else if(b.ponds.some(v=>same(v,p)))why=p.id+' landed in the pond.';
+      else if(b.rocks.some(v=>same(v,p))||b.buds.some(v=>n.used.includes(v.id)&&same(v,p)))why=p.id+' cannot land on a stone or an open flower.';
+      else if(n.pets.some(q=>q.id!==p.id&&!s.saved.includes(q.id)&&same(q,p)))why=p.id+' cannot land on another creature.';
+      if(why)n.bad.push({id:p.id,x:p.x,y:p.y,why});
+    }
+    for(const p of n.pets)if(!s.saved.includes(p.id)&&!n.bad.some(v=>v.id===p.id)&&same(p,p.home))n.saved.push(p.id);
+    n.saved.sort();n.bad.sort((a,b)=>a.id.localeCompare(b.id));
+    n.outcome=n.bad.length?'failed':n.saved.length===b.pets.length?'won':'playing';
+    n.reason=n.bad.map(v=>v.why).join(' ');return n;
+  }
+  function route(b,s,memo=new Map()){
+    if(s.outcome==='won')return [];if(s.outcome==='failed')return null;
+    const k=JSON.stringify([s.pets.map(p=>[p.id,p.x,p.y]).sort(),[...s.used].sort(),[...s.saved].sort()]);
+    if(memo.has(k))return memo.get(k);
+    for(const bud of b.buds){const n=step(b,s,bud.id);if(n===s)continue;const tail=route(b,n,memo);if(tail!==null){const result=[bud.id,...tail];memo.set(k,result);return result;}}
+    memo.set(k,null);return null;
+  }
+  function resolved(b,s){if(s.outcome==='playing'&&route(b,s)===null){s.outcome='failed';s.reason='No route remains with these flowers. Undo your last move.';}return s;}
+  let index=0,sequence=[],earned=[],state=initial(levels[0]),message=levels[0].intro,hintId=null,busy=false,timer=null,revision=0,lastSaved='';
+  const ownSnapshots=new Set();
+  const parts={cells:[],buds:new Map(),pets:new Map(),homes:new Map()};
+  const flower=()=>'<span class="flower"><span class="stem"></span><span class="leaf"></span><span class="leaf right"></span><span class="petals">'+Array.from({length:6},(_,i)=>'<span class="petal" style="--p:'+i+'"></span>').join('')+'<span class="center"></span></span></span>';
+  function make(tag,className){const e=document.createElement(tag);e.className=className;return e;}
+  function build(){
+    const b=levels[index],board=el('board');board.replaceChildren();parts.cells=[];parts.buds.clear();parts.pets.clear();parts.homes.clear();
+    board.setAttribute('aria-label',b.name+'. '+b.size+' by '+b.size+' garden. '+b.pets.map(p=>p.id+' starts in row '+(p.y+1)+', column '+(p.x+1)+'. Home is row '+(p.home.y+1)+', column '+(p.home.x+1)+'.').join(' '));
+    for(let y=0;y<b.size;y++)for(let x=0;x<b.size;x++){
+      const c=make('div','cell'),p={x,y};c.style.cssText='left:calc('+x*100/b.size+'% + 3px);top:calc('+y*100/b.size+'% + 3px);width:calc('+100/b.size+'% - 6px);height:calc('+100/b.size+'% - 6px)';
+      if(b.ponds.some(v=>same(v,p)))c.classList.add('pond');if(b.rocks.some(v=>same(v,p)))c.classList.add('stone');
+      board.append(c);parts.cells.push({node:c,x,y});
+      const owner=b.pets.find(v=>same(v.home,p));if(owner){const home=make('div','home '+owner.id.toLowerCase());home.innerHTML='<span class="roof"></span><span class="door"></span><span class="home-label">'+owner.id+'</span>';c.append(home);parts.homes.set(owner.id,home);}
+    }
+    for(const bud of b.buds){const button=make('button','bud cursor-interaction');button.type='button';button.style.cssText='left:calc('+bud.x*100/b.size+'% + 2px);top:calc('+bud.y*100/b.size+'% + 2px);width:calc('+100/b.size+'% - 4px);height:calc('+100/b.size+'% - 4px)';button.innerHTML=flower()+'<span class="bud-label">'+bud.id+'</span>';button.setAttribute('aria-label','Bloom bud '+bud.id);button.addEventListener('click',()=>play(bud.id));board.append(button);parts.buds.set(bud.id,button);}
+    for(const p of b.pets){const pet=make('div','pet '+p.id.toLowerCase());pet.style.width=80/b.size+'%';pet.innerHTML='<span class="creature"><span class="eye"></span><span class="eye r"></span><span class="cheek"></span><span class="cheek r"></span><span class="mouth"></span></span><span class="pet-name">'+p.id+'</span>';pet.setAttribute('aria-hidden','true');board.append(pet);parts.pets.set(p.id,pet);}
+    picker.value=String(index);render();
+  }
+  function render(previous=null){
+    const b=levels[index],before=previous||(state.outcome==='failed'&&sequence.length?replay(b,sequence.slice(0,-1)):null);
+    for(const p of state.pets){const node=parts.pets.get(p.id),prev=before?.pets.find(q=>q.id===p.id),bad=state.bad.find(q=>q.id===p.id);let pos=p;
+      if(bad&&/another creature|stone|open flower/.test(bad.why)&&prev)pos=prev;
+      node.style.left=(Math.max(0,Math.min(b.size-1,pos.x))+.5)*100/b.size+'%';node.style.top=(Math.max(0,Math.min(b.size-1,pos.y))+.46)*100/b.size+'%';
+      node.classList.toggle('saved',state.saved.includes(p.id));node.classList.toggle('worried',!!bad);node.classList.remove('hopping');if(previous&&prev&&!same(prev,p))node.classList.add('hopping');
+      parts.homes.get(p.id).querySelector('.door').textContent=state.saved.includes(p.id)?'✓':'';
+    }
+    for(const bud of b.buds){const node=parts.buds.get(bud.id),occupied=state.pets.some(p=>!state.saved.includes(p.id)&&same(p,bud));node.classList.toggle('used',state.used.includes(bud.id));node.classList.toggle('hint',hintId===bud.id);node.disabled=busy||state.outcome!=='playing'||state.used.includes(bud.id)||occupied;node.setAttribute('aria-label',(occupied?'Occupied':state.used.includes(bud.id)?'Used':'Bloom')+' bud '+bud.id);}
+    for(const c of parts.cells)c.node.classList.toggle('danger',state.bad.some(p=>same(p,c)));
+    el('tally').textContent=state.saved.length+' / '+b.pets.length+' home';el('moves').textContent=sequence.length+' '+(sequence.length===1?'tap':'taps')+' · No timer';
+    el('status').textContent=message;el('status').className='status'+(state.outcome==='failed'?' fail':state.outcome==='won'?' win':'');
+    el('undo').disabled=busy||!sequence.length;el('hint').disabled=busy||state.outcome!=='playing';el('retry').disabled=busy;picker.disabled=busy;
+    el('next').hidden=state.outcome!=='won';el('next').disabled=busy;el('next').textContent=index===levels.length-1?'Back to first garden':'Next garden';
+    el('collection-count').textContent=earned.length+' / '+levels.length+' collected';
+    const charms=el('charms');charms.replaceChildren();for(const level of levels){const own=earned.includes(level.id),c=make('div','charm'+(own?' earned':''));c.innerHTML='<div class="charm-visual used">'+flower()+'</div><div>'+level.charm+'</div>';c.setAttribute('aria-label',level.charm+(own?', collected':', not collected'));charms.append(c);}
+  }
+  function save(){const v={version:2,index,sequence:[...sequence],earned:[...earned],rulesOpen:!root.querySelector('#bb-play-rules').hidden};lastSaved=JSON.stringify(v);ownSnapshots.add(lastSaved);if(ownSnapshots.size>30)ownSnapshots.delete(ownSnapshots.values().next().value);if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{game:'Bloom Bounce',garden:levels[index].name,moves:sequence.length,outcome:state.outcome,charms:earned.map(id=>levels.find(l=>l.id===id).charm),rules:'Adjacent buds only; distant taps are ignored'},privateContent:v}).catch(()=>{});}
+  function play(id){
+    if(busy)return;const b=levels[index],n=step(b,state,id);hintId=null;
+    if(n===state){message='No creature beside this bud. It stays available.';render();return;}
+    const previous=state;state=resolved(b,n);sequence.push(id);busy=true;revision++;const turn=revision;
+    if(state.outcome==='won'){const fresh=!earned.includes(b.id);if(fresh)earned.push(b.id);message=fresh?'Everyone home! '+b.charm+' collected.':'Everyone home! This charm is already in your garden.';}
+    else if(state.outcome==='failed')message=state.reason+' '+(state.reason.includes('Undo')?'':'Undo or retry.');
+    else {const moved=state.pets.filter(p=>!same(p,previous.pets.find(q=>q.id===p.id)));message=state.saved.length>previous.saved.length?'A friend is safe. Now guide the other one home.':'Bud '+id+' bloomed. '+moved.map(p=>p.id).join(' and ')+' bounced away.';}
+    render(previous);save();timer=setTimeout(()=>{if(turn!==revision)return;busy=false;render();},450);
+  }
+  function replay(b,ids){let s=initial(b);for(const id of ids){const n=step(b,s,id);if(n===s)return null;s=resolved(b,n);}return s;}
+  function reset(i){clearTimeout(timer);revision++;busy=false;index=i;sequence=[];state=initial(levels[index]);message=levels[index].intro;hintId=null;build();save();}
+  el('undo').addEventListener('click',()=>{if(busy||!sequence.length)return;sequence.pop();state=replay(levels[index],sequence)||initial(levels[index]);hintId=null;message='Move undone. Your collected charms are safe.';render();save();});
+  el('retry').addEventListener('click',()=>reset(index));
+  el('next').addEventListener('click',()=>reset((index+1)%levels.length));
+  picker.addEventListener('change',()=>reset(Number(picker.value)));
+  el('hint').addEventListener('click',()=>{if(busy)return;const r=route(levels[index],state);hintId=r?.[0]||null;message=hintId?(levels[index].hints[hintId]||'Try bud '+hintId+'.'):'No route remains. Undo or retry.';render();});
+  el('rules-toggle').addEventListener('click',()=>{const rules=root.querySelector('#bb-play-rules');rules.hidden=!rules.hidden;el('rules-toggle').setAttribute('aria-expanded',String(!rules.hidden));save();});
+  function restore(snapshot){const p=snapshot?.privateContent;if(!p||p.version!==2||!Number.isInteger(p.index)||!levels[p.index]||!Array.isArray(p.sequence)||p.sequence.length>12||!p.sequence.every(v=>typeof v==='string')||!Array.isArray(p.earned))return;
+    if(ownSnapshots.has(JSON.stringify(p))||busy)return;
+    const s=replay(levels[p.index],p.sequence);if(!s)return;index=p.index;state=s;sequence=[...p.sequence];earned=[...new Set(p.earned.filter(id=>levels.some(l=>l.id===id)))];if(s.outcome==='won'&&!earned.includes(levels[index].id))earned.push(levels[index].id);hintId=null;
+    message=s.outcome==='won'?'Everyone home! Your charm is in the collection.':s.outcome==='failed'?s.reason+' Undo or retry.':sequence.length?'Your garden is ready to continue.':levels[index].intro;
+    root.querySelector('#bb-play-rules').hidden=!p.rulesOpen;el('rules-toggle').setAttribute('aria-expanded',String(!!p.rulesOpen));build();
+  }
+  build();restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState);});
+})();
+</script>
+</div>

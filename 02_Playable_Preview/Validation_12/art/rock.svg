@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110">
+<style>:root{color-scheme:light dark;--edge:light-dark(#72816b,#afc1a1);--body:light-dark(#a6b49b,#819879);--lit:light-dark(#cad2b5,#b9c9a7);--shade:light-dark(#87977d,#5d775c);--moss:light-dark(#7f9e59,#a8bc77);--shadow:light-dark(#657c4b33,#101c2266)}.edge{stroke:var(--edge);stroke-width:2.3;stroke-linejoin:round}</style>
+<ellipse cx="61" cy="94" rx="47" ry="8" fill="var(--shadow)"/>
+<path class="edge" d="M16 77C13 64 23 55 26 40C29 26 40 25 53 20C62 13 74 18 81 24C100 29 97 43 105 60C112 77 104 91 90 94C72 99 49 97 31 93C21 90 17 86 16 77Z" fill="var(--body)"/>
+<path d="M26 43C31 31 44 29 55 25C64 21 72 23 79 27L84 43L62 54L40 49Z" fill="var(--lit)"/>
+<path d="M87 40L103 63C110 80 100 89 87 91L67 92L75 66Z" fill="var(--shade)"/>
+<path d="M25 79L38 84L66 84L72 92L37 91C29 89 26 86 25 79Z" fill="var(--shade)" opacity=".5"/>
+<path d="M43 34L58 29M30 57L27 66" stroke="var(--lit)" stroke-width="4" stroke-linecap="round"/>
+<path d="M83 51L76 62L79 72" stroke="var(--edge)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M17 84C17 78 25 77 28 81C31 71 42 75 41 83C48 78 55 82 53 89C43 94 25 93 17 89Z" fill="var(--moss)"/>
+<path d="M88 90C89 84 95 82 98 87C103 83 109 87 106 92Z" fill="var(--moss)"/>
+<path d="M30 85L33 81M40 88L43 85" stroke="var(--lit)" stroke-width="2" stroke-linecap="round"/>
+</svg>

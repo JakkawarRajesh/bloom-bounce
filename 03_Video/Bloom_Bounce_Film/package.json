@@ -1,0 +1,1 @@
+{"name":"bloom-bounce-concept-film","version":"1.0.0","private":true,"scripts":{"render":"node render.cjs video","stills":"node render.cjs stills"},"dependencies":{"remotion":"4.0.533","@remotion/renderer":"4.0.533","@remotion/bundler":"4.0.533","@remotion/media":"4.0.533","react":"18.3.1","react-dom":"18.3.1"}}

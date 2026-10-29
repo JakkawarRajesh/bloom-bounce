@@ -1,0 +1,418 @@
+{
+  "checkedOn": "2026-10-26",
+  "passed": true,
+  "rulesVersion": 5,
+  "puzzleRevision": 4,
+  "levels": 12,
+  "transitions": 496,
+  "reports": [
+    {
+      "number": 1,
+      "name": "A flower for later",
+      "solution": [
+        "C",
+        "E",
+        "B"
+      ],
+      "winningSequences": 1,
+      "shortest": 3,
+      "longest": 3,
+      "reachablePlayingStates": 9,
+      "viableChoiceStates": 3,
+      "softDeadEndTransitions": 6,
+      "reasoning": {
+        "minDecisions": 3,
+        "minDelayed": 3,
+        "maxTrapDepth": 3
+      },
+      "mechanicEvents": [
+        "push",
+        "rescue"
+      ],
+      "ablations": {}
+    },
+    {
+      "number": 2,
+      "name": "The useful detour",
+      "solution": [
+        "E",
+        "G",
+        "D",
+        "C"
+      ],
+      "winningSequences": 1,
+      "shortest": 4,
+      "longest": 4,
+      "reachablePlayingStates": 11,
+      "viableChoiceStates": 4,
+      "softDeadEndTransitions": 7,
+      "reasoning": {
+        "minDecisions": 4,
+        "minDelayed": 4,
+        "maxTrapDepth": 3
+      },
+      "mechanicEvents": [
+        "push",
+        "water",
+        "rescue"
+      ],
+      "ablations": {
+        "withoutWatering": 0,
+        "withoutPond": 0
+      }
+    },
+    {
+      "number": 3,
+      "name": "Make room for two",
+      "solution": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "winningSequences": 1,
+      "shortest": 4,
+      "longest": 4,
+      "reachablePlayingStates": 12,
+      "viableChoiceStates": 4,
+      "softDeadEndTransitions": 9,
+      "reasoning": {
+        "minDecisions": 4,
+        "minDelayed": 4,
+        "maxTrapDepth": 4
+      },
+      "mechanicEvents": [
+        "water",
+        "push",
+        "rescue"
+      ],
+      "ablations": {
+        "withoutWatering": 0,
+        "withoutPond": 0
+      }
+    },
+    {
+      "number": 4,
+      "name": "A place to pause",
+      "solution": [
+        "D",
+        "C",
+        "B",
+        "A"
+      ],
+      "winningSequences": 1,
+      "shortest": 4,
+      "longest": 4,
+      "reachablePlayingStates": 7,
+      "viableChoiceStates": 2,
+      "softDeadEndTransitions": 3,
+      "reasoning": {
+        "minDecisions": 3,
+        "minDelayed": 2,
+        "maxTrapDepth": 3
+      },
+      "mechanicEvents": [
+        "water",
+        "push",
+        "stop",
+        "rescue"
+      ],
+      "ablations": {
+        "withoutWatering": 0,
+        "withoutPond": 0,
+        "withoutRock": 0
+      }
+    },
+    {
+      "number": 5,
+      "name": "A reason to stay",
+      "solution": [
+        "A",
+        "B",
+        "E",
+        "C",
+        "F"
+      ],
+      "winningSequences": 3,
+      "shortest": 5,
+      "longest": 5,
+      "reachablePlayingStates": 12,
+      "viableChoiceStates": 4,
+      "softDeadEndTransitions": 5,
+      "reasoning": {
+        "minDecisions": 2,
+        "minDelayed": 2,
+        "maxTrapDepth": 4
+      },
+      "mechanicEvents": [
+        "push",
+        "water",
+        "stop",
+        "rescue"
+      ],
+      "ablations": {
+        "withoutWatering": 0,
+        "withoutPond": 0,
+        "withoutRock": 0
+      }
+    },
+    {
+      "number": 6,
+      "name": "Help before goodbye",
+      "solution": [
+        "C",
+        "D",
+        "A",
+        "B",
+        "E"
+      ],
+      "winningSequences": 2,
+      "shortest": 5,
+      "longest": 5,
+      "reachablePlayingStates": 14,
+      "viableChoiceStates": 3,
+      "softDeadEndTransitions": 9,
+      "reasoning": {
+        "minDecisions": 3,
+        "minDelayed": 3,
+        "maxTrapDepth": 3
+      },
+      "mechanicEvents": [
+        "push",
+        "stop",
+        "water",
+        "rescue"
+      ],
+      "ablations": {
+        "withoutWatering": 0,
+        "withoutPond": 0,
+        "withoutRock": 0
+      }
+    },
+    {
+      "number": 7,
+      "name": "Wait on the water",
+      "solution": [
+        "C",
+        "F",
+        "E",
+        "B",
+        "D"
+      ],
+      "winningSequences": 2,
+      "shortest": 5,
+      "longest": 5,
+      "reachablePlayingStates": 43,
+      "viableChoiceStates": 6,
+      "softDeadEndTransitions": 43,
+      "reasoning": {
+        "minDecisions": 5,
+        "minDelayed": 5,
+        "maxTrapDepth": 6
+      },
+      "mechanicEvents": [
+        "push",
+        "water",
+        "stop",
+        "sink",
+        "rescue"
+      ],
+      "ablations": {
+        "withoutWatering": 0,
+        "withoutPond": 0,
+        "withoutRock": 0,
+        "withoutLily": 0
+      }
+    },
+    {
+      "number": 8,
+      "name": "Two different routes",
+      "solution": [
+        "G",
+        "F",
+        "A",
+        "C",
+        "D",
+        "B"
+      ],
+      "winningSequences": 3,
+      "shortest": 6,
+      "longest": 6,
+      "reachablePlayingStates": 20,
+      "viableChoiceStates": 5,
+      "softDeadEndTransitions": 13,
+      "reasoning": {
+        "minDecisions": 4,
+        "minDelayed": 3,
+        "maxTrapDepth": 5
+      },
+      "mechanicEvents": [
+        "push",
+        "stop",
+        "rescue",
+        "water",
+        "sink"
+      ],
+      "ablations": {
+        "withoutWatering": 0,
+        "withoutPond": 0,
+        "withoutRock": 0,
+        "withoutLily": 0
+      }
+    },
+    {
+      "number": 9,
+      "name": "One ripple leads to another",
+      "solution": [
+        "G",
+        "B",
+        "H",
+        "C",
+        "D",
+        "A",
+        "E"
+      ],
+      "winningSequences": 6,
+      "shortest": 7,
+      "longest": 7,
+      "reachablePlayingStates": 26,
+      "viableChoiceStates": 7,
+      "softDeadEndTransitions": 18,
+      "reasoning": {
+        "minDecisions": 4,
+        "minDelayed": 2,
+        "maxTrapDepth": 4
+      },
+      "mechanicEvents": [
+        "water",
+        "push",
+        "stop",
+        "rescue",
+        "sink"
+      ],
+      "ablations": {
+        "withoutWatering": 0,
+        "withoutPond": 0,
+        "withoutRock": 0,
+        "withoutLily": 0
+      }
+    },
+    {
+      "number": 10,
+      "name": "Around the river bend",
+      "solution": [
+        "B",
+        "E",
+        "D",
+        "C",
+        "A",
+        "F"
+      ],
+      "winningSequences": 4,
+      "shortest": 6,
+      "longest": 6,
+      "reachablePlayingStates": 22,
+      "viableChoiceStates": 5,
+      "softDeadEndTransitions": 14,
+      "reasoning": {
+        "minDecisions": 3,
+        "minDelayed": 3,
+        "maxTrapDepth": 5
+      },
+      "mechanicEvents": [
+        "push",
+        "water",
+        "stop",
+        "drift",
+        "sink",
+        "rescue"
+      ],
+      "ablations": {
+        "withoutWatering": 0,
+        "withoutPond": 0,
+        "withoutRock": 0,
+        "withoutLily": 0,
+        "withoutCurrent": 0
+      }
+    },
+    {
+      "number": 11,
+      "name": "Ready for the current",
+      "solution": [
+        "F",
+        "C",
+        "D",
+        "E",
+        "A",
+        "B"
+      ],
+      "winningSequences": 1,
+      "shortest": 6,
+      "longest": 6,
+      "reachablePlayingStates": 15,
+      "viableChoiceStates": 3,
+      "softDeadEndTransitions": 11,
+      "reasoning": {
+        "minDecisions": 3,
+        "minDelayed": 3,
+        "maxTrapDepth": 5
+      },
+      "mechanicEvents": [
+        "push",
+        "water",
+        "stop",
+        "sink",
+        "drift",
+        "rescue"
+      ],
+      "ablations": {
+        "withoutWatering": 0,
+        "withoutPond": 0,
+        "withoutRock": 0,
+        "withoutLily": 0,
+        "withoutCurrent": 0
+      }
+    },
+    {
+      "number": 12,
+      "name": "Both paths home",
+      "solution": [
+        "D",
+        "E",
+        "H",
+        "G",
+        "F",
+        "C",
+        "B",
+        "K",
+        "J"
+      ],
+      "winningSequences": 18,
+      "shortest": 9,
+      "longest": 9,
+      "reachablePlayingStates": 89,
+      "viableChoiceStates": 13,
+      "softDeadEndTransitions": 94,
+      "reasoning": {
+        "minDecisions": 7,
+        "minDelayed": 6,
+        "maxTrapDepth": 8
+      },
+      "mechanicEvents": [
+        "push",
+        "water",
+        "stop",
+        "drift",
+        "sink",
+        "rescue"
+      ],
+      "ablations": {
+        "withoutWatering": 0,
+        "withoutPond": 0,
+        "withoutRock": 0,
+        "withoutLily": 0,
+        "withoutCurrent": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<style>:root{color-scheme:light dark;--edge:light-dark(#638b51,#abd18c);--leaf:light-dark(#91ba68,#73985a);--light:light-dark(#bcd68a,#b5cf87);--vein:light-dark(#749d58,#a1be76)}</style>
+<ellipse cx="50" cy="67" rx="35" ry="21" fill="#24574a" opacity=".16"/>
+<path d="M51 83C26 85 11 67 15 46C18 24 40 16 61 21C85 25 92 49 82 65L54 51L61 81Z" fill="var(--leaf)" stroke="var(--edge)" stroke-width="2"/>
+<path d="M24 41C32 28 47 25 62 29M25 49L23 55" fill="none" stroke="var(--light)" stroke-width="4" stroke-linecap="round"/>
+<path d="M52 51L32 68M52 51L40 37M52 51L72 40M52 51L25 50" fill="none" stroke="var(--vein)" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

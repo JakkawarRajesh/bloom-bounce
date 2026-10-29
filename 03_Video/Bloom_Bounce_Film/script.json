@@ -1,0 +1,35 @@
+{
+  "title":"Bloom Bounce — How to play",
+  "duration":246,
+  "voice":"am_michael",
+  "cues":[
+    {"at":0.8,"until":13.3,"text":"Meet Pip. This little creature wants to get home. In Bloom Bounce, you choose which flowers to open, and use their gentle pushes to guide Pip to the door."},
+    {"at":15,"until":24.5,"text":"Here is your only move. Tap a flower bud. It blooms, and pushes a creature immediately beside it one square away."},
+    {"at":25,"until":35.5,"text":"A bud on the left pushes Pip right. A bud below pushes Pip up. Only the four touching sides count. A diagonal creature does not move."},
+    {"at":37,"until":46.5,"text":"Each bud works once. After it opens, the flower stays on that square and blocks it. You cannot land on a grown flower, or another creature."},
+    {"at":47,"until":57.5,"text":"Pip can stand on an unopened bud, but you cannot tap it while Pip is there. A distant bud still gets used up. There is no timer, so look before you tap."},
+    {"at":59,"until":66.2,"text":"Now, a complete level. Pip starts here. Home is at the top right, and the pond is directly above Pip."},
+    {"at":67,"until":77.5,"text":"First, tap A. It is on Pip's left, so it pushes Pip right. Notice the flower left behind. A is now used, and cannot push again."},
+    {"at":79,"until":89.5,"text":"Next, tap B. It is now directly below Pip. Pip bounces up one square, away from the pond. We have kept C unopened for the final push."},
+    {"at":91,"until":99.5,"text":"Finally, tap C. Pip is above it now, so the push goes up, straight into home. Three planned taps. One happy creature."},
+    {"at":101,"until":110.5,"text":"Let's rewind and try a mistake. Tap D first, and Pip goes up into the pond. The game shows the exact push that went wrong."},
+    {"at":111,"until":120.7,"text":"Undo brings back Pip and the bud. Here is a different mistake: tapping B before Pip is beside it wastes that flower. Now the route cannot be finished."},
+    {"at":121.5,"until":129.5,"text":"Undo one move, or retry the same board for free. Falling into water, leaving the board, or a blocked landing also gives a clear reason to retry."},
+    {"at":131,"until":143,"text":"Later, two creatures share the garden. This is where the planning grows. Tap the middle bud too soon, and Pip reaches home, but Nori gets pushed into the pond."},
+    {"at":144,"until":153.5,"text":"So move Nori first. Tap B, below Nori, to push Nori up. Pip stays still, because Pip is not beside that bud."},
+    {"at":155,"until":164.5,"text":"Then tap C, to Nori's right. That pushes Nori left, directly above the middle bud. Both creatures are now in safe positions."},
+    {"at":165,"until":171.8,"text":"Now tap A. Both creatures move at the same time, away from the flower. Two homes. One beautiful finish."},
+    {"at":173,"until":185.5,"text":"Every newly completed board earns a permanent garden charm. This first one remembers Pip's rescue. It stays in your collection, even when you retry. Repeating a board does not duplicate its charm."},
+    {"at":186,"until":199.5,"text":"Place your charms in a tiny living garden. Complete a themed set to unlock a new garden setting. The collection gives each solved puzzle a lasting reward, beyond a score on a screen."},
+    {"at":201,"until":212,"text":"Levels grow from one creature to several, with ponds, stones, and shared buds. The basic move never changes. The challenge is finding a safe order for everyone."},
+    {"at":213,"until":222.8,"text":"A daily garden gives friends the same puzzle. Share your finished garden or challenge a friend. Main levels have no countdown, and retrying never costs a life."},
+    {"at":224,"until":235,"text":"The proposed business model is optional decoration packs and rewarded hints. Basic undo and retry stay free. The goal is to make the puzzle satisfying before asking players to buy anything."},
+    {"at":236,"until":245,"text":"That is Bloom Bounce. Think about the order. Tap a bud. Watch the bounce. Bring everyone home, and keep a little piece of the garden."}
+  ],
+  "pops":[20,29,34,42,54,68,80,92,105,117,137,145,156,166],
+  "wins":[94,167,176],
+  "splashes":[105.5,137.5],
+  "chapters":[
+    {"at":0,"title":"The goal"},{"at":14,"title":"One tap, one push"},{"at":36,"title":"All the rules"},{"at":58,"title":"A complete beginner level"},{"at":100,"title":"Mistakes, undo and retry"},{"at":130,"title":"Two creatures: the reasoning"},{"at":172,"title":"Permanent collectibles"},{"at":200,"title":"Levels and daily play"},{"at":224,"title":"Fair play and recap"}
+  ]
+}

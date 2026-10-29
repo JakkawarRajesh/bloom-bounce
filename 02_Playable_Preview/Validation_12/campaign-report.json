@@ -1,0 +1,18 @@
+{
+  "checkedOn": "2026-10-26",
+  "puzzleRevision": 4,
+  "passed": true,
+  "sequentialWins": 12,
+  "dropdownOptions": 12,
+  "legacyVersionsPreserved": 3,
+  "checks": [
+    "partial progress and reload",
+    "failure and undo after navigation",
+    "all Next transitions",
+    "repeat reward protection",
+    "animation interruption",
+    "external restore",
+    "corrupt history isolation"
+  ],
+  "snapshotBytes": 1262
+}

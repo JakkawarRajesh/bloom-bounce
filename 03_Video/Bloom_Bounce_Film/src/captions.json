@@ -1,0 +1,112 @@
+[
+  {
+    "start": 0.8,
+    "end": 10.498,
+    "text": "Meet Pip. This little creature wants to get home. In Bloom Bounce, you choose which flowers to open, and use their gentle pushes to guide Pip to the door."
+  },
+  {
+    "start": 15,
+    "end": 22.276,
+    "text": "Here is your only move. Tap a flower bud. It blooms, and pushes a creature immediately beside it one square away."
+  },
+  {
+    "start": 25,
+    "end": 34.042,
+    "text": "A bud on the left pushes Pip right. A bud below pushes Pip up. Only the four touching sides count. A diagonal creature does not move."
+  },
+  {
+    "start": 37,
+    "end": 45.806,
+    "text": "Each bud works once. After it opens, the flower stays on that square and blocks it. You cannot land on a grown flower, or another creature."
+  },
+  {
+    "start": 47,
+    "end": 56.883,
+    "text": "Pip can stand on an unopened bud, but you cannot tap it while Pip is there. A distant bud still gets used up. There is no timer, so look before you tap."
+  },
+  {
+    "start": 59,
+    "end": 65.131,
+    "text": "Now, a complete level. Pip starts here. Home is at the top right, and the pond is directly above Pip."
+  },
+  {
+    "start": 67,
+    "end": 75.34,
+    "text": "First, tap A. It is on Pip's left, so it pushes Pip right. Notice the flower left behind. A is now used, and cannot push again."
+  },
+  {
+    "start": 79,
+    "end": 88.192,
+    "text": "Next, tap B. It is now directly below Pip. Pip bounces up one square, away from the pond. We have kept C unopened for the final push."
+  },
+  {
+    "start": 91,
+    "end": 98.437,
+    "text": "Finally, tap C. Pip is above it now, so the push goes up, straight into home. Three planned taps. One happy creature."
+  },
+  {
+    "start": 101,
+    "end": 109.29,
+    "text": "Let's rewind and try a mistake. Tap D first, and Pip goes up into the pond. The game shows the exact push that went wrong."
+  },
+  {
+    "start": 111,
+    "end": 120.62,
+    "text": "Undo brings back Pip and the bud. Here is a different mistake: tapping B before Pip is beside it wastes that flower. Now the route cannot be finished."
+  },
+  {
+    "start": 121.5,
+    "end": 129.42,
+    "text": "Undo one move, or retry the same board for free. Falling into water, leaving the board, or a blocked landing also gives a clear reason to retry."
+  },
+  {
+    "start": 131,
+    "end": 140.782,
+    "text": "Later, two creatures share the garden. This is where the planning grows. Tap the middle bud too soon, and Pip reaches home, but Nori gets pushed into the pond."
+  },
+  {
+    "start": 144,
+    "end": 151.818,
+    "text": "So move Nori first. Tap B, below Nori, to push Nori up. Pip stays still, because Pip is not beside that bud."
+  },
+  {
+    "start": 155,
+    "end": 163.194,
+    "text": "Then tap C, to Nori's right. That pushes Nori left, directly above the middle bud. Both creatures are now in safe positions."
+  },
+  {
+    "start": 165,
+    "end": 171.72,
+    "text": "Now tap A. Both creatures move at the same time, away from the flower. Two homes. One beautiful finish."
+  },
+  {
+    "start": 173,
+    "end": 185.42,
+    "text": "Every newly completed board earns a permanent garden charm. This first one remembers Pip's rescue. It stays in your collection, even when you retry. Repeating a board does not duplicate its charm."
+  },
+  {
+    "start": 186,
+    "end": 198.058,
+    "text": "Place your charms in a tiny living garden. Complete a themed set to unlock a new garden setting. The collection gives each solved puzzle a lasting reward, beyond a score on a screen."
+  },
+  {
+    "start": 201,
+    "end": 211.849,
+    "text": "Levels grow from one creature to several, with ponds, stones, and shared buds. The basic move never changes. The challenge is finding a safe order for everyone."
+  },
+  {
+    "start": 213,
+    "end": 222.72,
+    "text": "A daily garden gives friends the same puzzle. Share your finished garden or challenge a friend. Main levels have no countdown, and retrying never costs a life."
+  },
+  {
+    "start": 224,
+    "end": 234.92,
+    "text": "The proposed business model is optional decoration packs and rewarded hints. Basic undo and retry stay free. The goal is to make the puzzle satisfying before asking players to buy anything."
+  },
+  {
+    "start": 236,
+    "end": 243.93,
+    "text": "That is Bloom Bounce. Think about the order. Tap a bud. Watch the bounce. Bring everyone home, and keep a little piece of the garden."
+  }
+]

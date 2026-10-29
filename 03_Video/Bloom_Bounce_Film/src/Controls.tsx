@@ -1,0 +1,7 @@
+import React from 'react';
+import {Stage,GameBoard,Steps,Pills,useTime} from './art';
+import {Board} from './rules';
+const right:Board={size:4,buds:[{id:'A',x:1,y:2}],ponds:[],rocks:[],pets:[{id:'Pip',x:2,y:2,home:{x:3,y:2},color:'#FFC45B'}]};
+const up:Board={size:4,buds:[{id:'B',x:2,y:3}],ponds:[],rocks:[],pets:[{id:'Pip',x:2,y:2,home:{x:2,y:1},color:'#FFC45B'}]};
+const diagonal:Board={size:4,buds:[{id:'D',x:1,y:3}],ponds:[],rocks:[],pets:[{id:'Pip',x:2,y:2,home:{x:3,y:0},color:'#FFC45B'}]};
+export const Controls=()=>{const t=useTime(),phase=t<10?0:t<19?1:2,b=phase===0?right:phase===1?up:diagonal,id=phase===0?'A':phase===1?'B':'D';return <Stage chapter="02 / THE ONLY CONTROL" title={phase===0?<>Tap here.<br/>Bounce away.</>:phase===1?<>Below Pip?<br/>Push upward.</>:<>Diagonal?<br/>No push.</>} body={phase===2?'The creature must be directly above, below, left or right of the bud.':'One tap opens the bud. The creature beside it moves exactly one square away.'} tag={phase===2?'TOUCHING SIDES ONLY':'ONE TAP · ONE SQUARE'}><GameBoard key={phase} board={b} t={t} actions={[{at:phase===0?6:phase===1?15:20,id}]} highlight={t<(phase===0?7:phase===1?16:21)?id:undefined} title="CONTROL DEMONSTRATION"/><Steps items={['Choose the bud beside Pip.','Tap once.','Watch the landing square.']} active={phase===2?2:t<(phase===0?6:15)?0:2} top={652}/><Pills items={['No swiping','No timing test']} top={845}/></Stage>;};

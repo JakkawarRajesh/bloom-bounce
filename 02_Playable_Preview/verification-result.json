@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "levels": 4,
+  "solutions": [
+    "A",
+    "ABC",
+    "BAC",
+    "BCA"
+  ],
+  "states": 13,
+  "transitions": 16,
+  "bytes": 25744
+}

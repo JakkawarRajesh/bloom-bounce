@@ -1,0 +1,427 @@
+{
+  "1": {
+    "id": "v3-01",
+    "number": 1,
+    "name": "First bloom",
+    "charm": "First bloom",
+    "size": 4,
+    "buds": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "id": "B",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "id": "C",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "id": "F"
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "id": "D"
+      }
+    ],
+    "ponds": [],
+    "rocks": [],
+    "lilies": [],
+    "currents": [],
+    "pets": [
+      {
+        "id": "Pip",
+        "x": 1,
+        "y": 2,
+        "home": {
+          "x": 3,
+          "y": 1
+        }
+      }
+    ],
+    "intro": "Bring Pip to the matching home.",
+    "lesson": "A bud pushes away from itself.",
+    "hints": [
+      "Pip needs to move right.",
+      "Choose the bud on Pip’s left."
+    ]
+  },
+  "2": {
+    "id": "v3-02",
+    "number": 2,
+    "name": "Wake a thirsty bud",
+    "charm": "Pond lily",
+    "size": 4,
+    "buds": [
+      {
+        "id": "A",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "id": "D",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "id": "F",
+        "thirsty": true
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "id": "B"
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "id": "G"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "id": "E"
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "id": "C"
+      }
+    ],
+    "ponds": [
+      {
+        "x": 3,
+        "y": 3,
+        "waters": "F"
+      }
+    ],
+    "rocks": [],
+    "lilies": [],
+    "currents": [],
+    "pets": [
+      {
+        "id": "Pip",
+        "x": 1,
+        "y": 2,
+        "home": {
+          "x": 0,
+          "y": 1
+        }
+      }
+    ],
+    "intro": "New: bloom beside the pond to water its marked bud B.",
+    "lesson": "Pond water awakens a required flower; an unopened flower remains safe to stand on.",
+    "hints": [
+      "Find a flower beside the pond. The matching droplet marks the bud it waters.",
+      "Water B while moving Pip right; then use B to move up."
+    ],
+    "revision": 3
+  },
+  "3": {
+    "id": "v3-03",
+    "number": 3,
+    "name": "A ripple for two",
+    "charm": "Together blossom",
+    "size": 5,
+    "buds": [
+      {
+        "x": 2,
+        "y": 2,
+        "id": "A"
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "id": "B"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "id": "C"
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "id": "D"
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "id": "E"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "id": "F",
+        "thirsty": true
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "id": "G"
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "id": "H"
+      }
+    ],
+    "ponds": [
+      {
+        "x": 0,
+        "y": 0,
+        "waters": "F"
+      }
+    ],
+    "rocks": [],
+    "lilies": [],
+    "currents": [],
+    "pets": [
+      {
+        "x": 1,
+        "y": 1,
+        "id": "Pip",
+        "home": {
+          "x": 0,
+          "y": 2
+        }
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "id": "Nori",
+        "home": {
+          "x": 2,
+          "y": 4
+        }
+      }
+    ],
+    "intro": "Wake the thirsty middle bud, then bring both friends home.",
+    "lesson": "Nori must move around the pond before the ripple unlocks the shared bloom.",
+    "hints": [
+      "Move Nori upward first.",
+      "A bloom beside the pond waters A, which both friends will need."
+    ],
+    "revision": 3
+  },
+  "7": {
+    "id": "v3-07",
+    "number": 7,
+    "name": "A leaf and a ripple",
+    "charm": "Lily crossing",
+    "size": 5,
+    "buds": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "id": "B",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "id": "C",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "id": "D",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "id": "F",
+        "x": 4,
+        "y": 1,
+        "thirsty": true
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "id": "H"
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "id": "I"
+      }
+    ],
+    "ponds": [
+      {
+        "x": 2,
+        "y": 3,
+        "waters": "F"
+      }
+    ],
+    "rocks": [
+      {
+        "x": 1,
+        "y": 3
+      }
+    ],
+    "lilies": [
+      {
+        "x": 2,
+        "y": 3
+      }
+    ],
+    "currents": [],
+    "pets": [
+      {
+        "id": "Pip",
+        "x": 2,
+        "y": 2,
+        "home": {
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "id": "Nori",
+        "x": 3,
+        "y": 3,
+        "home": {
+          "x": 2,
+          "y": 4
+        }
+      }
+    ],
+    "intro": "New: landing on a lily also makes a watering ripple. The leaf sinks when you leave.",
+    "lesson": "Nori lands on the lily to water F, waits safely against the rock during the shared bloom, then leaves the pond.",
+    "hints": [
+      "The lily is a safe landing and can wake the thirsty flower.",
+      "Set Pip beside the shared flower and Nori on the leaf before opening it."
+    ],
+    "revision": 3
+  },
+  "12": {
+    "id": "v3-12",
+    "number": 12,
+    "name": "The two departures",
+    "charm": "Garden guardian",
+    "size": 5,
+    "buds": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "id": "B",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "id": "C",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "id": "D",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "id": "E",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "id": "F",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "id": "G",
+        "x": 3,
+        "y": 0,
+        "thirsty": true
+      },
+      {
+        "id": "H",
+        "x": 2,
+        "y": 4
+      },
+      {
+        "id": "I",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "id": "J"
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "id": "K"
+      }
+    ],
+    "ponds": [
+      {
+        "x": 2,
+        "y": 3,
+        "waters": "G"
+      }
+    ],
+    "rocks": [
+      {
+        "x": 1,
+        "y": 3
+      }
+    ],
+    "lilies": [
+      {
+        "x": 2,
+        "y": 3
+      }
+    ],
+    "currents": [
+      {
+        "x": 3,
+        "y": 1,
+        "dir": "left"
+      }
+    ],
+    "pets": [
+      {
+        "id": "Pip",
+        "x": 1,
+        "y": 2,
+        "home": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "Nori",
+        "x": 3,
+        "y": 3,
+        "home": {
+          "x": 0,
+          "y": 4
+        }
+      }
+    ],
+    "intro": "Combine the pond, rock, lily and current to bring both friends home.",
+    "lesson": "The pond unlocks G; the rock protects Nori while Pip reaches the current; the shared flower releases both friends, each with a final exit.",
+    "hints": [
+      "Watering the upper exit is only the beginning. Plan both departures.",
+      "Keep the central bud for Pip above it and Nori below it; preserve both final exit flowers."
+    ],
+    "revision": 3
+  }
+}

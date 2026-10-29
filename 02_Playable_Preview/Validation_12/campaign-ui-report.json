@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-17",
+  "passed": true,
+  "browser": "Chromium",
+  "cases": 48,
+  "levels": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "viewports": [320, 736],
+  "themes": ["light", "dark"],
+  "stateWrites": 504,
+  "animationAndFailureUndo": true,
+  "checks": ["solution playback", "dropdown has all twelve levels", "next action only on wins before level twelve", "Lucide house count", "arrived home indicators", "no horizontal overflow", "44px bud targets", "hints and rules", "restored sessions without writes", "retries and reward deduplication"],
+  "finalVisualReview": ["Level 1 completed, light, 736px: house doorway and next action visible", "Level 12 initial, dark, 320px: both named houses and board details fit"],
+  "note": "The final house fill was changed to none after the automated run so the inner doorway stays visible; the final visual review above confirms the rendering."
+}
