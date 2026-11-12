@@ -33,18 +33,25 @@ namespace BloomBounce.Editor
         {
             var levels = JsonUtility.FromJson<LevelCatalog>(Resources.Load<TextAsset>("Levels").text).levels;
             var oracle = JsonUtility.FromJson<Oracle>(File.ReadAllText("Assets/Editor/Fixtures/reference.json"));
-            Require(oracle.rulesVersion == 5 && oracle.revision == 4, "Expected approved rules and puzzle revision.");
-            Require(levels.Length == 12, "All twelve levels.");
-            int changed = 0;
+            Require(oracle.rulesVersion == 7 && oracle.revision == 4, "Rules v7 requires a freshly exported reference fixture. Regenerate it when the full testing pass is approved.");
+            Require(levels.Length == 24, "All twenty-four levels.");
+            int changed = 0, checkedInputs = 0;
+            Directory.CreateDirectory("Logs");
+            var replayCache = new Dictionary<string, GameState>();
             foreach (var test in oracle.cases)
             {
-                var b = levels[test.level - 1]; var before = Rules.Replay(b, test.moves); Require(before != null, "Oracle history replays.");
+                var b = levels[test.level - 1];
+                string historyKey = test.level + "|" + string.Join(",", test.moves);
+                GameState before;
+                if (!replayCache.TryGetValue(historyKey, out before)) { before = Rules.Replay(b, test.moves); replayCache[historyKey] = before; }
+                Require(before != null, "Oracle history replays.");
+                if (++checkedInputs % 2000 == 0) File.WriteAllText("Logs/native-verification-progress.txt", checkedInputs + " / " + oracle.cases.Length);
                 string immutable = Signature(before); var after = Rules.Step(b, before, test.bud);
                 Require(Signature(before) == immutable, "Input state must not mutate.");
                 Require(!ReferenceEquals(after, before) == test.changed, "Usability matches browser.");
                 Require(Hash(Signature(after)) == test.hash, "Browser parity failed: level " + test.level + " / " + string.Join(",", test.moves) + " / " + test.bud);
                 if (test.changed) changed++;
-                var reversed = Rules.Replay(b, test.moves); reversed.pets.Reverse();
+                var reversed = before.Clone(); reversed.pets.Reverse();
                 Require(Rules.Key(Rules.Step(b, reversed, test.bud)) == Rules.Key(after), "Friend ordering must not affect movement.");
             }
             foreach (var expected in oracle.solutions)
@@ -52,6 +59,7 @@ namespace BloomBounce.Editor
                 var b = levels[expected.level - 1]; Require(Rules.Validate(b).Count == 0, "Validate authored board.");
                 var solution = new Solver(b).Solve(Rules.Initial(b));
                 Require(solution.count == expected.count && solution.min == expected.min, "All winning routes match browser.");
+                Require(b.optimalMoves == solution.min, "Mastery uses the verified shortest route.");
                 Require(Rules.Replay(b, expected.path).outcome == "won", "Reference solution wins.");
                 if (b.ponds.Length > 0)
                 {
@@ -70,23 +78,23 @@ namespace BloomBounce.Editor
                 campaign.Undo(); Require(campaign.data.earned.Contains(campaign.Board.id), "Undo retains charm.");
                 campaign.Play(expected.path.Last()); Require(campaign.data.earned.Count(id => id == campaign.Board.id) == 1, "Reward is idempotent.");
             }
-            Require(campaign.data.earned.Count == 12, "Complete collection.");
+            Require(campaign.data.earned.Count == levels.Length, "Complete collection.");
             var legacy = JsonUtility.FromJson<SaveData>("{\"schema\":1,\"sound\":false,\"active\":2}");
             var migrated = new Campaign(levels, legacy);
             Require(!migrated.data.sound && !migrated.data.music && !migrated.data.voice && migrated.data.vibration && migrated.data.active == 2, "Legacy sound preference migrates without resetting the level.");
             campaign.data.music = false; campaign.data.voice = false; campaign.data.vibration = false;
             var settingsRoundTrip = new Campaign(levels, JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(campaign.data)));
-            Require(!settingsRoundTrip.data.music && !settingsRoundTrip.data.voice && !settingsRoundTrip.data.vibration && settingsRoundTrip.data.sound && settingsRoundTrip.data.earned.Count == 12, "Independent preferences survive JSON round-trip with all charms.");
+            Require(!settingsRoundTrip.data.music && !settingsRoundTrip.data.voice && !settingsRoundTrip.data.vibration && settingsRoundTrip.data.sound && settingsRoundTrip.data.earned.Count == levels.Length, "Independent preferences survive JSON round-trip with all charms.");
             var saved = JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(campaign.data)); saved.progress[0].moves = new List<string> { "invalid" };
-            var restored = new Campaign(levels, saved); Require(restored.data.earned.Count == 12 && restored.data.progress[0].moves.Count == 0 && restored.State.outcome == "won", "Isolate corrupt level history, retain other history and charms.");
-            restored.Retry(); Require(restored.data.earned.Count == 12 && restored.Current.moves.Count == 0, "Retry retains collection.");
+            var restored = new Campaign(levels, saved); Require(restored.data.earned.Count == levels.Length && restored.data.progress[0].moves.Count == 0 && restored.State.outcome == "won", "Isolate corrupt level history, retain other history and charms.");
+            restored.Retry(); Require(restored.data.earned.Count == levels.Length && restored.Current.moves.Count == 0, "Retry retains collection.");
             saved = JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(campaign.data)); saved.progress[0].revision--; Require(new Campaign(levels, saved).data.progress[0].moves.Count == 0, "Reset incompatible puzzle revision.");
             string folder = Path.Combine("Logs", "save-test-" + Guid.NewGuid().ToString("N"));
             var store = new SaveStore(folder); Require(store.Write(campaign.data), "Write first save slot.");
             campaign.Select(0); campaign.Retry(); Require(store.Write(campaign.data), "Write alternate save slot.");
             Require(new Campaign(levels, new SaveStore(folder).Load()).Current.moves.Count == 0, "Restore latest save.");
             File.WriteAllText(Path.Combine(folder, "progress-0.json"), "interrupted write");
-            var fallback = new Campaign(levels, new SaveStore(folder).Load()); Require(fallback.data.active == 11 && fallback.State.outcome == "won", "Recover previous complete slot after corruption.");
+            var fallback = new Campaign(levels, new SaveStore(folder).Load()); Require(fallback.data.active == levels.Length - 1 && fallback.State.outcome == "won", "Recover previous complete slot after corruption.");
             VerifyResumeAndReplay(levels, oracle.solutions);
             foreach (string name in new[] { "pip", "nori", "pip-home", "nori-home", "rock", "pond", "lily", "bud", "flower", "thirsty" }) Require(ArtBank.Get(name).width == 512, "Decode " + name);
             if (!Application.isPlaying)
@@ -98,7 +106,7 @@ namespace BloomBounce.Editor
             TargetedRules();
             Directory.CreateDirectory("Logs");
             var report = new Report { passed = true, unityVersion = Application.unityVersion, checkedUtc = DateTime.UtcNow.ToString("O"), levels = levels.Length, comparedInputs = oracle.cases.Length, comparedTransitions = changed, checks = new[] { "Browser state, events and phase parity", "Input immutability", "Simultaneous order independence", "All solutions and required mechanics", "Campaign, undo, retry and rewards", "Save reload and interrupted-write recovery", "Finish 1–3 and reopen at 4; replay starts fresh and retains completion; unfinished attempts resume; all-complete launch stays playable", "Malformed history and revision migration", "Wrong-home and current regression", "Ten decoded art textures" } };
-            File.WriteAllText("Logs/native-verification.json", JsonUtility.ToJson(report, true)); Debug.Log("BLOOM VERIFY PASSED: " + oracle.cases.Length + " inputs, " + changed + " transitions, 12 levels.");
+            File.WriteAllText("Logs/native-verification.json", JsonUtility.ToJson(report, true)); Debug.Log("BLOOM VERIFY PASSED: " + oracle.cases.Length + " inputs, " + changed + " transitions, 24 levels.");
         }
         static void VerifyResumeAndReplay(Level[] levels, ExpectedSolution[] solutions)
         {
@@ -138,7 +146,7 @@ namespace BloomBounce.Editor
                 foreach (var bud in solution.path) allDone.Play(bud);
             }
             allDone.ResumeOnLaunch();
-            Require(allDone.NextUnfinished == -1 && allDone.data.earned.Count == 12 && allDone.data.active == 11 && allDone.State.outcome == "playing" && allDone.Current.moves.Count == 0, "All-complete launch offers a fresh final-level replay, never level 13.");
+            Require(allDone.NextUnfinished == -1 && allDone.data.earned.Count == levels.Length && allDone.data.active == levels.Length - 1 && allDone.State.outcome == "playing" && allDone.Current.moves.Count == 0, "All-complete launch offers a fresh final-level replay, never beyond the catalog.");
         }
         static void TargetedRules()
         {

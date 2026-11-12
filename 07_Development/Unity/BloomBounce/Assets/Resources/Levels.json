@@ -1,6 +1,7 @@
 {
   "levels": [
     {
+      "optimalMoves": 3,
       "id": "v3-01",
       "number": 1,
       "name": "A flower for later",
@@ -56,6 +57,7 @@
       "revision": 4
     },
     {
+      "optimalMoves": 4,
       "id": "v3-02",
       "number": 2,
       "name": "The useful detour",
@@ -128,6 +130,7 @@
       "revision": 4
     },
     {
+      "optimalMoves": 4,
       "id": "v3-03",
       "number": 3,
       "name": "Make room for two",
@@ -199,6 +202,7 @@
       "revision": 4
     },
     {
+      "optimalMoves": 4,
       "id": "v3-04",
       "number": 4,
       "name": "A place to pause",
@@ -270,6 +274,7 @@
       "revision": 4
     },
     {
+      "optimalMoves": 5,
       "id": "v3-05",
       "number": 5,
       "name": "A reason to stay",
@@ -351,6 +356,7 @@
       "revision": 4
     },
     {
+      "optimalMoves": 5,
       "id": "v3-06",
       "number": 6,
       "name": "Help before goodbye",
@@ -432,6 +438,7 @@
       "revision": 4
     },
     {
+      "optimalMoves": 5,
       "id": "v3-07",
       "number": 7,
       "name": "Wait on the water",
@@ -523,6 +530,7 @@
       "revision": 4
     },
     {
+      "optimalMoves": 6,
       "id": "v3-08",
       "number": 8,
       "name": "Two different routes",
@@ -614,6 +622,7 @@
       "revision": 4
     },
     {
+      "optimalMoves": 7,
       "id": "v3-09",
       "number": 9,
       "name": "One ripple leads to another",
@@ -716,6 +725,7 @@
       "revision": 4
     },
     {
+      "optimalMoves": 6,
       "id": "v3-10",
       "number": 10,
       "name": "Around the river bend",
@@ -808,6 +818,7 @@
       "revision": 4
     },
     {
+      "optimalMoves": 6,
       "id": "v3-11",
       "number": 11,
       "name": "Ready for the current",
@@ -911,6 +922,7 @@
       "revision": 4
     },
     {
+      "optimalMoves": 9,
       "id": "v3-12",
       "number": 12,
       "name": "Both paths home",
@@ -1026,6 +1038,1906 @@
         "What must still be available after the shared departure?"
       ],
       "revision": 4
+    },
+    {
+      "optimalMoves": 11,
+      "id": "garden-13",
+      "number": 13,
+      "size": 6,
+      "buds": [
+        {
+          "x": 0,
+          "y": 1,
+          "id": "A",
+          "bell": true
+        },
+        {
+          "id": "B",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "id": "C"
+        },
+        {
+          "id": "D",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "id": "E",
+          "thirsty": true
+        },
+        {
+          "id": "F",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "id": "G"
+        },
+        {
+          "id": "H",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "id": "I",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "id": "J",
+          "bell": true
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "id": "K"
+        },
+        {
+          "id": "L",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "id": "M"
+        },
+        {
+          "id": "N",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "id": "O",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "id": "P",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "ponds": [
+        {
+          "x": 4,
+          "y": 3,
+          "waters": "E"
+        }
+      ],
+      "rocks": [
+        {
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "lilies": [
+        {
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "currents": [
+        {
+          "x": 4,
+          "y": 2,
+          "dir": "up"
+        }
+      ],
+      "pets": [
+        {
+          "id": "Pip",
+          "x": 2,
+          "y": 3,
+          "home": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        {
+          "id": "Nori",
+          "x": 4,
+          "y": 4,
+          "home": {
+            "x": 0,
+            "y": 5
+          }
+        }
+      ],
+      "revision": 1,
+      "name": "A sweet scent across the garden",
+      "charm": "Honey explorer",
+      "intro": "Meet Mallow! Open honey pots to bring friends closer. Watch the sticky spills.",
+      "lesson": "A pot brings friends exactly 2 squares away in its row or column 1 square closer.",
+      "hints": [
+        "A pot brings friends exactly 2 squares away in its row or column 1 square closer."
+      ]
+    },
+    {
+      "optimalMoves": 12,
+      "id": "garden-14",
+      "number": 14,
+      "size": 6,
+      "buds": [
+        {
+          "id": "A",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "id": "B",
+          "bell": true
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "id": "C"
+        },
+        {
+          "id": "D",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "id": "E"
+        },
+        {
+          "id": "F",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "id": "G",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "id": "H",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "id": "I"
+        },
+        {
+          "id": "J",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "id": "K",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "id": "L",
+          "bell": true
+        },
+        {
+          "id": "M",
+          "x": 2,
+          "y": 4,
+          "thirsty": true
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "id": "N"
+        },
+        {
+          "id": "O",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "id": "P",
+          "bell": true
+        }
+      ],
+      "ponds": [
+        {
+          "x": 1,
+          "y": 2,
+          "waters": "M"
+        }
+      ],
+      "rocks": [
+        {
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "lilies": [
+        {
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "currents": [
+        {
+          "x": 3,
+          "y": 1,
+          "dir": "right"
+        }
+      ],
+      "pets": [
+        {
+          "id": "Pip",
+          "x": 2,
+          "y": 3,
+          "home": {
+            "x": 5,
+            "y": 4
+          }
+        },
+        {
+          "id": "Nori",
+          "x": 1,
+          "y": 1,
+          "home": {
+            "x": 0,
+            "y": 5
+          }
+        }
+      ],
+      "revision": 1,
+      "name": "Ripple before the honey",
+      "charm": "Ripple composer",
+      "intro": "Water the thirsty flower before following the honey scent.",
+      "lesson": "Water the thirsty flower before committing to its part of the route.",
+      "hints": [
+        "Water the thirsty flower before committing to its part of the route."
+      ]
+    },
+    {
+      "optimalMoves": 13,
+      "id": "garden-15",
+      "number": 15,
+      "size": 6,
+      "buds": [
+        {
+          "id": "A",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "id": "B",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "C",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "id": "D",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "id": "E"
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "id": "F",
+          "bell": true
+        },
+        {
+          "id": "G",
+          "x": 2,
+          "y": 2,
+          "thirsty": true
+        },
+        {
+          "id": "H",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "id": "I"
+        },
+        {
+          "id": "J",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "id": "K"
+        },
+        {
+          "id": "L",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "id": "M"
+        },
+        {
+          "id": "N",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "id": "O",
+          "bell": true
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "id": "P"
+        }
+      ],
+      "ponds": [
+        {
+          "x": 4,
+          "y": 4,
+          "waters": "G"
+        }
+      ],
+      "rocks": [
+        {
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "lilies": [
+        {
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "currents": [
+        {
+          "x": 1,
+          "y": 3,
+          "dir": "down"
+        }
+      ],
+      "pets": [
+        {
+          "id": "Pip",
+          "x": 3,
+          "y": 2,
+          "home": {
+            "x": 5,
+            "y": 5
+          }
+        },
+        {
+          "id": "Nori",
+          "x": 1,
+          "y": 1,
+          "home": {
+            "x": 5,
+            "y": 0
+          }
+        }
+      ],
+      "revision": 1,
+      "name": "A flower kept for later",
+      "charm": "Careful keeper",
+      "intro": "Keep a landing flower closed until its visitor has passed.",
+      "lesson": "An opened flower blocks a landing, so a useful bloom may need to wait.",
+      "hints": [
+        "An opened flower blocks a landing, so a useful bloom may need to wait."
+      ]
+    },
+    {
+      "optimalMoves": 13,
+      "id": "garden-16",
+      "number": 16,
+      "size": 6,
+      "buds": [
+        {
+          "x": 1,
+          "y": 0,
+          "id": "A"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "id": "B",
+          "bell": true
+        },
+        {
+          "id": "C",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "id": "D",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "id": "E"
+        },
+        {
+          "id": "F",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "id": "G",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "id": "H",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "id": "I",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "id": "J",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "id": "K",
+          "x": 5,
+          "y": 3,
+          "thirsty": true
+        },
+        {
+          "id": "L",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "id": "M"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "id": "N",
+          "bell": true
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "id": "O"
+        }
+      ],
+      "ponds": [
+        {
+          "x": 1,
+          "y": 4,
+          "waters": "K"
+        }
+      ],
+      "rocks": [
+        {
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "lilies": [
+        {
+          "x": 1,
+          "y": 4
+        }
+      ],
+      "currents": [
+        {
+          "x": 2,
+          "y": 1,
+          "dir": "left"
+        }
+      ],
+      "pets": [
+        {
+          "id": "Pip",
+          "x": 3,
+          "y": 3,
+          "home": {
+            "x": 0,
+            "y": 5
+          }
+        },
+        {
+          "id": "Nori",
+          "x": 4,
+          "y": 1,
+          "home": {
+            "x": 5,
+            "y": 5
+          }
+        }
+      ],
+      "revision": 1,
+      "name": "Two paths, one honey pot",
+      "charm": "Sweet companion",
+      "intro": "Watch both friends: one honey pot can change two routes.",
+      "lesson": "Track every affected friend, including the friend who is waiting.",
+      "hints": [
+        "Track every affected friend, including the friend who is waiting."
+      ]
+    },
+    {
+      "optimalMoves": 14,
+      "id": "garden-17",
+      "number": 17,
+      "size": 6,
+      "buds": [
+        {
+          "x": 3,
+          "y": 0,
+          "id": "A",
+          "bell": true
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "id": "B"
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "id": "C"
+        },
+        {
+          "id": "D",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "id": "E"
+        },
+        {
+          "id": "F",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "id": "G",
+          "bell": true
+        },
+        {
+          "id": "H",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "id": "I",
+          "x": 4,
+          "y": 3,
+          "thirsty": true
+        },
+        {
+          "id": "J",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "id": "K"
+        },
+        {
+          "id": "L",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "id": "M",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "id": "N",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "ponds": [
+        {
+          "x": 2,
+          "y": 4,
+          "waters": "I"
+        }
+      ],
+      "rocks": [
+        {
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "lilies": [
+        {
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "currents": [
+        {
+          "x": 1,
+          "y": 2,
+          "dir": "up"
+        }
+      ],
+      "pets": [
+        {
+          "id": "Pip",
+          "x": 3,
+          "y": 3,
+          "home": {
+            "x": 4,
+            "y": 0
+          }
+        },
+        {
+          "id": "Nori",
+          "x": 1,
+          "y": 4,
+          "home": {
+            "x": 5,
+            "y": 5
+          }
+        }
+      ],
+      "gates": [
+        {
+          "x": 4,
+          "y": 5,
+          "link": "1"
+        }
+      ],
+      "plates": [
+        {
+          "x": 1,
+          "y": 1,
+          "link": "1"
+        }
+      ],
+      "revision": 2,
+      "name": "Hold the leaf",
+      "charm": "Leaf helper",
+      "intro": "One friend holds Leaf 1 while the other passes Gate 1.",
+      "lesson": "Landing on the lily waters I. Then move Pip onto the leaf and keep the gate open for Mallow.",
+      "hints": [
+        "Landing on the lily waters I. Then move Pip onto the leaf and keep the gate open for Mallow."
+      ]
+    },
+    {
+      "optimalMoves": 14,
+      "id": "garden-18",
+      "number": 18,
+      "size": 6,
+      "buds": [
+        {
+          "x": 2,
+          "y": 0,
+          "id": "A",
+          "bell": true
+        },
+        {
+          "id": "B",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "id": "C",
+          "x": 2,
+          "y": 1,
+          "thirsty": true
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "id": "D"
+        },
+        {
+          "id": "E",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "id": "F"
+        },
+        {
+          "id": "G",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "id": "H",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "id": "I",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "id": "J",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "id": "K"
+        },
+        {
+          "id": "L",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "id": "M",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "id": "N",
+          "bell": true
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "id": "O"
+        }
+      ],
+      "ponds": [
+        {
+          "x": 1,
+          "y": 3,
+          "waters": "C"
+        }
+      ],
+      "rocks": [
+        {
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "lilies": [
+        {
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "currents": [
+        {
+          "x": 3,
+          "y": 4,
+          "dir": "right"
+        }
+      ],
+      "pets": [
+        {
+          "id": "Pip",
+          "x": 2,
+          "y": 2,
+          "home": {
+            "x": 5,
+            "y": 0
+          }
+        },
+        {
+          "id": "Nori",
+          "x": 1,
+          "y": 4,
+          "home": {
+            "x": 1,
+            "y": 0
+          }
+        }
+      ],
+      "gates": [
+        {
+          "x": 0,
+          "y": 1,
+          "link": "1"
+        }
+      ],
+      "plates": [
+        {
+          "x": 4,
+          "y": 4,
+          "link": "1"
+        }
+      ],
+      "revision": 1,
+      "name": "Between push and drift",
+      "charm": "Phase thinker",
+      "intro": "A gate checks its leaf before each push and each current step.",
+      "lesson": "A leaf arrival affects the next phase. It cannot open a gate for the same simultaneous push.",
+      "hints": [
+        "A leaf arrival affects the next phase. It cannot open a gate for the same simultaneous push."
+      ]
+    },
+    {
+      "optimalMoves": 14,
+      "id": "garden-19",
+      "number": 19,
+      "size": 6,
+      "buds": [
+        {
+          "x": 0,
+          "y": 0,
+          "id": "A",
+          "bell": true
+        },
+        {
+          "id": "B",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "id": "C",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "D",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "id": "E",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "id": "F",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "id": "G",
+          "bell": true
+        },
+        {
+          "id": "H",
+          "x": 2,
+          "y": 2,
+          "thirsty": true
+        },
+        {
+          "id": "I",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "id": "J"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "id": "K"
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "id": "L"
+        },
+        {
+          "id": "M",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "id": "N"
+        },
+        {
+          "id": "O",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "id": "P"
+        }
+      ],
+      "ponds": [
+        {
+          "x": 2,
+          "y": 1,
+          "waters": "H"
+        }
+      ],
+      "rocks": [
+        {
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "lilies": [
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "currents": [
+        {
+          "x": 1,
+          "y": 3,
+          "dir": "down"
+        }
+      ],
+      "pets": [
+        {
+          "id": "Pip",
+          "x": 3,
+          "y": 2,
+          "home": {
+            "x": 2,
+            "y": 3
+          }
+        },
+        {
+          "id": "Nori",
+          "x": 1,
+          "y": 1,
+          "home": {
+            "x": 5,
+            "y": 0
+          }
+        }
+      ],
+      "gates": [
+        {
+          "x": 4,
+          "y": 0,
+          "link": "1"
+        }
+      ],
+      "plates": [
+        {
+          "x": 4,
+          "y": 4,
+          "link": "1"
+        }
+      ],
+      "revision": 1,
+      "name": "After you, little friend",
+      "charm": "Patient partner",
+      "intro": "Hold the leaf until your friend has crossed, then plan your own exit.",
+      "lesson": "Standing on a closed bud is allowed; opening it too early can cut off your partner.",
+      "hints": [
+        "Standing on a closed bud is allowed; opening it too early can cut off your partner."
+      ]
+    },
+    {
+      "optimalMoves": 14,
+      "id": "garden-20",
+      "number": 20,
+      "size": 6,
+      "buds": [
+        {
+          "x": 2,
+          "y": 0,
+          "id": "A"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "id": "B"
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "id": "C"
+        },
+        {
+          "id": "D",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "id": "E",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "id": "F",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "id": "G"
+        },
+        {
+          "id": "H",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "id": "I",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "id": "J",
+          "x": 1,
+          "y": 4,
+          "thirsty": true
+        },
+        {
+          "id": "K",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "id": "L",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "id": "M"
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "id": "N",
+          "bell": true
+        },
+        {
+          "id": "O",
+          "x": 4,
+          "y": 5
+        }
+      ],
+      "ponds": [
+        {
+          "x": 4,
+          "y": 3,
+          "waters": "J"
+        }
+      ],
+      "rocks": [
+        {
+          "x": 4,
+          "y": 2
+        }
+      ],
+      "lilies": [
+        {
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "currents": [
+        {
+          "x": 2,
+          "y": 4,
+          "dir": "left"
+        }
+      ],
+      "pets": [
+        {
+          "id": "Pip",
+          "x": 3,
+          "y": 2,
+          "home": {
+            "x": 2,
+            "y": 3
+          }
+        },
+        {
+          "id": "Nori",
+          "x": 4,
+          "y": 4,
+          "home": {
+            "x": 5,
+            "y": 0
+          }
+        }
+      ],
+      "gates": [
+        {
+          "x": 5,
+          "y": 1,
+          "link": "1"
+        }
+      ],
+      "plates": [
+        {
+          "x": 2,
+          "y": 2,
+          "link": "1"
+        }
+      ],
+      "revision": 1,
+      "name": "The patient gatekeeper",
+      "charm": "Vine guardian",
+      "intro": "Check the gate, the current and both landings before you bloom.",
+      "lesson": "A closed gate stops entry safely. A friend already inside can still leave.",
+      "hints": [
+        "A closed gate stops entry safely. A friend already inside can still leave."
+      ]
+    },
+    {
+      "optimalMoves": 15,
+      "id": "garden-21",
+      "number": 21,
+      "size": 6,
+      "buds": [
+        {
+          "x": 1,
+          "y": 0,
+          "id": "A"
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "id": "B",
+          "echo": true
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "id": "C"
+        },
+        {
+          "id": "D",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "id": "E"
+        },
+        {
+          "id": "F",
+          "x": 0,
+          "y": 2,
+          "echo": true
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "id": "G",
+          "echo": true
+        },
+        {
+          "id": "H",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "id": "I",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "id": "J",
+          "bell": true
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "id": "K",
+          "bell": true
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "id": "L"
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "id": "M",
+          "bell": true
+        },
+        {
+          "id": "N",
+          "x": 4,
+          "y": 4,
+          "echo": true
+        },
+        {
+          "id": "O",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "id": "P",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "id": "Q",
+          "x": 3,
+          "y": 5,
+          "thirsty": true
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "id": "R"
+        }
+      ],
+      "ponds": [
+        {
+          "x": 4,
+          "y": 3,
+          "waters": "Q"
+        }
+      ],
+      "rocks": [
+        {
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "lilies": [
+        {
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "currents": [
+        {
+          "x": 4,
+          "y": 2,
+          "dir": "up"
+        }
+      ],
+      "pets": [
+        {
+          "id": "Pip",
+          "x": 2,
+          "y": 3,
+          "home": {
+            "x": 0,
+            "y": 5
+          }
+        },
+        {
+          "id": "Nori",
+          "x": 4,
+          "y": 4,
+          "home": {
+            "x": 3,
+            "y": 2
+          }
+        }
+      ],
+      "gates": [
+        {
+          "x": 1,
+          "y": 5,
+          "link": "1"
+        }
+      ],
+      "plates": [
+        {
+          "x": 2,
+          "y": 2,
+          "link": "1"
+        }
+      ],
+      "revision": 2,
+      "name": "A rose for the journey",
+      "charm": "Rose discoverer",
+      "intro": "Roses open halfway first, then fully. Save the final opening for the return journey.",
+      "lesson": "Open rose N halfway to water Q. Keep its inner petals folded until your friend needs the next push.",
+      "hints": [
+        "Open rose N halfway to water Q. Keep its inner petals folded until your friend needs the next push."
+      ]
+    },
+    {
+      "optimalMoves": 17,
+      "id": "garden-22",
+      "number": 22,
+      "size": 6,
+      "buds": [
+        {
+          "x": 1,
+          "y": 0,
+          "id": "A",
+          "bell": true
+        },
+        {
+          "id": "B",
+          "x": 3,
+          "y": 0,
+          "echo": true
+        },
+        {
+          "id": "C",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "id": "D",
+          "echo": true
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "id": "E"
+        },
+        {
+          "id": "F",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "id": "G",
+          "echo": true
+        },
+        {
+          "id": "H",
+          "x": 0,
+          "y": 3,
+          "thirsty": true
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "id": "I",
+          "bell": true
+        },
+        {
+          "id": "J",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "id": "K"
+        },
+        {
+          "id": "L",
+          "x": 1,
+          "y": 4,
+          "echo": true
+        },
+        {
+          "id": "M",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "id": "N"
+        },
+        {
+          "id": "O",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "id": "P",
+          "bell": true
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "id": "Q"
+        }
+      ],
+      "ponds": [
+        {
+          "x": 2,
+          "y": 4,
+          "waters": "H"
+        }
+      ],
+      "rocks": [
+        {
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "lilies": [
+        {
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "currents": [
+        {
+          "x": 3,
+          "y": 4,
+          "dir": "right"
+        }
+      ],
+      "pets": [
+        {
+          "id": "Pip",
+          "x": 3,
+          "y": 1,
+          "home": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "Nori",
+          "x": 1,
+          "y": 4,
+          "home": {
+            "x": 3,
+            "y": 3
+          }
+        }
+      ],
+      "gates": [
+        {
+          "x": 0,
+          "y": 1,
+          "link": "1"
+        }
+      ],
+      "plates": [
+        {
+          "x": 3,
+          "y": 2,
+          "link": "1"
+        }
+      ],
+      "revision": 2,
+      "name": "Petals unfold",
+      "charm": "Petal planner",
+      "intro": "A half-open rose is safe to stand on. A fully open rose is not.",
+      "lesson": "Rose L can water H. Keep roses half-open until every friend has crossed their squares.",
+      "hints": [
+        "Rose L can water H. Keep roses half-open until every friend has crossed their squares."
+      ]
+    },
+    {
+      "optimalMoves": 17,
+      "id": "garden-23",
+      "number": 23,
+      "size": 6,
+      "buds": [
+        {
+          "id": "A",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "B",
+          "x": 3,
+          "y": 0,
+          "thirsty": true
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "id": "C"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "id": "D",
+          "bell": true
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "id": "E"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "id": "F",
+          "bell": true
+        },
+        {
+          "id": "G",
+          "x": 4,
+          "y": 1,
+          "echo": true
+        },
+        {
+          "id": "H",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "id": "I",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "id": "J"
+        },
+        {
+          "id": "K",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "id": "L",
+          "bell": true
+        },
+        {
+          "id": "M",
+          "x": 0,
+          "y": 3,
+          "echo": true
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "id": "N",
+          "echo": true
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "id": "O",
+          "echo": true
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "id": "P"
+        },
+        {
+          "id": "Q",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "id": "R"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "id": "S"
+        }
+      ],
+      "ponds": [
+        {
+          "x": 4,
+          "y": 2,
+          "waters": "B"
+        }
+      ],
+      "rocks": [
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "lilies": [
+        {
+          "x": 4,
+          "y": 2
+        }
+      ],
+      "currents": [
+        {
+          "x": 4,
+          "y": 3,
+          "dir": "down"
+        }
+      ],
+      "pets": [
+        {
+          "id": "Pip",
+          "x": 1,
+          "y": 3,
+          "home": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "Nori",
+          "x": 4,
+          "y": 1,
+          "home": {
+            "x": 3,
+            "y": 3
+          }
+        }
+      ],
+      "gates": [
+        {
+          "x": 1,
+          "y": 0,
+          "link": "1"
+        }
+      ],
+      "plates": [
+        {
+          "x": 1,
+          "y": 4,
+          "link": "1"
+        }
+      ],
+      "revision": 2,
+      "name": "Hold, unfold, then home",
+      "charm": "Together again",
+      "intro": "Time the rose opening so one friend holds the gate while the other leaves.",
+      "lesson": "Open rose G halfway to water B. Save the final openings for the gate crossing and return path.",
+      "hints": [
+        "Open rose G halfway to water B. Save the final openings for the gate crossing and return path."
+      ]
+    },
+    {
+      "optimalMoves": 18,
+      "id": "garden-24",
+      "number": 24,
+      "size": 6,
+      "buds": [
+        {
+          "x": 0,
+          "y": 0,
+          "id": "A",
+          "bell": true
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "id": "B"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "id": "C",
+          "bell": true
+        },
+        {
+          "id": "D",
+          "x": 4,
+          "y": 0,
+          "echo": true
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "id": "E"
+        },
+        {
+          "id": "F",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "id": "G",
+          "x": 4,
+          "y": 1,
+          "echo": true
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "id": "H"
+        },
+        {
+          "id": "I",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "id": "J",
+          "x": 5,
+          "y": 2,
+          "thirsty": true
+        },
+        {
+          "id": "K",
+          "x": 1,
+          "y": 3,
+          "echo": true
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "id": "L"
+        },
+        {
+          "id": "M",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "id": "N",
+          "echo": true
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "id": "O",
+          "bell": true
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "id": "P",
+          "echo": true
+        },
+        {
+          "id": "Q",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "id": "R"
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "id": "S",
+          "echo": true
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "id": "T",
+          "bell": true
+        }
+      ],
+      "ponds": [
+        {
+          "x": 3,
+          "y": 1,
+          "waters": "J"
+        }
+      ],
+      "rocks": [
+        {
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "lilies": [
+        {
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "currents": [
+        {
+          "x": 2,
+          "y": 1,
+          "dir": "left"
+        }
+      ],
+      "pets": [
+        {
+          "id": "Pip",
+          "x": 1,
+          "y": 4,
+          "home": {
+            "x": 5,
+            "y": 5
+          }
+        },
+        {
+          "id": "Nori",
+          "x": 4,
+          "y": 1,
+          "home": {
+            "x": 2,
+            "y": 2
+          }
+        }
+      ],
+      "gates": [
+        {
+          "x": 5,
+          "y": 4,
+          "link": "1"
+        }
+      ],
+      "plates": [
+        {
+          "x": 2,
+          "y": 3,
+          "link": "1"
+        }
+      ],
+      "revision": 2,
+      "name": "The garden symphony",
+      "charm": "Garden maestro",
+      "intro": "Two friends, one final plan. Every flower and garden piece has a part to play.",
+      "lesson": "Open rose G halfway to water J, then connect both home routes with honey, leaves and unfolding roses.",
+      "hints": [
+        "Open rose G halfway to water J, then connect both home routes with honey, leaves and unfolding roses."
+      ]
     }
   ]
 }

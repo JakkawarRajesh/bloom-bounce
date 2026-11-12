@@ -11,7 +11,7 @@ using UnityEngine.UIElements;
 namespace BloomBounce
 {
     // Opt-in development-player checks. Does not touch the player's normal save directory.
-    public sealed class RuntimeSmoke : MonoBehaviour
+    public sealed partial class RuntimeSmoke : MonoBehaviour
     {
         [Serializable] class Report { public bool passed; public int levels; public string[] checks; public string error; public string checkedUtc = DateTime.UtcNow.ToString("o"); }
         BloomGame game;
@@ -19,9 +19,12 @@ namespace BloomBounce
         readonly List<string> checks = new List<string>();
         readonly List<string> runtimeErrors = new List<string>();
         bool simulateForeground = true;
+        bool masteryOnly;
+        bool expansionVisualOnly, introOnly, polishOnly, inspectionOnly, honeyOnly;
         static readonly System.Reflection.FieldInfo FocusField = typeof(BloomGame).GetField("appFocused", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         void Update()
         {
+            if (!masteryOnly && game != null && game.Ready && game.Root.Q<Button>("keep-card") is Button keep) Submit(keep);
             // The Editor can lose OS focus while Codex reads results. Keep an explicit foreground
             // fixture except in the tests that deliberately simulate focus/background transitions.
             if (simulateForeground && game != null && game.Ready && !(bool)FocusField.GetValue(game))
@@ -45,16 +48,36 @@ namespace BloomBounce
             output = Path.GetFullPath("Logs/RuntimeSmoke");
 #endif
             Directory.CreateDirectory(output);
-            var routine = Run();
-            while (true)
+#if UNITY_EDITOR
+            honeyOnly = UnityEditor.SessionState.GetBool("BloomBounce.FocusHoney", false);
+            UnityEditor.SessionState.EraseBool("BloomBounce.FocusHoney");
+            inspectionOnly = UnityEditor.SessionState.GetBool("BloomBounce.FocusInspection", false);
+            UnityEditor.SessionState.EraseBool("BloomBounce.FocusInspection");
+            polishOnly = UnityEditor.SessionState.GetBool("BloomBounce.FocusPolish", false);
+            UnityEditor.SessionState.EraseBool("BloomBounce.FocusPolish");
+            introOnly = UnityEditor.SessionState.GetBool("BloomBounce.FocusIntro", false);
+            UnityEditor.SessionState.EraseBool("BloomBounce.FocusIntro");
+            expansionVisualOnly = UnityEditor.SessionState.GetBool("BloomBounce.FocusExpansionUI", false);
+            UnityEditor.SessionState.EraseBool("BloomBounce.FocusExpansionUI");
+#endif
+            string reportName = honeyOnly ? "honey-report.json" : inspectionOnly ? "inspection-report.json" : polishOnly ? "ui-polish-report.json" : introOnly ? "intro-report.json" : expansionVisualOnly ? "expansion-visual-report.json" : "runtime-report.json";
+            var routine = args.Contains("--bloom-type-layout-only") ? RunTypography(false) : args.Contains("--bloom-type-only") ? RunTypography() : args.Contains("--bloom-mallow-only") ? RunMallow() : args.Contains("--bloom-hold-release-only") ? RunHoldReleaseChecks() : honeyOnly ? RunHoney() : inspectionOnly ? RunInspection() : polishOnly ? RunPolish() : introOnly ? RunIntro() : expansionVisualOnly ? RunExpansionVisuals() : Run();
+            // Flatten nested test iterators so a failed nested assertion writes a report and exits.
+            // Letting Unity run those iterators hid exceptions from this outer catch and hung the batch.
+            masteryOnly = args.Contains("--bloom-mastery-only");
+            if (masteryOnly) routine = RunMastery();
+            if (args.Contains("--bloom-portrait-audit")) routine = RunPortraitAudit();
+            var pending = new Stack<IEnumerator>();pending.Push(routine);
+            while (pending.Count>0)
             {
                 bool more; object current;
-                try { Require(runtimeErrors.Count == 0, string.Join("\n", runtimeErrors)); more = routine.MoveNext(); current = more ? routine.Current : null; }
-                catch (Exception ex) { File.WriteAllText(Path.Combine(output, "runtime-report.json"), JsonUtility.ToJson(new Report { passed = false, error = ex.ToString(), checks = checks.ToArray() }, true)); Debug.LogException(ex); Finish(1); yield break; }
-                if (!more) break;
+                try { Require(runtimeErrors.Count == 0, string.Join("\n", runtimeErrors)); more = pending.Peek().MoveNext(); current = more ? pending.Peek().Current : null; }
+                catch (Exception ex) { File.WriteAllText(Path.Combine(output, reportName), JsonUtility.ToJson(new Report { passed = false, error = ex.ToString(), checks = checks.ToArray() }, true)); Debug.LogException(ex); Finish(1); yield break; }
+                if (!more) { pending.Pop();continue; }
+                if(current is IEnumerator nested) { pending.Push(nested);continue; }
                 yield return current;
             }
-            File.WriteAllText(Path.Combine(output, "runtime-report.json"), JsonUtility.ToJson(new Report { passed = true, levels = 12, checks = checks.ToArray() }, true));
+            File.WriteAllText(Path.Combine(output, reportName), JsonUtility.ToJson(new Report { passed = true, levels = game.Campaign.levels.Length, checks = checks.ToArray() }, true));
             Debug.Log("BLOOM RUNTIME PASSED"); Finish(0);
         }
         static void Finish(int code)
@@ -90,7 +113,7 @@ namespace BloomBounce
             Screen.SetResolution(width, height, false);
 #endif
         }
-        IEnumerator Settle() { for (int i = 0; i < 12; i++) yield return null; }
+        IEnumerator Settle() { for (int i = 0; i < game.Campaign.levels.Length; i++) yield return null; }
         IEnumerator Capture(string name) { yield return Settle(); ScreenCapture.CaptureScreenshot(Path.Combine(output, name + ".png")); yield return Settle(); }
         IEnumerator ReopenFromDisk()
         {
@@ -99,7 +122,7 @@ namespace BloomBounce
             typeof(BloomGame).GetField("launchIntroShown", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(game, false);
             game.enabled = true;
             float deadline = Time.realtimeSinceStartup + 6;
-            while (!game.Ready && Time.realtimeSinceStartup < deadline) { game.Intro?.Skip(); yield return null; }
+            while (!game.Ready && Time.realtimeSinceStartup < deadline) { game.Intro?.FinishForBackground(); yield return null; }
             SendMessage("OnApplicationPause", false); SendMessage("OnApplicationFocus", true);
         }
         static void Submit(Button button)
@@ -152,11 +175,61 @@ namespace BloomBounce
                 if (game.Campaign.State.outcome == "playing")
                 {
                     var hit = game.Root.panel.Pick(button.worldBound.center);
-                    Require(hit == button || button.Contains(hit), "Bud is reachable through character/art layers: " + bud.id);
+                    var occupant = game.Campaign.State.pets.FirstOrDefault(p => game.Campaign.State.Active(p) && Point.Same(p,bud));
+                    var target = occupant == null ? (VisualElement)button : game.Root.Q("pet-"+occupant.id);
+                    Require(hit == target || target.Contains(hit), occupant == null ? "Empty bud receives touches: " + bud.id : "An occupying friend receives inspection instead of the hidden bud.");
                 }
             }
         }
-        IEnumerator Run()
+        // Render fixtures intentionally mark preceding gardens complete in this isolated test save.
+        // Production entry points never bypass Campaign.IsUnlocked. RunPolish exercises fresh locks separately.
+        void PrepareLevelForChecks(int index)
+        {
+            for (int i = 0; i < index; i++) if (!game.Campaign.IsCompleted(i)) game.Campaign.data.earned.Add(game.Campaign.levels[i].id);
+            game.SelectLevel(index);
+        }
+        IEnumerator RunExpansionVisuals()
+        {
+            float readyDeadline = Time.realtimeSinceStartup + 8;
+            while (!game.Ready && Time.realtimeSinceStartup < readyDeadline) { game.Intro?.FinishForBackground(); yield return null; }
+            Require(game.Ready && game.Intro == null, "Focused visual checks start after the intro releases input.");
+            game.Campaign.data.reducedMotion = true;
+            foreach (var size in new[] { new Vector2Int(360, 640), new Vector2Int(390, 844), new Vector2Int(430, 932) })
+            {
+                PreviewSize(size.x, size.y); yield return Settle();
+                foreach (int index in new[] { 12, 16, 20, 23 })
+                {
+                    PrepareLevelForChecks(index); game.Retry(); yield return Settle(); Layout();
+                    foreach (var bud in game.Campaign.Board.buds.Where(v => v.echo))
+                    {
+                        bool occupied = game.Campaign.State.pets.Any(p => game.Campaign.State.Active(p) && Point.Same(p, bud));
+                        var badge = game.Root.Q<Button>("bud-" + bud.id).Q<Label>(className: "echo-count");
+                        Require(occupied ? badge == null : badge != null && badge.text == "2/2", "Echo counter is readable and never overlays a friend.");
+                    }
+                    yield return Capture("expansion-final-" + (index + 1) + "-" + size.x);
+                }
+                var safe = game.Root.Q("safe-area"); safe.style.paddingTop = 44; safe.style.paddingBottom = 34;
+                yield return Settle(); Layout(); yield return Capture("expansion-final-safe-" + size.x);
+                safe.style.paddingTop = 0; safe.style.paddingBottom = 0;
+                checks.Add("New mechanic icons, echo counters, picking, >=44 touch targets, no scrolling and safe-inset fit at " + size.x + "x" + size.y);
+            }
+            PrepareLevelForChecks(23); game.Retry();
+            foreach (var id in new Solver(game.Campaign.Board).Solve(game.Campaign.State).path)
+            {
+                game.PlayBud(id); yield return null;
+                foreach (var bud in game.Campaign.Board.buds.Where(v => v.echo))
+                {
+                    var state = game.Campaign.State;
+                    bool occupied = state.pets.Any(p => state.Active(p) && Point.Same(p, bud));
+                    var badge = game.Root.Q<Button>("bud-" + bud.id).Q<Label>(className: "echo-count");
+                    Require(occupied ? badge == null : badge != null && badge.text == state.used.Count(v => v == bud.id) + "/2", "Rose counter shows completed opening steps after every move.");
+                }
+            }
+            Require(game.Campaign.State.outcome == "won", "Final level still wins with counter visibility changes.");
+            checks.Add("Rose 0/2 -> 1/2 -> 2/2 across a complete final-level route; character labels remain unobstructed.");
+        }
+
+        IEnumerator RunIntro()
         {
             PreviewSize(390, 844);
             yield return null;
@@ -164,14 +237,42 @@ namespace BloomBounce
             var originalProgress = JsonUtility.ToJson(game.Campaign.data);
             game.PlayBud("C");
             Require(JsonUtility.ToJson(game.Campaign.data) == originalProgress, "Gameplay is gated while the intro is visible.");
-            yield return Capture("intro-sleepy");
-            float deadline = Time.realtimeSinceStartup + 6;
-            while (game.Intro != null && game.Intro.Elapsed < 1.55f && Time.realtimeSinceStartup < deadline) yield return null;
+            // Observe the actual cold-start coroutine, including a real main-thread hitch.
+            // Static Pose() screenshots cannot catch an entrance that skips over all its frames.
+            float deadline = Time.realtimeSinceStartup + 10;
+            float previousIntroTime = game.Intro.Elapsed;
+            int movingPipFrames = 0, openingFrames = 0, movingTitleFrames = 0;
+            bool injectedHitch = false, arrivalCaptured = false, hopCaptured = false;
+            while (game.Intro != null && game.Intro.Elapsed < 1.9f && Time.realtimeSinceStartup < deadline)
+            {
+                var welcome = game.Intro;
+                Require(welcome.Elapsed - previousIntroTime <= .051f, "A startup hitch must not skip the flower animation.");
+                previousIntroTime = welcome.Elapsed;
+                var titleLabels = welcome.View.Query<Label>().ToList();
+                Require(titleLabels.Count == 2 && titleLabels[0].text == "Bloom" && titleLabels[1].text == "Bounce" && welcome.View.Query<Button>().ToList().Count == 0, "Only the Bloom Bounce name is shown; no captions or skip buttons.");
+                if (titleLabels.All(word => word.resolvedStyle.opacity > .1f && Mathf.Abs(word.style.scale.value.value.x - 1) > .005f)) movingTitleFrames++;
+                var character = welcome.View.Q("intro-pip");
+                var flower = welcome.View.Q("intro-flower");
+                if (Mathf.Abs(character.style.translate.value.y.value) > 1) movingPipFrames++;
+                if (flower.resolvedStyle.opacity > .1f && Mathf.Abs(flower.style.scale.value.value.x - 1) > .005f) openingFrames++;
+                if (!arrivalCaptured && welcome.Elapsed >= .12f)
+                { arrivalCaptured = true; ScreenCapture.CaptureScreenshot(Path.Combine(output, "intro-arrival.png")); }
+                if (!hopCaptured && welcome.Elapsed >= 1.55f)
+                { hopCaptured = true; ScreenCapture.CaptureScreenshot(Path.Combine(output, "intro-hop.png")); }
+                if (!injectedHitch && welcome.Elapsed >= .25f)
+                { injectedHitch = true; System.Threading.Thread.Sleep(180); }
+                yield return null;
+            }
+            Require(injectedHitch && movingPipFrames >= 8 && openingFrames >= 5 && movingTitleFrames >= 8, "The title animates, Pip hops and the flower opens over multiple rendered frames.");
+            Require(game.Intro != null, "Intro remains visible through the flower reveal.");
             ScreenCapture.CaptureScreenshot(Path.Combine(output, "intro-bloom.png"));
             while (!game.Ready && Time.realtimeSinceStartup < deadline) yield return null;
             Require(game.Ready && game.Intro == null && game.Root.Q("launch-intro") == null, "Intro hands off automatically to the game.");
             Require(JsonUtility.ToJson(game.Campaign.data) == originalProgress, "Intro preserves campaign and selected level.");
             var reduced = new BloomIntro(game.Root, true);
+            Require(reduced.View.Q("intro-flower").style.opacity.value == 1, "Less motion shows the open flower immediately.");
+            Require(reduced.View.Q("intro-pip").style.translate.value.y.value == 0, "Less motion keeps Pip still.");
+            Require(reduced.View.Query<Label>().ToList().All(word => word.style.scale.value.value == Vector3.one && word.style.translate.value.y.value == 0), "Less motion keeps the brand title still.");
             float reducedStarted = Time.realtimeSinceStartup;
             yield return reduced.Play(); reduced.Dispose();
             Require(Time.realtimeSinceStartup - reducedStarted < 1.5f, "Reduced motion uses a brief static welcome.");
@@ -180,19 +281,50 @@ namespace BloomBounce
             var underlyingBud = game.Root.Q<Button>("bud-C");
             var picked = game.Root.panel.Pick(underlyingBud.worldBound.center);
             Require(picked == skipped.View || skipped.View.Contains(picked), "Intro intercepts touches above the game.");
-            using (var tap = PointerUpEvent.GetPooled()) { tap.target = skipped.View; skipped.View.SendEvent(tap); }
-            Require(skipped.SkipRequested, "Tapping the intro requests skip.");
+            using (var release = PointerUpEvent.GetPooled(new Event { type = EventType.MouseUp, button = 0, mousePosition = skipped.View.worldBound.center })) { release.target = skipped.View; skipped.View.SendEvent(release); }
+            Require(!skipped.FinishedEarly, "A release carried over from another screen does not skip the intro.");
+            using (var press = PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, button = 0, mousePosition = skipped.View.worldBound.center })) { press.target = skipped.View; skipped.View.SendEvent(press); }
+            using (var tap = PointerUpEvent.GetPooled(new Event { type = EventType.MouseUp, button = 0, mousePosition = skipped.View.worldBound.center })) { tap.target = skipped.View; skipped.View.SendEvent(tap); }
+            Require(!skipped.FinishedEarly, "Tapping does not skip the intro.");
+            using (var key = KeyDownEvent.GetPooled(new Event { type = EventType.KeyDown, keyCode = KeyCode.Escape })) { key.target = skipped.View; skipped.View.SendEvent(key); }
+            Require(!skipped.FinishedEarly, "Escape does not skip the intro.");
             yield return skipped.Play(); skipped.Dispose();
-            Require(JsonUtility.ToJson(game.Campaign.data) == originalProgress, "Skip never plays a hidden flower.");
+            // These standalone preview intros run after the actual welcome released the board.
+            // Allow only foreground clock advancement; every other saved field must still match.
+            var expected = JsonUtility.FromJson<SaveData>(originalProgress);
+            expected.progress[expected.active].attempt.seconds = game.Campaign.Current.attempt.seconds;
+            Require(JsonUtility.ToJson(game.Campaign.data) == JsonUtility.ToJson(expected), "Intro touches never play a hidden flower.");
             SendMessage("OnApplicationPause", true); SendMessage("OnApplicationPause", false);
             SendMessage("OnApplicationFocus", true);
             yield return null;
             Require(game.Intro == null && game.Ready, "Returning from the background does not replay the intro.");
-            checks.Add("Intro automatic handoff, gated input, reduced motion, tap to skip, unchanged progress and resume");
+            foreach (var size in new[] { new Vector2Int(360, 640), new Vector2Int(430, 932), new Vector2Int(844, 390) })
+            {
+                PreviewSize(size.x, size.y); yield return Settle();
+                var welcome = new BloomIntro(game.Root, true); yield return Settle();
+                var content = welcome.View.Q("intro-content");
+                var bounds = welcome.View.worldBound;
+                Require(content.worldBound.xMin >= bounds.xMin + welcome.View.resolvedStyle.paddingLeft - 1 &&
+                    content.worldBound.xMax <= bounds.xMax - welcome.View.resolvedStyle.paddingRight + 1 &&
+                    content.worldBound.yMin >= bounds.yMin + welcome.View.resolvedStyle.paddingTop - 1 &&
+                    content.worldBound.yMax <= bounds.yMax - welcome.View.resolvedStyle.paddingBottom + 1,
+                    "Entire intro fits the available screen, including short Editor viewports.");
+                ScreenCapture.CaptureScreenshot(Path.Combine(output, "intro-fit-" + size.x + "x" + size.y + ".png"));
+                yield return null;
+                Require(welcome.View.Query<Button>().ToList().Count == 0, "No skip control at any screen size.");
+                welcome.Dispose();
+            }
+            PreviewSize(390, 844);
+            checks.Add(movingPipFrames + " moving Pip frames and " + openingFrames + " opening flower frames, " + movingTitleFrames + " moving title frames; only brand text, no skip, hitch-safe motion, automatic handoff, input shielding, reduced motion, responsive fit and unchanged progress.");
+        }
+        IEnumerator Run()
+        {
+            var introChecks = RunIntro();
+            while (introChecks.MoveNext()) yield return introChecks.Current;
             yield return Settle(); game.Campaign.data.reducedMotion = true; game.Campaign.data.sound = false;
             for (int i = 0; i < 3; i++)
             {
-                game.SelectLevel(i);
+                PrepareLevelForChecks(i);
                 foreach (var id in new Solver(game.Campaign.Board).Solve(game.Campaign.State).path) { game.PlayBud(id); yield return null; }
                 Require(game.Campaign.State.outcome == "won", "Complete level " + (i + 1) + " before closing the app.");
             }
@@ -206,9 +338,9 @@ namespace BloomBounce
             yield return ReopenFromDisk();
             Require(game.Ready && game.Campaign.Board.number == 4 && game.Campaign.Current.moves.SequenceEqual(new[] { fourthMove }), "Closing mid-level resumes the unfinished move history.");
             game.ShowLevelPicker(); yield return Settle();
-            Require(game.Root.Q<Label>("completed-levels-count").text == "3 / 12 levels completed", "Chooser displays saved completion count.");
-            var replayPicker = game.Root.Q<DropdownField>("level-picker"); replayPicker.index = 0;
-            Require(replayPicker.choices[0].Contains("Completed") && !replayPicker.choices[3].Contains("Completed"), "Chooser marks completed levels accurately.");
+            Require(game.Root.Q<Label>("completed-levels-count").text == "3 / " + game.Campaign.levels.Length + " levels completed", "Chooser displays saved completion count.");
+            var replayPicker = game.Root.Q<LevelDropdown>("level-picker"); replayPicker.Choose(0);
+            Require(replayPicker.Q<Button>("level-option-1").Q<Label>(className: "option-state").text == "Done" && replayPicker.Q<Button>("level-option-4").Q<Label>(className: "option-state").text == "Play", "Chooser marks completed levels accurately.");
             Require(game.Root.Q<Button>("play-selected-level").text == "Replay level 1", "Completed selection offers replay.");
             yield return Capture("completed-level-chooser");
             Submit(game.Root.Q<Button>("play-selected-level"));
@@ -225,7 +357,7 @@ namespace BloomBounce
             {
                 PreviewSize(size.x, size.y); yield return Settle();
                 Require(Screen.width == size.x && Screen.height == size.y, "Requested portrait resolution applied.");
-                game.SelectLevel(0); yield return Settle(); Layout();
+                PrepareLevelForChecks(0); yield return Settle(); Layout();
                 var header = game.Root.Q("game-header");
                 var number = game.Root.Q<Label>("level-number");
                 Require(Mathf.Abs(number.worldBound.center.x - game.Root.worldBound.center.x) < 2, "Level number stays centered.");
@@ -249,7 +381,7 @@ namespace BloomBounce
                 Submit(game.Root.Q<Button>("close-dialog")); yield return Settle();
                 Require(game.Root.Q("settings-dialog") == null, "Close icon dismisses settings.");
                 yield return Capture("level-01-" + size.x + "x" + size.y); checks.Add("Portrait layout and picking " + size.x + "x" + size.y);
-                game.SelectLevel(11); game.Retry(); yield return Settle(); Layout();
+                PrepareLevelForChecks(game.Campaign.levels.Length - 1); game.Retry(); yield return Settle(); Layout();
                 game.Hint(); yield return Settle(); Layout();
                 yield return Capture("mobile-board-" + size.x + "x" + size.y);
                 var safe = game.Root.Q("safe-area");
@@ -276,7 +408,7 @@ namespace BloomBounce
                 game.Undo(); yield return Settle(); Layout();
                 Require(game.Root.Q("level-celebration") == null, "Undo removes completion effects and restores gameplay.");
             }
-            checks.Add("Full-height gameplay, five-by-five board, readable hints, simulated notch/home insets, reduced-motion completion and controls fit all three portrait sizes without scrolling");
+            checks.Add("Full-height gameplay, six-by-six board, readable hints, simulated notch/home insets, reduced-motion completion and controls fit all three portrait sizes without scrolling");
             PreviewSize(390, 844); yield return Settle();
             game.ShowOptions(); yield return Settle();
             var progressBeforeSettings = string.Join(",", game.Campaign.Current.moves);
@@ -296,20 +428,20 @@ namespace BloomBounce
             game.CloseOverlay();
             Submit(game.Root.Q<Button>("level-heading")); yield return Settle();
             Require(game.Root.Q("levels-dialog") != null, "Level heading opens level chooser.");
-            game.Root.Q<DropdownField>("level-picker").index = 10;
+            game.Root.Q<LevelDropdown>("level-picker").Choose(10);
             Submit(game.Root.Q<Button>("play-selected-level")); yield return Settle();
             Require(game.Campaign.Board.number == 11 && game.Root.Q<Label>("level-number").text == "11", "Chooser updates the actual level and centered number.");
             yield return Capture("header-level-11");
-            for (int i = 0; i < 12; i++)
+            for (int i = 0; i < game.Campaign.levels.Length; i++)
             {
-                game.SelectLevel(i); Submit(game.Root.Q<Button>("info-button")); yield return Settle();
+                PrepareLevelForChecks(i); Submit(game.Root.Q<Button>("info-button")); yield return Settle();
                 Require(game.Root.Q<Label>("level-focus-copy").text == LevelGuide.FocusText(game.Campaign.Board), "Info follows selected level.");
                 if (i == 0) Require(!game.Root.Query<Label>().ToList().Any(l => l.text == "One-use lily crossing"), "Early info does not teach absent mechanics.");
-                if (i == 3 || i == 10) yield return Capture("level-info-" + (i + 1));
+                if (i == 3 || i == 10 || i == 12 || i == 16 || i == 20) yield return Capture("level-info-" + (i + 1));
                 game.CloseOverlay();
             }
-            checks.Add("Compact centered header, gear/info/close/chooser buttons, all four independent saved settings, level-specific rules for 12 gardens");
-            game.SelectLevel(10); game.Retry();
+            checks.Add("Compact centered header, gear/info/close/chooser buttons, all four independent saved settings, level-specific rules for 24 gardens");
+            PrepareLevelForChecks(10); game.Retry();
             var pipFace = game.Root.Q<PetFace>("face-pip");
             var noriFace = game.Root.Q<PetFace>("face-nori");
             pipFace.Pose(.08f, false); noriFace.Pose(.08f, false);
@@ -319,7 +451,7 @@ namespace BloomBounce
             pipFace.Pose(.08f, true); Require(!pipFace.Blinking, "Reduced motion keeps eyes still.");
             foreach (var friend in new[] { "Pip", "Nori" })
             {
-                game.SelectLevel(friend == "Pip" ? 0 : 2);
+                PrepareLevelForChecks(friend == "Pip" ? 0 : 2);
                 game.Retry(); game.Campaign.data.reducedMotion = friend == "Nori";
                 foreach (var id in InvalidLandingPath(game.Campaign.Board, friend))
                 {
@@ -343,7 +475,7 @@ namespace BloomBounce
             var heard = new List<GardenCue>();
             Action<GardenCue> recordCue = cue => heard.Add(cue);
             game.Feedback.CuePlayed += recordCue;
-            game.SelectLevel(11); game.Retry();
+            PrepareLevelForChecks(game.Campaign.levels.Length - 1); game.Retry();
             SendMessage("OnApplicationFocus", true);
             game.Campaign.data.sound = true; game.Campaign.data.music = true; game.Campaign.data.reducedMotion = false;
             game.Feedback.Apply(game.Campaign.data);
@@ -371,12 +503,12 @@ namespace BloomBounce
             float celebrationDeadline = Time.realtimeSinceStartup + 4;
             while (game.CompletionPending && Time.realtimeSinceStartup < celebrationDeadline) yield return null;
             Require(!game.CompletionPending && game.Root.Q("level-celebration") == null, "The entire performance cleans itself up.");
-            Require(game.Campaign.Board.number == 12 && game.Campaign.State.outcome == "won", "Final level stays complete without attempting level 13 or looping to level 1.");
+            Require(game.Campaign.Board.number == game.Campaign.levels.Length && game.Campaign.State.outcome == "won", "Final level stays complete without attempting an absent level or looping to level 1.");
             foreach (var cue in new[] { GardenCue.Bloom, GardenCue.Jump, GardenCue.Water, GardenCue.Stone, GardenCue.Lily, GardenCue.Drift, GardenCue.Complete })
                 Require(heard.Contains(cue), "Real gameplay triggers the matching audio: " + cue);
             int afterWin = heard.Count;
             game.PlayBud("A"); Require(heard.Count == afterWin, "Finished level taps do not replay gameplay sounds.");
-            game.SelectLevel(1); game.Retry(); heard.Clear();
+            PrepareLevelForChecks(1); game.Retry(); heard.Clear();
             game.PlayBud("D"); game.PlayBud("D");
             Require(heard.SequenceEqual(new[] { GardenCue.Unavailable }), "Invalid taps have one gentle, throttled cue and no bloom/jump.");
             game.Campaign.data.sound = false; game.Feedback.Apply(game.Campaign.data);
@@ -386,28 +518,29 @@ namespace BloomBounce
             game.Feedback.CuePlayed -= recordCue;
             game.Campaign.data.reducedMotion = true;
             checks.Add("Piano-only music at quiet gain, one-second magical bloom, droplet buttons, real bloom/jump/water/stone/lily/current/completion events, throttled invalid taps and independent immediate mute");
-            for (int i = 0; i < 12; i++)
+            for (int i = 0; i < game.Campaign.levels.Length; i++)
             {
-                game.SelectLevel(i); game.Retry(); yield return Settle(); Layout();
+                PrepareLevelForChecks(i); game.Retry(); yield return Settle(); Layout();
+                if (i >= 12) yield return Capture("chapter-two-level-" + (i + 1));
                 SendMessage("OnApplicationFocus", true);
                 var solution = new Solver(game.Campaign.Board).Solve(game.Campaign.State).path;
                 foreach (var id in solution) { game.PlayBud(id); yield return null; }
                 Require(game.Campaign.State.outcome == "won", "Runtime solution level " + (i + 1));
                 Require(game.Campaign.data.earned.Contains(game.Campaign.Board.id), "Runtime reward.");
                 Require(game.Root.Q("level-celebration") != null, "Every level gets a completion reveal.");
-                var next = game.Root.Q<Button>("next"); Require((next.resolvedStyle.display != DisplayStyle.None) == (i < 11), "Next level availability.");
+                var next = game.Root.Q<Button>("next"); Require((next.resolvedStyle.display != DisplayStyle.None) == (i < game.Campaign.levels.Length - 1), "Next level availability.");
                 game.Undo(); Require(game.Campaign.State.outcome != "won", "Undo win."); game.PlayBud(solution.Last());
                 Require(game.Campaign.data.earned.Count(id => id == game.Campaign.Board.id) == 1, "Runtime repeated reward is safe.");
-                if (i == 11) yield return Capture("level-12-complete");
+                if (i == game.Campaign.levels.Length - 1) yield return Capture("level-12-complete");
                 float autoDeadline = Time.realtimeSinceStartup + 4;
                 while (game.CompletionPending && Time.realtimeSinceStartup < autoDeadline) yield return null;
                 Require(!game.CompletionPending, "Automatic completion sequence finishes for level " + (i + 1) + "; elapsed=" + game.CompletionElapsed + ", frame=" + Time.unscaledDeltaTime + ", focus=" + typeof(BloomGame).GetField("appFocused", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(game));
-                Require(game.Campaign.data.active == Math.Min(i + 1, 11), "Each level automatically advances exactly once; final level stays complete.");
-                if (i < 11) Require(game.Campaign.State.outcome == "playing", "The next garden is playable.");
+                Require(game.Campaign.data.active == Math.Min(i + 1, game.Campaign.levels.Length - 1), "Each level automatically advances exactly once; final level stays complete.");
+                if (i < game.Campaign.levels.Length - 1) Require(game.Campaign.State.outcome == "playing", "The next garden is playable.");
             }
-            checks.Add("All 12 solutions and Pip celebrations, automatic progression through 1–12, reduced-motion progression, undo/repeated rewards, final level stops without wrapping");
+            checks.Add("All 24 solutions and Pip celebrations, automatic progression through 1–24, reduced-motion progression, undo/repeated rewards, final level stops without wrapping");
             game.ShowLevelPicker(); yield return Settle();
-            game.Root.Q<DropdownField>("level-picker").index = 0;
+            game.Root.Q<LevelDropdown>("level-picker").Choose(0);
             Require(game.Root.Q<Button>("play-selected-level").text == "Replay level 1", "All-complete chooser still offers a replay.");
             Submit(game.Root.Q<Button>("play-selected-level")); yield return Settle();
             Require(!game.CompletionPending && game.Root.Q("level-celebration") == null && game.Campaign.State.outcome == "playing" && game.Campaign.Current.moves.Count == 0, "Reopening a completed level starts a fresh playable board without a celebration or automatic navigation.");
@@ -417,8 +550,8 @@ namespace BloomBounce
             foreach (var id in firstSolution) { game.PlayBud(id); yield return null; }
             Submit(game.Root.Q<Button>("next"));
             Require(game.Campaign.Board.number == 2, "Next-level button advances the actual campaign.");
-            Require(game.Campaign.State.outcome == "playing" && game.Campaign.data.earned.Count == 12, "An already completed next garden restarts while its charm is retained.");
-            game.SelectLevel(0); game.Retry();
+            Require(game.Campaign.State.outcome == "playing" && game.Campaign.data.earned.Count == game.Campaign.levels.Length, "An already completed next garden restarts while its charm is retained.");
+            PrepareLevelForChecks(0); game.Retry();
             foreach (var id in firstSolution) { game.PlayBud(id); yield return null; }
             game.ShowOptions(); float heldTime = game.CompletionElapsed;
             yield return new WaitForSecondsRealtime(BloomCelebration.Duration + .2f);
@@ -436,11 +569,11 @@ namespace BloomBounce
             Require(game.Campaign.Board.number == 2, "Returning to the game resumes progression once.");
             foreach (var cancel in new[] { "undo", "retry", "choose", "next" })
             {
-                game.SelectLevel(0); game.Retry();
+                PrepareLevelForChecks(0); game.Retry();
                 foreach (var id in firstSolution) { game.PlayBud(id); yield return null; }
                 if (cancel == "undo") game.Undo();
                 else if (cancel == "retry") game.Retry();
-                else if (cancel == "choose") game.SelectLevel(4);
+                else if (cancel == "choose") PrepareLevelForChecks(4);
                 else Submit(game.Root.Q<Button>("next"));
                 int chosen = game.Campaign.data.active;
                 Require(!game.CompletionPending, "Action cancels pending progression: " + cancel);
@@ -448,13 +581,13 @@ namespace BloomBounce
                 Require(game.Campaign.data.active == chosen, "No delayed extra level jump after " + cancel);
             }
             checks.Add("No card, unchanged Pip, sparkles behind him, timed cleanup, settings/background/focus suspension, completed-level replays start fresh, undo/retry/chooser/manual-next cancel delayed navigation");
-            game.SelectLevel(8); game.Retry(); yield return Capture("level-09-two-ponds");
-            game.SelectLevel(10); game.Retry(); foreach (string id in new[] { "F", "C", "D", "E" }) game.PlayBud(id);
+            PrepareLevelForChecks(8); game.Retry(); yield return Capture("level-09-two-ponds");
+            PrepareLevelForChecks(10); game.Retry(); foreach (string id in new[] { "F", "C", "D", "E" }) game.PlayBud(id);
             yield return Capture("level-11-current");
-            game.SelectLevel(0); game.Retry(); game.Campaign.data.reducedMotion = false;
+            PrepareLevelForChecks(0); game.Retry(); game.Campaign.data.reducedMotion = false;
             game.PlayBud("C"); Require(game.Busy, "Animation starts."); yield return null; game.Undo();
             Require(!game.Busy && game.Campaign.Current.moves.Count == 0, "Undo cancels animation and restores turn.");
-            game.PlayBud("C"); game.SelectLevel(1); Require(!game.Busy && game.Campaign.Board.number == 2, "Navigation cancels animation.");
+            game.PlayBud("C"); PrepareLevelForChecks(1); Require(!game.Busy && game.Campaign.Board.number == 2, "Navigation cancels animation.");
             game.Retry(); var count = game.Campaign.Current.moves.Count; game.PlayBud("D"); Require(game.Campaign.Current.moves.Count == count, "Dry tap costs no turn.");
             game.PlayBud("E"); SendMessage("OnApplicationPause", true); Require(!game.Busy && game.Campaign.Current.moves.Count == 1, "Pause commits consistent turn.");
             checks.Add("Animated undo, navigation, harmless dry tap and pause");
@@ -474,6 +607,41 @@ namespace BloomBounce
             Require(game.GetComponentsInChildren<AudioSource>().Length == 4, "Re-enable keeps music, voice and exactly two capped effects channels.");
             Layout();
             checks.Add("Pause/focus while disabled and initializing, re-enable restores progress without duplicate components");
+            int beforeChallengeLevel = game.Campaign.data.active;
+            string earnedBeforeChallenge = string.Join(",", game.Campaign.data.earned);
+            game.ShowLevelPicker(); yield return Settle();
+            game.Root.Q<LevelDropdown>("level-picker").Choose(3);
+            Submit(game.Root.Q<Button>("level-share")); yield return Settle();
+            Require(game.Root.Q<Label>("challenge-code").text == FriendChallenges.Code(game.Campaign.levels[3]), "Share uses the chosen level without navigating.");
+            Require(game.Campaign.data.active == beforeChallengeLevel, "Previewing a share preserves the current game.");
+            yield return Capture("friend-challenge");
+            Submit(game.Root.Q<Button>("enter-challenge")); yield return Settle();
+            game.Root.Q<TextField>("challenge-input").value = "incorrect";
+            Submit(game.Root.Q<Button>("preview-challenge")); yield return Settle();
+            Require(game.Root.Q("challenge-entry-dialog") != null && game.Campaign.data.active == beforeChallengeLevel, "Bad code cannot navigate.");
+            game.Root.Q<TextField>("challenge-input").value = FriendChallenges.Code(game.Campaign.levels[3]);
+            Submit(game.Root.Q<Button>("preview-challenge")); yield return Settle();
+            Require(game.Root.Q("challenge-preview-dialog") != null && game.Campaign.data.active == beforeChallengeLevel, "Valid code shows confirmation before replacing moves.");
+            yield return Capture("friend-challenge-preview");
+            Submit(game.Root.Q<Button>("play-challenge")); yield return Settle();
+            Require(game.Campaign.data.active == 3 && game.Campaign.Current.moves.Count == 0 && game.Campaign.State.outcome == "playing", "Accepted challenge starts fresh.");
+            Require(string.Join(",", game.Campaign.data.earned) == earnedBeforeChallenge, "Accepting a challenge preserves collected charms.");
+            game.Campaign.data.earned.Remove(game.Campaign.levels[3].id);
+            foreach (var size in new[] { new Vector2Int(360, 640), new Vector2Int(390, 844) }) {
+                PreviewSize(size.x, size.y); yield return Settle();
+                game.ShowReminders(); yield return Settle();
+                Require(game.Root.Q("reminders-dialog") != null, "Reminder settings open.");
+                Require(!game.Campaign.data.gardenReminders, "No silent notification opt-in.");
+                game.Root.Q<DropdownField>("reminder-time").index = 0;
+                Require(game.Campaign.data.reminderHour == 9, "Preferred reminder time saves.");
+                var bounds = game.Root.Q("reminders-dialog").Q(className: "dialog").worldBound;
+                Require(bounds.yMin >= 0 && bounds.yMax <= game.Root.worldBound.yMax + 1, "Reminders fit the viewport.");
+                yield return Capture("garden-reminders-" + size.x);
+                game.CloseOverlay();
+                Layout();
+            }
+            checks.Add("Friend challenge share preview, invalid-code rejection, confirmation, fresh start with charms retained, opt-in reminders and preferred time at two phone sizes");
+
             yield return Settle();
         }
     }

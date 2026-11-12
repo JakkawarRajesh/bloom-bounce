@@ -17,7 +17,7 @@ namespace BloomBounce.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Stop Play mode before preparing or building Bloom Bounce.");
             PlayerSettings.companyName = "Bloom Bounce"; PlayerSettings.productName = "Bloom Bounce";
-            PlayerSettings.bundleVersion = "0.1.2";
+            PlayerSettings.bundleVersion = "0.1.8";
             PlayerSettings.SplashScreen.showUnityLogo = false;
             PlayerSettings.SplashScreen.show = false;
             PlayerSettings.SplashScreen.backgroundColor = new Color(1f, 249f / 255f, 237f / 255f);
@@ -31,7 +31,7 @@ namespace BloomBounce.Editor
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel36;
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-            PlayerSettings.Android.bundleVersionCode = 3;
+            PlayerSettings.Android.bundleVersionCode = 9;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
             PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Android, ManagedStrippingLevel.Low);
@@ -55,9 +55,9 @@ namespace BloomBounce.Editor
         }
         static void Build(BuildTarget target, string output)
         {
-            Prepare(); NativeVerification.RunAll();
+            Prepare(); NativeVerification.RunAll(); ExpansionVerification.RunAll(); SocialVerification.RunAll(); ProgressionVerification.RunAll();
             Directory.CreateDirectory(Path.GetDirectoryName(output));
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { Scene }, locationPathName = output, target = target, options = BuildOptions.Development });
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { Scene }, locationPathName = output, target = target, options = target == BuildTarget.Android ? BuildOptions.None : BuildOptions.Development });
             Directory.CreateDirectory("Logs");
             File.WriteAllText("Logs/build-" + target + ".txt", report.summary.result + "\n" + report.summary.totalErrors + " errors\n" + report.summary.totalSize + " bytes\n" + output);
             if (report.summary.result != BuildResult.Succeeded) throw new InvalidOperationException("Build failed: " + report.summary.result);
@@ -68,6 +68,7 @@ namespace BloomBounce.Editor
         {
             EditorUserBuildSettings.buildAppBundle = false;
             Build(BuildTarget.Android, "Builds/Android/BloomBounce.apk");
+            File.Copy("Builds/Android/BloomBounce.apk", "Builds/Android/BloomBounce-" + PlayerSettings.bundleVersion + ".apk", true);
         }
         [MenuItem("Bloom Bounce/4. Export iOS Xcode project")]
         public static void IOS()
@@ -83,12 +84,31 @@ namespace BloomBounce.Editor
         }
 
         [MenuItem("Bloom Bounce/6. Run isolated runtime checks")]
-        public static void RuntimeChecks()
+        public static void RuntimeChecks() => StartRuntimeChecks(false);
+
+        [MenuItem("Bloom Bounce/7. Verify mobile UI and level locks")]
+        public static void MobileUiChecks()
+        {
+            ProgressionVerification.RunAll();
+            StartRuntimeChecks(true);
+        }
+        [MenuItem("Bloom Bounce/8. Verify hold explanations")]
+        public static void InspectionChecks() => StartRuntimeChecks(false, true);
+
+        [MenuItem("Bloom Bounce/9. Verify honey pots")]
+        public static void HoneyChecks() => StartRuntimeChecks(false, false, true);
+
+        static void StartRuntimeChecks(bool polish, bool inspection = false, bool honey = false)
         {
             Prepare();
             EditorSceneManager.OpenScene(Scene);
             Directory.CreateDirectory("Logs/RuntimeSmoke");
-            File.WriteAllText("Logs/RuntimeSmoke/runtime-report.json", "{\"passed\":false,\"status\":\"starting\"}");
+            File.WriteAllText("Logs/RuntimeSmoke/" + (honey ? "honey-report.json" : inspection ? "inspection-report.json" : polish ? "ui-polish-report.json" : "runtime-report.json"), "{\"passed\":false,\"status\":\"starting\"}");
+            SessionState.SetBool("BloomBounce.FocusHoney", honey);
+            SessionState.SetBool("BloomBounce.FocusPolish", polish);
+            SessionState.SetBool("BloomBounce.FocusInspection", inspection);
+            SessionState.SetBool("BloomBounce.FocusIntro", false);
+            SessionState.SetBool("BloomBounce.FocusExpansionUI", false);
             SessionState.SetBool("BloomBounce.RunRuntimeChecks", true);
             EditorApplication.isPlaying = true;
         }
@@ -98,6 +118,9 @@ namespace BloomBounce.Editor
         [MenuItem("Bloom Bounce/4. Export iOS Xcode project", true)]
         [MenuItem("Bloom Bounce/5. Build desktop verification player", true)]
         [MenuItem("Bloom Bounce/6. Run isolated runtime checks", true)]
+        [MenuItem("Bloom Bounce/7. Verify mobile UI and level locks", true)]
+        [MenuItem("Bloom Bounce/8. Verify hold explanations", true)]
+        [MenuItem("Bloom Bounce/9. Verify honey pots", true)]
         static bool CanPrepareOrBuild()
         {
             return !EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isCompiling;

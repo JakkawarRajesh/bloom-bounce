@@ -3,7 +3,7 @@
 .content { width: 100%; max-width: 540px; flex-grow: 1; flex-basis: 0; min-height: 0; padding: 0 12px 10px; align-items: stretch; }
 .board-stage { flex-grow: 1; flex-basis: 0; min-height: 0; align-items: center; justify-content: center; margin-top: 8px; margin-bottom: 12px; }
 .play-dock { flex-shrink: 0; }
-.play-caption { height: 23px; margin: 7px 0 0; padding: 0; font-size: 11px; color: rgb(104,124,95); -unity-text-align: middle-center; }
+.play-caption { height: 23px; margin: 7px 0 0; padding: 0; font-size: 12px; color: rgb(80,104,77); -unity-text-align: middle-center; }
 .row { flex-direction: row; align-items: center; justify-content: space-between; }
 .game-header { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; max-width: 540px; min-height: 80px; flex-shrink: 0; padding: 8px 16px 4px; }
 .icon-button { width: 48px; height: 48px; min-width: 48px; min-height: 48px; flex-shrink: 0; padding: 10px; margin: 0; align-items: center; justify-content: center; border-width: 1px; border-color: rgb(218,227,198); border-bottom-width: 3px; border-radius: 19px; background-color: rgb(255,253,245); }
@@ -14,13 +14,22 @@
 .level-heading { background-color: rgba(0,0,0,0); border-width: 0; border-radius: 16px; padding: 2px 25px; margin: 0; min-height: 62px; align-items: center; justify-content: center; }
 .level-heading:hover { background-color: rgb(242,244,223); }
 .level-heading:focus { border-width: 1px; border-color: rgb(82,137,104); }
-.level-eyebrow { font-size: 11px; letter-spacing: 2px; color: rgb(106,127,99); margin: 0; padding: 0; }
+.level-eyebrow { font-size: 12px; letter-spacing: .25px; color: rgb(80,104,77); margin: 0; padding: 0; }
 .level-number { font-size: 29px; -unity-font-style: bold; color: rgb(47,83,63); margin: 0; padding: 0; -unity-text-align: middle-center; }
-.small { font-size: 12px; color: rgb(82,102,83); white-space: normal; }
+.level-value { align-self: center; justify-content: center; }
+.level-value .garden-icon { position: absolute; left: 100%; top: 40%; width: 13px; min-width: 13px; height: 13px; margin-left: 3px; }
 .counter { height: 32px; flex-shrink: 0; font-size: 13px; margin: 0 2px; }
 .home-progress { margin: 0; -unity-font-style: bold; color: rgb(65,99,65); }
-.collection-pill { background-color: rgb(242,240,218); border-radius: 15px; padding: 3px 9px 3px 5px; }
-.collection-flower { width: 20px; height: 20px; margin-right: 3px; }
+.collection-pill {
+    flex-direction: row; align-items: center; justify-content: center; flex-shrink: 0;
+    height: 28px; margin: 0; padding: 0 8px;
+    background-color: rgb(242,240,218); border-radius: 15px; border-width: 1px; border-color: rgb(214,219,193);
+}
+.collection-flower { width: 20px; height: 20px; flex-shrink: 0; margin: 0 3px 0 0; }
+.collection-count {
+    height: 20px; flex-shrink: 0; margin: 0; padding: 0;
+    font-size: 12px; color: rgb(82,102,83); white-space: nowrap; -unity-text-align: middle-left;
+}
 .picker { margin-left: 0; margin-right: 0; margin-bottom: 4px; min-height: 44px; }
 .picker .unity-base-field__input { background-color: rgb(255,253,245); color: rgb(37,60,49); border-radius: 10px; border-width: 1px; border-color: rgb(203,216,187); min-height: 44px; padding-left: 10px; font-size: 15px; }
 .board { align-self: center; background-color: rgb(200,216,172); border-radius: 18px; flex-shrink: 0; }
@@ -38,12 +47,10 @@
 .bud:focus { border-width: 2px; border-color: rgb(56,92,54); }
 .bud.hinted { border-width: 3px; border-color: rgb(56,92,54); }
 .bud-image { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-.bud-label { position: absolute; left: 5%; top: 5%; font-size: 12px; width: 20px; height: 20px; -unity-text-align: middle-center; background-color: rgb(255,253,245); border-radius: 10px; }
+.bud-label { position: absolute; left: 5%; top: 5%; font-size: 12px; width: 20px; height: 20px; margin: 0; padding: 0; -unity-text-align: middle-center; background-color: rgb(255,253,245); border-radius: 10px; }
 .bud-state { position: absolute; left: 3%; right: 3%; bottom: 2%; font-size: 11px; -unity-text-align: middle-center; background-color: rgb(255,253,245); border-radius: 6px; }
 .pet { position: absolute; }
 .pet-image { position: absolute; left: 4%; top: 0; width: 92%; height: 87%; }
-.pet.on-water .pet-image { top: 22%; height: 65%; }
-.pet.on-current .pet-image { top: 32%; height: 55%; }
 .pet-name { position: absolute; left: 0; right: 0; bottom: 0; font-size: 11px; -unity-text-align: middle-center; }
 .drop { position: absolute; width: 13px; height: 16px; border-radius: 9px; background-color: rgb(105,195,206); border-width: 1px; border-color: rgb(56,92,54); }
 .status { height: 78px; flex-shrink: 0; white-space: normal; background-color: rgb(245,244,226); border-radius: 16px; padding: 10px 14px; margin: 0 0 10px; font-size: 14px; -unity-text-align: middle-left; }
@@ -59,17 +66,18 @@
 .actions .primary { flex-grow: 1.6; margin-bottom: 0; -unity-font-style: bold; }
 .primary { background-color: rgb(56,92,54); color: rgb(255,253,242); margin-bottom: 10px; }
 .primary:hover { background-color: rgb(71,113,68); }
+.action.primary:active { background-color: rgb(45,76,44); color: rgb(255,253,242); }
 .quiet { border-width: 0; background-color: rgba(0,0,0,0); font-size: 12px; min-height: 44px; padding: 8px 3px; }
 .legend { font-size: 12px; white-space: normal; color: rgb(82,102,83); margin-top: 8px; margin-bottom: 8px; }
 .reward { border-top-width: 1px; border-top-color: rgb(203,216,187); padding-top: 12px; margin-top: 8px; align-items: center; }
 .reward-image { width: 40px; height: 40px; margin-right: 10px; }
 .reward-copy { flex-grow: 1; font-size: 13px; white-space: normal; }
-.overlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(24,42,30,0.5); align-items: center; justify-content: center; padding: 20px; }
-.dialog { width: 100%; max-width: 420px; max-height: 90%; background-color: rgb(255,253,245); border-radius: 26px; padding: 18px; border-width: 1px; border-color: rgb(218,227,198); }
+.overlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(24,42,30,0.5); align-items: center; justify-content: center; }
+.dialog { width: 100%; max-width: 420px; max-height: 100%; background-color: rgb(255,253,245); border-radius: 26px; padding: 18px; border-width: 1px; border-color: rgb(218,227,198); }
 .dialog-heading { flex-direction: row; justify-content: space-between; align-items: center; flex-shrink: 0; margin-bottom: 6px; }
 .dialog-heading .icon-button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; background-color: rgba(0,0,0,0); border-width: 0; }
 .dialog-title { font-size: 29px; -unity-font-style: bold; color: rgb(47,83,63); flex-grow: 1; white-space: normal; margin: 0; }
-.dialog-subtitle { font-size: 13px; color: rgb(109,128,99); white-space: normal; margin: 0 0 12px; }
+.dialog-subtitle { font-size: 13px; color: rgb(82,102,83); white-space: normal; margin: 0 0 12px; }
 .level-progress { font-size: 17px; -unity-font-style: bold; color: rgb(47,83,63); white-space: normal; margin: 4px 0 10px; }
 .dialog-scroll { flex-shrink: 1; min-height: 0; }
 .settings-toggle { min-height: 58px; flex-shrink: 0; flex-direction: row; align-items: center; margin: 0; padding: 4px 0; border-bottom-width: 1px; border-bottom-color: rgb(235,239,222); }
@@ -80,9 +88,9 @@
 .settings-toggle .unity-toggle__checkmark { display: none; }
 .switch-knob { width: 24px; height: 24px; border-radius: 12px; background-color: rgb(255,253,245); flex-shrink: 0; }
 .settings-toggle.is-on .switch-knob { margin-left: 20px; }
-.switch-state { width: 24px; font-size: 10px; color: rgb(112,130,105); margin-left: 5px; -unity-text-align: middle-center; }
+.switch-state { width: 25px; font-size: 12px; color: rgb(76,100,74); margin-left: 5px; -unity-text-align: middle-center; }
 .settings-toggle:focus { border-bottom-color: rgb(82,137,104); }
-.settings-note { font-size: 11px; color: rgb(112,130,105); white-space: normal; margin-top: 10px; margin-bottom: 8px; }
+.settings-note { font-size: 12px; color: rgb(76,100,74); white-space: normal; margin-top: 10px; margin-bottom: 8px; }
 .settings-action { margin-top: 12px; margin-bottom: 0; min-height: 48px; border-radius: 17px; -unity-font-style: bold; }
 .settings-credit { font-size: 12px; color: rgb(82,102,83); white-space: normal; -unity-text-align: middle-center; flex-shrink: 0; margin: 16px 0 4px; }
 .level-focus { background-color: rgb(234,242,213); border-radius: 16px; padding: 14px; margin-bottom: 17px; }
@@ -96,26 +104,13 @@
 .guide-copy { font-size: 13px; white-space: normal; color: rgb(82,102,83); margin: 0; }
 .intro-screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgb(255,249,237); align-items: center; justify-content: center; overflow: hidden; padding: 16px; }
 .intro-content { width: 330px; max-width: 100%; align-items: center; flex-shrink: 0; }
-.intro-eyebrow { font-size: 10px; letter-spacing: 2px; color: rgb(104,130,105); margin-bottom: 17px; -unity-text-align: middle-center; }
-.intro-title { font-size: 54px; -unity-font-style: bold; color: rgb(47,83,63); margin: 0; padding: 0; -unity-text-align: middle-center; }
-.intro-title-bottom { color: rgb(82,137,104); font-size: 49px; margin-top: -13px; }
 .intro-stage { width: 300px; height: 250px; flex-shrink: 0; margin-top: 4px; }
 .intro-halo { position: absolute; left: 31px; top: 26px; width: 237px; height: 208px; border-radius: 120px; background-color: rgb(230,240,210); }
 .intro-ground { position: absolute; left: 34px; top: 213px; width: 239px; height: 23px; border-radius: 50%; background-color: rgb(198,220,171); }
 .intro-pip { position: absolute; left: 35px; top: 55px; width: 184px; height: 184px; transform-origin: 50% 85%; }
 .intro-bud { position: absolute; left: 181px; top: 101px; width: 101px; height: 123px; transform-origin: 50% 85%; }
 .intro-flower { position: absolute; left: 165px; top: 76px; width: 132px; height: 151px; transform-origin: 50% 85%; }
-.intro-sleepy { position: absolute; left: 210px; top: 65px; font-size: 18px; -unity-font-style: bold; color: rgb(105,143,111); rotate: 9deg; }
-.intro-surprise { position: absolute; left: 115px; top: 36px; width: 29px; height: 31px; background-color: rgb(255,253,245); color: rgb(86,113,73); border-radius: 17px; -unity-text-align: middle-center; -unity-font-style: bold; font-size: 23px; }
 .intro-petal { position: absolute; width: 7px; height: 11px; border-radius: 6px; }
-.intro-caption { font-size: 18px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(62,91,65); white-space: normal; min-height: 28px; margin-top: 6px; }
-.intro-tagline { font-size: 12px; color: rgb(118,136,108); margin-top: 7px; -unity-text-align: middle-center; }
-.intro-skip { min-height: 44px; margin-top: 26px; padding: 8px 18px; background-color: rgb(247,245,228); color: rgb(91,119,92); border-width: 1px; border-color: rgb(218,227,198); border-radius: 23px; font-size: 12px; }
-.intro-skip:hover { background-color: rgb(235,240,216); }
-.intro-skip:focus { border-width: 2px; border-color: rgb(82,137,104); }
-.intro-cloud { position: absolute; background-color: rgb(242,244,223); border-radius: 120px; width: 220px; height: 100px; }
-.intro-cloud-left { left: -90px; top: 12%; rotate: -18deg; }
-.intro-cloud-right { right: -100px; bottom: 10%; rotate: -18deg; }
 .celebration { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; overflow: hidden; }
 .celebration-actor { width: 290px; height: 290px; flex-shrink: 0; }
 .celebration-glow { position: absolute; left: 67px; top: 58px; width: 156px; height: 156px; border-radius: 90px; background-color: rgba(255,238,177,0.55); }
@@ -123,3 +118,172 @@
 .celebration-sparkle { position: absolute; }
 .celebration-shadow { position: absolute; left: 90px; top: 216px; width: 110px; height: 16px; border-radius: 50%; background-color: rgb(142,172,108); }
 .celebration-pip { position: absolute; left: 57px; top: 55px; width: 176px; height: 176px; transform-origin: 50% 90%; }
+
+.social-preview { flex-direction: row; align-items: center; padding: 13px; margin-bottom: 10px; border-radius: 18px; background-color: rgb(234,242,213); }
+.challenge-code { font-size: 21px; -unity-font-style: bold; -unity-text-align: middle-center; letter-spacing: 1px; padding: 12px 5px; background-color: rgb(247,245,228); border-radius: 14px; flex-shrink: 0; }
+.social-feedback { font-size: 13px; white-space: normal; color: rgb(62,91,65); margin: 10px 0 0; min-height: 18px; flex-shrink: 0; }
+.challenge-input, .reminder-picker { flex-direction: column; align-items: stretch; margin: 12px 0; flex-shrink: 0; }
+.challenge-input > .unity-base-field__label, .reminder-picker > .unity-base-field__label { min-width: 0; font-size: 14px; margin: 0 0 6px; }
+.challenge-input > .unity-base-field__input, .reminder-picker > .unity-base-field__input { min-height: 48px; font-size: 17px; padding: 10px; border-radius: 12px; background-color: rgb(255,253,245); border-width: 1px; border-color: rgb(181,203,154); color: rgb(47,83,63); }
+
+
+/* Chapter two: distinct shape, text and counters as well as color. */
+.feature-glyph { position: absolute; left: 2%; top: 2%; width: 96%; height: 90%; }
+.feature-glyph.guide-art { position: relative; left: 0; top: 0; width: 48px; height: 48px; }
+.link-label { position: absolute; bottom: 2px; left: 1px; right: 1px; font-size: 9px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(47,83,63); background-color: rgba(255,253,245,0.75); border-radius: 5px; }
+.leaf-tile { border-width: 2px; border-color: rgb(127,169,74); }
+.leaf-tile.leaf-pressed { border-color: rgb(210,177,88); background-color: rgb(231,237,191); }
+.occupied-tile.leaf-tile .feature-glyph { opacity: 1; }
+.pet .leaf-badge { top: 0; right: 0; background-color: rgb(244,229,168); }
+.gate-open { background-color: rgb(230,239,204); }
+.gate-closed { background-color: rgb(215,226,180); }
+.honey-bud { background-color: rgba(248,211,124,0.12); border-radius: 12px; }
+.feature-name { position: absolute; bottom: 1px; left: 1px; right: 1px; font-size: 9px; -unity-text-align: middle-center; color: rgb(64,83,130); }
+.echo-bud { background-color: rgba(223,205,237,0.28); border-radius: 12px; }
+.echo-count { position: absolute; bottom: 1px; right: 2px; font-size: 10px; -unity-font-style: bold; color: rgb(94,62,122); background-color: rgb(245,233,252); border-radius: 6px; padding: 0 3px; }
+.leaf-badge { position: absolute; top: 2px; right: 1px; font-size: 9px; -unity-font-style: bold; color: rgb(58,92,45); background-color: rgb(212,234,161); border-radius: 5px; padding: 0 2px; }
+
+.expanded-garden .game-header { min-height: 72px; padding-top: 4px; }
+.expanded-garden .counter { height: 28px; }
+.expanded-garden .board-stage { margin-top: 4px; margin-bottom: 6px; }
+.expanded-garden .status { height: 72px; font-size: 13px; padding: 8px 12px; margin-bottom: 6px; }
+.expanded-garden .actions, .expanded-garden .actions .action { height: 48px; min-height: 48px; }
+.expanded-garden .play-caption { height: 19px; margin-top: 3px; }
+.expanded-garden .content { padding-bottom: 6px; }
+.expanded-garden .water-name, .expanded-garden .tile-name, .expanded-garden .pet-name, .expanded-garden .bud-state { font-size: 10px; }
+
+/* Brand-only intro. No captions or skip controls. */
+.intro-title { font-size: 54px; -unity-font-style: bold; color: rgb(47,83,63); margin: 0; padding: 0; -unity-text-align: middle-center; }
+.intro-title-bottom { font-size: 49px; color: rgb(82,137,104); margin-bottom: 4px; }
+/* Vertical-only, width-contained level chooser. */
+.dialog-content { width: 100%; min-width: 0; max-width: 100%; }
+.level-dropdown { width: 100%; min-width: 0; flex-shrink: 0; }
+.level-picker-toggle { flex-direction: row; align-items: center; min-height: 54px; padding: 8px 10px; margin: 0; border-width: 1px; border-color: rgb(180,201,156); border-radius: 14px; background-color: rgb(240,245,224); }
+.level-picker-value { flex-grow: 1; flex-shrink: 1; min-width: 0; margin: 0; font-size: 14px; -unity-font-style: bold; color: rgb(47,83,63); white-space: normal; }
+.level-picker-toggle .garden-icon { width: 20px; height: 20px; min-width: 20px; margin-left: 6px; }
+.level-options { width: 100%; min-width: 0; height: 212px; overflow: hidden; margin-top: 6px; border-width: 1px; border-color: rgb(216,228,197); border-radius: 14px; background-color: rgb(250,251,241); }
+.level-options-content { width: 100%; min-width: 0; padding: 4px; }
+.level-option { flex-direction: row; align-items: center; min-height: 48px; flex-shrink: 0; margin: 2px 0; padding: 4px 8px; border-width: 0; border-radius: 10px; background-color: rgba(0,0,0,0); }
+.level-option:hover, .level-option:focus { background-color: rgb(233,242,216); }
+.level-option.is-selected { background-color: rgb(221,236,199); }
+.level-option.is-locked:disabled { opacity: 1; }
+.option-number { width: 25px; height: 25px; flex-shrink: 0; border-radius: 9px; background-color: rgb(231,239,214); font-size: 12px; -unity-text-align: middle-center; margin: 0 8px 0 0; color: rgb(64,94,62); }
+.option-title { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: 13px; color: rgb(47,83,63); white-space: normal; margin: 0; }
+.option-state { font-size: 10px; flex-shrink: 0; margin: 0 0 0 6px; color: rgb(91,117,82); }
+.option-lock { width: 14px; height: 14px; min-width: 14px; margin-left: 4px; opacity: .65; }
+.is-locked .option-title, .is-locked .option-state { color: rgb(95,109,90); }
+
+/* Keep captions below faces and hide labels beneath a standing/moving friend. */
+.pet-image { position: absolute; left: 4%; top: 0; width: 92%; height: auto; bottom: 14px; }
+.pet-name { height: 13px; margin: 0; padding: 0; white-space: nowrap; }
+.occupied-tile .home-image, .occupied-tile .feature-glyph { opacity: .24; }
+.leaf-badge { flex-direction: row; align-items: center; height: 15px; padding: 0 3px 0 1px; }
+.leaf-badge .garden-icon { width: 12px; height: 12px; min-width: 12px; }
+.leaf-number { font-size: 9px; margin: 0 0 0 1px; padding: 0; color: rgb(58,92,45); }
+.leaf-bud .leaf-base { left: 0; top: 0; width: 100%; height: 100%; }
+.leaf-bud .bud-image { left: 10%; top: 2%; width: 80%; height: 83%; }
+
+.level-picker-value, .option-title { -unity-text-align: middle-left; }
+.level-scrollbar { width: 8px; min-width: 8px; margin: 7px 3px; background-color: rgba(0,0,0,0); border-width: 0; }
+.level-scrollbar .unity-base-slider { margin: 0; padding: 0; background-image: none; background-color: rgba(0,0,0,0); border-width: 0; }
+.level-scrollbar .unity-base-slider__tracker { width: 4px; margin: 0; border-width: 0; border-radius: 4px; background-color: rgb(234,240,219); }
+.level-scrollbar .unity-base-slider__dragger { width: 6px; min-width: 6px; margin: 0; border-width: 0; border-radius: 4px; background-image: none; background-color: rgb(167,190,143); }
+.level-scrollbar .unity-base-slider__dragger-border { display: none; }
+
+/* Reserve the same clear caption space for each named home. */
+.home-image { height: auto; bottom: 14px; }
+.tile-name { bottom: 0; height: 13px; margin: 0; padding: 0; white-space: nowrap; }
+
+/* A rounded lightbulb is the next-move action; keep its touch target generous. */
+.actions .hint-action { width: 56px; min-width: 56px; height: 52px; min-height: 48px; flex-grow: 0; flex-shrink: 0; margin: 0 7px; padding: 7px; border-radius: 26px; background-color: rgb(251,239,199); border-color: rgb(218,199,142); }
+.actions .hint-action .garden-icon { width: 34px; height: 34px; min-width: 34px; }
+.actions .hint-action:hover { background-color: rgb(255,231,172); }
+.actions .hint-action:active { background-color: rgb(244,217,151); }
+.actions .hint-action:disabled { opacity: .45; }
+.expanded-garden .actions .hint-action { width: 52px; min-width: 52px; height: 48px; }
+.bud.hinted { border-color: rgb(189,127,53); background-color: rgba(255,224,137,.28); }
+
+
+/* Unlabelled pieces use the full tile. Keep only functional letters/counts/directions. */
+.pet-image { left: 0; top: 0; width: 100%; height: 100%; bottom: auto; }
+.occupied-bud { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.occupied-bud-art { position: absolute; left: -16%; top: 30%; width: 68%; height: 68%; }
+.occupied-bud-letter { position: absolute; left: 0; top: 0; width: 16px; height: 16px; margin: 0; padding: 0; font-size: 11px; -unity-text-align: middle-center; color: rgb(38, 73, 56); background-color: rgb(255, 253, 241); border-radius: 8px; }
+.water-ring { position: absolute; border-width: 2px; border-color: rgb(90, 182, 186); border-radius: 100px; }
+.home-image { left: 2%; top: 2%; width: 96%; height: 96%; bottom: auto; }
+.leaf-bud .bud-image { left: 5%; top: 0; width: 90%; height: 94%; }
+.pet-current { position: absolute; right: -2px; top: -2px; width: 19px; height: 19px; margin: 0; padding: 0; font-size: 17px; -unity-text-align: middle-center; background-color: rgb(255,253,245); border-radius: 8px; }
+.water-badge { position: absolute; top: 3px; right: 3px; flex-direction: row; align-items: center; height: 18px; padding: 0 4px 0 1px; background-color: rgb(243,251,239); border-radius: 8px; }
+.water-badge .garden-icon { width: 13px; height: 14px; min-width: 13px; }
+.water-letter { font-size: 10px; margin: 0; padding: 0; color: rgb(43,94,91); }
+.gate-number { position: absolute; top: 2px; right: 3px; min-width: 16px; font-size: 10px; margin: 0; padding: 1px 4px; border-radius: 7px; background-color: rgb(242,248,221); color: rgb(58,92,45); -unity-text-align: middle-center; }
+.board.inspecting > .tile, .board.inspecting > .bud, .board.inspecting > .pet { opacity: .18; }
+.board.inspecting > .inspected-piece { opacity: 1; }
+.piece-explanation { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.piece-explanation-copy { position: absolute; margin: 0; padding: 0; }
+.piece-explanation-name, .piece-explanation-text { flex-shrink: 0; margin: 0; padding: 0; -unity-font-style: normal; color: rgb(37,68,49); white-space: normal; -unity-text-align: upper-left; }
+.piece-explanation-name { font-size: 17px; margin-bottom: 4px; }
+.piece-explanation-text { font-size: 15px; }
+
+/* One clear family throughout the game; real bold faces for headings, not faux bold. */
+.level-number, .home-progress, .actions .primary, .dialog-title, .level-progress,
+.settings-toggle .unity-toggle__label, .settings-action, .guide-title, .challenge-code,
+.link-label, .echo-count, .leaf-badge, .intro-title, .level-picker-value {
+    -unity-font-definition: resource("Fonts/NotoSans-Bold");
+    -unity-font-style: normal;
+}
+.home-check { color: rgb(255,253,242); }
+.inspect-instruction { margin-bottom: 16px; }
+
+.header-wing { flex-direction: row; align-items: center; flex-grow: 1; flex-basis: 0; min-width: 0; }
+.right-wing { justify-content: flex-end; }
+.cards-shortcut { margin-left: 5px; padding: 2px; }
+.cards-shortcut .garden-icon { width: 21px; min-width: 21px; height: 21px; }
+.badge-caption { font-size: 10px; padding: 0; margin: 0; color: rgb(54,83,65); }
+.rating-badge { height: 48px; min-width: 59px; margin: 0 5px 0 0; padding: 2px 5px; align-items: center; justify-content: center;
+    border-radius: 15px; border-width: 1px; border-bottom-width: 3px; border-color: rgb(193,209,179); background-color: rgb(237,243,224); }
+.rating-value { flex-direction: row; align-items: center; }
+.rating-value .garden-icon { width: 14px; min-width: 14px; height: 14px; }
+.rating-number { -unity-font-definition: resource("Fonts/NotoSans-Bold"); font-size: 16px; margin: 0; padding: 0 0 0 3px; }
+.album-tabs { flex-direction: row; margin: 0 0 12px; flex-shrink: 0; }
+.album-tab { flex-grow: 1; flex-basis: 0; min-width: 0; height: 44px; margin: 0 2px;
+    padding: 0 2px; border-width: 1px; border-radius: 13px; border-color: rgb(206,216,194);
+    background-color: rgb(249,248,236); color: rgb(49,81,62); font-size: 13px; }
+.album-tab.selected-tab:disabled { opacity: 1; background-color: rgb(54,93,69); color: white; }
+.album-row { flex-direction: row; align-items: center; min-height: 66px; flex-shrink: 0;
+    padding: 8px 10px; margin: 0 0 7px; border-radius: 15px; border-width: 1px;
+    border-color: rgb(218,224,200); background-color: rgb(246,246,231); }
+.album-thumb, .album-row > .album-thumb { position: relative; left: 0; top: 0;
+    width: 48px; height: 48px; margin: 0 10px 0 0; flex-shrink: 0; }
+.binder { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+.binder-slot, .card-in-hand { padding: 0; border-width: 0; background-color: rgba(0,0,0,0); }
+.binder-slot { width: 47%; max-width: 172px; margin: 3px 1% 9px; }
+.card-in-hand { width: 218px; max-width: 100%; align-self: center; margin: 3px 0 5px; }
+.trading-card { height: 292px; border-radius: 14px; padding: 5px; border-width: 2px;
+    border-bottom-width: 5px; border-right-width: 3px; border-color: rgb(116,88,53); background-color: rgb(232,186,105); }
+.card-nori { border-color: rgb(57,94,89); background-color: rgb(148,199,180); }
+.card-mallow { border-color: rgb(89,70,108); background-color: rgb(191,166,206); }
+.card-paper { flex-grow: 1; min-height: 0; padding: 7px; border-width: 1px; border-color: rgb(139,119,84); border-radius: 8px; background-color: rgb(255,247,219); }
+.card-nori .card-paper { background-color: rgb(235,247,226); }
+.card-mallow .card-paper { background-color: rgb(249,240,249); }
+.card-heading, .card-footer { flex-direction: row; align-items: center; justify-content: space-between; }
+.card-heading { margin-bottom: 5px; }
+.card-name, .card-title, .rating-number { -unity-font-definition: resource("Fonts/NotoSans-Bold"); }
+.card-name, .card-title, .card-story, .print-number, .card-imprint { margin: 0; padding: 0; -unity-text-align: middle-left; color: rgb(66,62,49); }
+.card-name { font-size: 21px; } .print-number { font-size: 10px; }
+.card-window { width: 100%; height: 121px; overflow: hidden; align-items: center; justify-content: flex-end; border-width: 2px; border-color: rgb(141,129,99); border-radius: 5px; }
+.card-landscape { position: absolute; left: 0; top: 0; bottom: 0; right: 0; }
+.card-illustration { width: 59%; height: 81%; margin-bottom: 6%; }
+.card-title { margin-top: 5px; font-size: 16px; white-space: normal; }
+.card-story { font-size: 12px; white-space: normal; }
+.card-footer { flex-grow: 1; align-items: flex-end; }
+.card-imprint { border-top-width: 1px; border-color: rgb(192,177,139); padding-top: 2px; width: 100%; font-size: 10px; }
+.mini-card { height: 169px; padding: 3px; border-radius: 9px; }
+.mini-card .card-paper { padding: 4px; }
+.mini-card .card-heading { margin-bottom: 2px; }
+.mini-card .card-name { font-size: 15px; } .mini-card .print-number { font-size: 9px; }
+.mini-card .card-window { height: 74px; } .mini-card .card-title { font-size: 12px; }
+.card-instruction { margin: 3px 0; font-size: 12px; color: rgb(69,91,72); -unity-text-align: middle-center; }
+.album-progress { margin: 14px 0 7px; }
+.mastery-summary { background-color: rgb(230,240,217); padding: 13px; border-radius: 16px; }
+.mastery-number { -unity-font-definition: resource("Fonts/NotoSans-Bold"); font-size: 30px; color: rgb(43,82,57); margin: 0 0 4px; }

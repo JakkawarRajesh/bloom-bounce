@@ -1,0 +1,6191 @@
+[
+  {
+    "number": 13,
+    "name": "A bell across the garden",
+    "min": 11,
+    "minDecisions": 8,
+    "minDelayed": 7,
+    "winningSequences": 210,
+    "states": 215,
+    "necessary": {
+      "water": true,
+      "rock": true,
+      "lily": true,
+      "current": true,
+      "bell": true
+    },
+    "solution": [
+      "H",
+      "J",
+      "L",
+      "K",
+      "E",
+      "D",
+      "A",
+      "I",
+      "P",
+      "O",
+      "N"
+    ],
+    "trace": [
+      {
+        "bud": "H",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 3
+            },
+            "to": {
+              "x": 3,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "J",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "water",
+            "phase": "bloom",
+            "id": "E",
+            "from": {
+              "x": 4,
+              "y": 3
+            },
+            "to": {
+              "x": 5,
+              "y": 1,
+              "id": "E",
+              "thirsty": true
+            }
+          },
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 3
+            },
+            "to": {
+              "x": 4,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "L",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "to": {
+              "x": 3,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "K",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 3
+            },
+            "to": {
+              "x": 4,
+              "y": 2
+            }
+          },
+          {
+            "type": "stop",
+            "phase": "push",
+            "id": "Nori",
+            "x": 2,
+            "y": 4
+          },
+          {
+            "type": "sink",
+            "x": 4,
+            "y": 3
+          },
+          {
+            "type": "drift",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 2
+            },
+            "to": {
+              "x": 4,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "E",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 1
+            },
+            "to": {
+              "x": 3,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "D",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 1
+            },
+            "to": {
+              "x": 2,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "A",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "saved": [
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 1
+            },
+            "to": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Pip"
+          }
+        ]
+      },
+      {
+        "bud": "I",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 5
+          }
+        ],
+        "saved": [
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 4
+            },
+            "to": {
+              "x": 3,
+              "y": 5
+            }
+          }
+        ]
+      },
+      {
+        "bud": "P",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 5
+          }
+        ],
+        "saved": [
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 5
+            },
+            "to": {
+              "x": 2,
+              "y": 5
+            }
+          }
+        ]
+      },
+      {
+        "bud": "O",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 5
+          }
+        ],
+        "saved": [
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 5
+            },
+            "to": {
+              "x": 1,
+              "y": 5
+            }
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 0,
+            "y": 5
+          }
+        ],
+        "saved": [
+          "Nori",
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 5
+            },
+            "to": {
+              "x": 0,
+              "y": 5
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Nori"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "name": "Ripple before the ring",
+    "min": 12,
+    "minDecisions": 8,
+    "minDelayed": 8,
+    "winningSequences": 350,
+    "states": 262,
+    "necessary": {
+      "water": true,
+      "rock": true,
+      "lily": true,
+      "current": true,
+      "bell": true
+    },
+    "solution": [
+      "A",
+      "M",
+      "B",
+      "E",
+      "C",
+      "F",
+      "H",
+      "D",
+      "G",
+      "I",
+      "J",
+      "N"
+    ],
+    "trace": [
+      {
+        "bud": "A",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "type": "water",
+            "phase": "push",
+            "id": "M",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "id": "M",
+              "x": 2,
+              "y": 4,
+              "thirsty": true
+            }
+          }
+        ]
+      },
+      {
+        "bud": "M",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 3
+            },
+            "to": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "B",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 2
+            },
+            "to": {
+              "x": 2,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "E",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 1
+            },
+            "to": {
+              "x": 3,
+              "y": 1
+            }
+          },
+          {
+            "type": "stop",
+            "phase": "push",
+            "id": "Nori",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "type": "drift",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 1
+            },
+            "to": {
+              "x": 4,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "C",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 1
+            },
+            "to": {
+              "x": 4,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "F",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 2
+            },
+            "to": {
+              "x": 4,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "H",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 0,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 0,
+              "y": 2
+            }
+          },
+          {
+            "type": "sink",
+            "x": 1,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "bud": "D",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 0,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 0,
+              "y": 2
+            },
+            "to": {
+              "x": 0,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 0,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 0,
+              "y": 3
+            },
+            "to": {
+              "x": 0,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "I",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 0,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 3
+            },
+            "to": {
+              "x": 4,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "J",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 0,
+            "y": 5
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 0,
+              "y": 4
+            },
+            "to": {
+              "x": 0,
+              "y": 5
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Nori"
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 5,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 0,
+            "y": 5
+          }
+        ],
+        "saved": [
+          "Nori",
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "to": {
+              "x": 5,
+              "y": 4
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Pip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "name": "A flower kept for later",
+    "min": 13,
+    "minDecisions": 8,
+    "minDelayed": 8,
+    "winningSequences": 90,
+    "states": 358,
+    "necessary": {
+      "water": true,
+      "rock": true,
+      "lily": true,
+      "current": true,
+      "bell": true
+    },
+    "solution": [
+      "D",
+      "H",
+      "F",
+      "E",
+      "K",
+      "L",
+      "M",
+      "G",
+      "A",
+      "B",
+      "C",
+      "N",
+      "J"
+    ],
+    "trace": [
+      {
+        "bud": "D",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "to": {
+              "x": 2,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "H",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "F",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 2
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "E",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "type": "stop",
+            "phase": "push",
+            "id": "Nori",
+            "x": 3,
+            "y": 1
+          },
+          {
+            "type": "drift",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 1,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "K",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 2,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "L",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 4
+            },
+            "to": {
+              "x": 3,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "M",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 4
+            },
+            "to": {
+              "x": 4,
+              "y": 4
+            }
+          },
+          {
+            "type": "water",
+            "phase": "push",
+            "id": "G",
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "to": {
+              "id": "G",
+              "x": 2,
+              "y": 2,
+              "thirsty": true
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 1
+            },
+            "to": {
+              "x": 2,
+              "y": 0
+            }
+          }
+        ]
+      },
+      {
+        "bud": "A",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 0
+            },
+            "to": {
+              "x": 3,
+              "y": 0
+            }
+          }
+        ]
+      },
+      {
+        "bud": "B",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 0
+            },
+            "to": {
+              "x": 4,
+              "y": 0
+            }
+          }
+        ]
+      },
+      {
+        "bud": "C",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 0
+            },
+            "to": {
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Nori"
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 5,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "to": {
+              "x": 5,
+              "y": 4
+            }
+          },
+          {
+            "type": "sink",
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "bud": "J",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 5,
+            "y": 5
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori",
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 5,
+              "y": 4
+            },
+            "to": {
+              "x": 5,
+              "y": 5
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Pip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "name": "Two paths, one chime",
+    "min": 13,
+    "minDecisions": 9,
+    "minDelayed": 8,
+    "winningSequences": 333,
+    "states": 154,
+    "necessary": {
+      "water": true,
+      "rock": true,
+      "lily": true,
+      "current": true,
+      "bell": true
+    },
+    "solution": [
+      "C",
+      "L",
+      "B",
+      "E",
+      "A",
+      "D",
+      "G",
+      "H",
+      "F",
+      "I",
+      "J",
+      "K",
+      "O"
+    ],
+    "trace": [
+      {
+        "bud": "C",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 1
+            },
+            "to": {
+              "x": 4,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "L",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 3
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "B",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "E",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 1
+            },
+            "to": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "type": "stop",
+            "phase": "push",
+            "id": "Nori",
+            "x": 4,
+            "y": 3
+          },
+          {
+            "type": "drift",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 1
+            },
+            "to": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "A",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "D",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 1,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 1,
+              "y": 4
+            }
+          },
+          {
+            "type": "water",
+            "phase": "push",
+            "id": "K",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "id": "K",
+              "x": 5,
+              "y": 3,
+              "thirsty": true
+            }
+          }
+        ]
+      },
+      {
+        "bud": "H",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 2
+            },
+            "to": {
+              "x": 5,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "F",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 5,
+              "y": 2
+            },
+            "to": {
+              "x": 5,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "I",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 5,
+              "y": 3
+            },
+            "to": {
+              "x": 5,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "J",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 1,
+              "y": 5
+            }
+          },
+          {
+            "type": "sink",
+            "x": 1,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "bud": "K",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 5
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 5,
+              "y": 4
+            },
+            "to": {
+              "x": 5,
+              "y": 5
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Nori"
+          }
+        ]
+      },
+      {
+        "bud": "O",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 5
+          }
+        ],
+        "saved": [
+          "Nori",
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 5
+            },
+            "to": {
+              "x": 0,
+              "y": 5
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Pip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "name": "Hold the leaf",
+    "min": 14,
+    "minDecisions": 9,
+    "minDelayed": 8,
+    "winningSequences": 14,
+    "states": 167,
+    "necessary": {
+      "water": true,
+      "rock": true,
+      "lily": true,
+      "current": true,
+      "bell": true,
+      "gate": true
+    },
+    "solution": [
+      "I",
+      "J",
+      "G",
+      "K",
+      "H",
+      "L",
+      "M",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "A",
+      "N"
+    ],
+    "trace": [
+      {
+        "bud": "I",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 3
+            },
+            "to": {
+              "x": 2,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "J",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 2,
+              "y": 4
+            }
+          },
+          {
+            "type": "water",
+            "phase": "push",
+            "id": "G",
+            "from": {
+              "x": 2,
+              "y": 4
+            },
+            "to": {
+              "x": 0,
+              "y": 3,
+              "id": "G",
+              "bell": true,
+              "thirsty": true
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 3
+            },
+            "to": {
+              "x": 1,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "K",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "type": "stop",
+            "phase": "push",
+            "id": "Nori",
+            "x": 3,
+            "y": 4
+          },
+          {
+            "type": "drift",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "H",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 5
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 4
+            },
+            "to": {
+              "x": 2,
+              "y": 5
+            }
+          },
+          {
+            "type": "sink",
+            "x": 2,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "bud": "L",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 5
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 5
+            },
+            "to": {
+              "x": 3,
+              "y": 5
+            }
+          }
+        ]
+      },
+      {
+        "bud": "M",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 5
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 5
+            },
+            "to": {
+              "x": 4,
+              "y": 5
+            }
+          }
+        ]
+      },
+      {
+        "bud": "B",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 5
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "to": {
+              "x": 2,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "C",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 5
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 1
+            },
+            "to": {
+              "x": 3,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "D",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 5
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 1
+            },
+            "to": {
+              "x": 4,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "E",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 5,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 5
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 1
+            },
+            "to": {
+              "x": 5,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "F",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 5,
+            "y": 0
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 5
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 5,
+              "y": 1
+            },
+            "to": {
+              "x": 5,
+              "y": 0
+            }
+          }
+        ]
+      },
+      {
+        "bud": "A",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 5
+          }
+        ],
+        "saved": [
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 5,
+              "y": 0
+            },
+            "to": {
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Pip"
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 5
+          }
+        ],
+        "saved": [
+          "Nori",
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 5
+            },
+            "to": {
+              "x": 5,
+              "y": 5
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Nori"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "name": "Between push and drift",
+    "min": 14,
+    "minDecisions": 10,
+    "minDelayed": 9,
+    "winningSequences": 16,
+    "states": 418,
+    "necessary": {
+      "water": true,
+      "rock": true,
+      "lily": true,
+      "current": true,
+      "bell": true,
+      "gate": true
+    },
+    "solution": [
+      "M",
+      "C",
+      "N",
+      "K",
+      "H",
+      "J",
+      "G",
+      "E",
+      "A",
+      "O",
+      "L",
+      "I",
+      "F",
+      "B"
+    ],
+    "trace": [
+      {
+        "bud": "M",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "type": "water",
+            "phase": "push",
+            "id": "C",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "id": "C",
+              "x": 2,
+              "y": 1,
+              "thirsty": true
+            }
+          }
+        ]
+      },
+      {
+        "bud": "C",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 2
+            },
+            "to": {
+              "x": 2,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 3
+            },
+            "to": {
+              "x": 2,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "K",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 4
+            },
+            "to": {
+              "x": 3,
+              "y": 4
+            }
+          },
+          {
+            "type": "stop",
+            "phase": "push",
+            "id": "Nori",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "type": "drift",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 4
+            },
+            "to": {
+              "x": 4,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "H",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 0,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 0,
+              "y": 3
+            }
+          },
+          {
+            "type": "sink",
+            "x": 1,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "bud": "J",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 0,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 0,
+              "y": 3
+            },
+            "to": {
+              "x": 0,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 0,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 0,
+              "y": 2
+            },
+            "to": {
+              "x": 0,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "E",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 0,
+              "y": 1
+            },
+            "to": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        ]
+      },
+      {
+        "bud": "A",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 0,
+              "y": 0
+            },
+            "to": {
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Nori"
+          }
+        ]
+      },
+      {
+        "bud": "O",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "to": {
+              "x": 4,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "L",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 3
+            },
+            "to": {
+              "x": 4,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "I",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 2
+            },
+            "to": {
+              "x": 4,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "F",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 1
+            },
+            "to": {
+              "x": 4,
+              "y": 0
+            }
+          }
+        ]
+      },
+      {
+        "bud": "B",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 5,
+            "y": 0
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori",
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 0
+            },
+            "to": {
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Pip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "name": "After you, little friend",
+    "min": 14,
+    "minDecisions": 11,
+    "minDelayed": 10,
+    "winningSequences": 120,
+    "states": 296,
+    "necessary": {
+      "water": true,
+      "rock": true,
+      "lily": true,
+      "current": true,
+      "bell": true,
+      "gate": true
+    },
+    "solution": [
+      "E",
+      "I",
+      "G",
+      "F",
+      "H",
+      "B",
+      "L",
+      "M",
+      "N",
+      "C",
+      "D",
+      "P",
+      "K",
+      "J"
+    ],
+    "trace": [
+      {
+        "bud": "E",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "to": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "type": "water",
+            "phase": "push",
+            "id": "H",
+            "from": {
+              "x": 2,
+              "y": 1
+            },
+            "to": {
+              "id": "H",
+              "x": 2,
+              "y": 2,
+              "thirsty": true
+            }
+          }
+        ]
+      },
+      {
+        "bud": "I",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 2
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "F",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "type": "stop",
+            "phase": "push",
+            "id": "Nori",
+            "x": 3,
+            "y": 1
+          },
+          {
+            "type": "drift",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 1,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "H",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 1
+            },
+            "to": {
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "type": "sink",
+            "x": 2,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "bud": "B",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 0
+            },
+            "to": {
+              "x": 3,
+              "y": 0
+            }
+          }
+        ]
+      },
+      {
+        "bud": "L",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 2,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "M",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 4
+            },
+            "to": {
+              "x": 3,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 4
+            },
+            "to": {
+              "x": 4,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "C",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 0
+            },
+            "to": {
+              "x": 4,
+              "y": 0
+            }
+          }
+        ]
+      },
+      {
+        "bud": "D",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 0
+            },
+            "to": {
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Nori"
+          }
+        ]
+      },
+      {
+        "bud": "P",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "to": {
+              "x": 4,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "K",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 3
+            },
+            "to": {
+              "x": 3,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "J",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori",
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 3
+            },
+            "to": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Pip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "name": "The patient gatekeeper",
+    "min": 14,
+    "minDecisions": 12,
+    "minDelayed": 12,
+    "winningSequences": 126,
+    "states": 282,
+    "necessary": {
+      "water": true,
+      "rock": true,
+      "lily": true,
+      "current": true,
+      "bell": true,
+      "gate": true
+    },
+    "solution": [
+      "D",
+      "N",
+      "O",
+      "K",
+      "H",
+      "L",
+      "M",
+      "J",
+      "G",
+      "B",
+      "A",
+      "I",
+      "C",
+      "F"
+    ],
+    "trace": [
+      {
+        "bud": "D",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 3
+            },
+            "to": {
+              "x": 3,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "O",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "to": {
+              "x": 4,
+              "y": 3
+            }
+          },
+          {
+            "type": "water",
+            "phase": "push",
+            "id": "J",
+            "from": {
+              "x": 4,
+              "y": 3
+            },
+            "to": {
+              "id": "J",
+              "x": 1,
+              "y": 4,
+              "thirsty": true
+            }
+          }
+        ]
+      },
+      {
+        "bud": "K",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 4
+            },
+            "to": {
+              "x": 2,
+              "y": 4
+            }
+          },
+          {
+            "type": "stop",
+            "phase": "push",
+            "id": "Nori",
+            "x": 4,
+            "y": 2
+          },
+          {
+            "type": "drift",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 4
+            },
+            "to": {
+              "x": 1,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "H",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 3
+            },
+            "to": {
+              "x": 5,
+              "y": 3
+            }
+          },
+          {
+            "type": "sink",
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "bud": "L",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 5,
+              "y": 3
+            },
+            "to": {
+              "x": 5,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "M",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 1,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "J",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "B",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "to": {
+              "x": 2,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "A",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 1
+            },
+            "to": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "I",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 5,
+              "y": 2
+            },
+            "to": {
+              "x": 5,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "C",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 1
+          }
+        ],
+        "saved": [
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 2
+            },
+            "to": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Pip"
+          }
+        ]
+      },
+      {
+        "bud": "F",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 5,
+            "y": 0
+          }
+        ],
+        "saved": [
+          "Nori",
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 5,
+              "y": 1
+            },
+            "to": {
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Nori"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "name": "An echo for the journey",
+    "min": 15,
+    "minDecisions": 13,
+    "minDelayed": 13,
+    "winningSequences": 68,
+    "states": 514,
+    "necessary": {
+      "water": true,
+      "rock": true,
+      "lily": true,
+      "current": true,
+      "bell": true,
+      "gate": true,
+      "echo": true
+    },
+    "solution": [
+      "O",
+      "N",
+      "Q",
+      "J",
+      "N",
+      "E",
+      "D",
+      "I",
+      "G",
+      "C",
+      "A",
+      "F",
+      "H",
+      "G",
+      "P"
+    ],
+    "trace": [
+      {
+        "bud": "O",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "to": {
+              "x": 3,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "water",
+            "phase": "bloom",
+            "id": "J",
+            "from": {
+              "x": 4,
+              "y": 3
+            },
+            "to": {
+              "x": 5,
+              "y": 3,
+              "id": "J",
+              "bell": true,
+              "thirsty": true
+            }
+          },
+          {
+            "type": "stop",
+            "phase": "push",
+            "id": "Nori",
+            "x": 2,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "bud": "Q",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 4
+            },
+            "to": {
+              "x": 3,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "J",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 3
+            },
+            "to": {
+              "x": 4,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 3
+            },
+            "to": {
+              "x": 4,
+              "y": 2
+            }
+          },
+          {
+            "type": "sink",
+            "x": 4,
+            "y": 3
+          },
+          {
+            "type": "drift",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 2
+            },
+            "to": {
+              "x": 4,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "E",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 1
+            },
+            "to": {
+              "x": 3,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "D",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 1
+            },
+            "to": {
+              "x": 2,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "I",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 3
+            },
+            "to": {
+              "x": 1,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 1,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "C",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 1
+            },
+            "to": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "A",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "F",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "H",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 1,
+              "y": 5
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 2
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Nori"
+          }
+        ]
+      },
+      {
+        "bud": "P",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 2
+          }
+        ],
+        "saved": [
+          "Nori",
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 5
+            },
+            "to": {
+              "x": 0,
+              "y": 5
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Pip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "name": "Once more, little flower",
+    "min": 17,
+    "minDecisions": 13,
+    "minDelayed": 13,
+    "winningSequences": 1428,
+    "states": 555,
+    "necessary": {
+      "water": true,
+      "rock": true,
+      "lily": true,
+      "current": true,
+      "bell": true,
+      "gate": true,
+      "echo": true
+    },
+    "solution": [
+      "B",
+      "G",
+      "O",
+      "L",
+      "H",
+      "P",
+      "L",
+      "J",
+      "D",
+      "Q",
+      "M",
+      "K",
+      "E",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "trace": [
+      {
+        "bud": "B",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 1
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "O",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 1,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "L",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "water",
+            "phase": "bloom",
+            "id": "P",
+            "from": {
+              "x": 2,
+              "y": 4
+            },
+            "to": {
+              "x": 2,
+              "y": 5,
+              "id": "P",
+              "bell": true,
+              "thirsty": true
+            }
+          },
+          {
+            "type": "stop",
+            "phase": "push",
+            "id": "Nori",
+            "x": 1,
+            "y": 2
+          }
+        ]
+      },
+      {
+        "bud": "H",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 2,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "P",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 3
+            },
+            "to": {
+              "x": 2,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "L",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 4
+            },
+            "to": {
+              "x": 3,
+              "y": 4
+            }
+          },
+          {
+            "type": "sink",
+            "x": 2,
+            "y": 4
+          },
+          {
+            "type": "drift",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 4
+            },
+            "to": {
+              "x": 4,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "J",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 2
+            },
+            "to": {
+              "x": 2,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "D",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 1
+            },
+            "to": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "Q",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "to": {
+              "x": 4,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "M",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 3
+            },
+            "to": {
+              "x": 4,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "K",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 2
+            },
+            "to": {
+              "x": 4,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "E",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 1
+            },
+            "to": {
+              "x": 3,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "B",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 1
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "C",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "to": {
+              "x": 0,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "D",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 0,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 3
+          }
+        ],
+        "saved": [
+          "Nori"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 3
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Nori"
+          }
+        ]
+      },
+      {
+        "bud": "F",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 3
+          }
+        ],
+        "saved": [
+          "Nori",
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 0,
+              "y": 1
+            },
+            "to": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Pip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 23,
+    "name": "Hold, echo, then home",
+    "min": 17,
+    "minDecisions": 14,
+    "minDelayed": 13,
+    "winningSequences": 1848,
+    "states": 1758,
+    "necessary": {
+      "water": true,
+      "rock": true,
+      "lily": true,
+      "current": true,
+      "bell": true,
+      "gate": true,
+      "echo": true
+    },
+    "solution": [
+      "H",
+      "G",
+      "B",
+      "L",
+      "G",
+      "M",
+      "O",
+      "K",
+      "N",
+      "R",
+      "Q",
+      "P",
+      "I",
+      "A",
+      "S",
+      "M",
+      "N"
+    ],
+    "trace": [
+      {
+        "bud": "H",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 1
+            },
+            "to": {
+              "x": 3,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "water",
+            "phase": "bloom",
+            "id": "L",
+            "from": {
+              "x": 4,
+              "y": 2
+            },
+            "to": {
+              "x": 5,
+              "y": 2,
+              "id": "L",
+              "bell": true,
+              "thirsty": true
+            }
+          },
+          {
+            "type": "stop",
+            "phase": "push",
+            "id": "Nori",
+            "x": 2,
+            "y": 1
+          }
+        ]
+      },
+      {
+        "bud": "B",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 1
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "L",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 4,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 2
+            },
+            "to": {
+              "x": 4,
+              "y": 3
+            }
+          },
+          {
+            "type": "sink",
+            "x": 4,
+            "y": 2
+          },
+          {
+            "type": "drift",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 3
+            },
+            "to": {
+              "x": 4,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "M",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 2,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "O",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 3
+            },
+            "to": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "K",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 2
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "R",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "to": {
+              "x": 3,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "Q",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 4
+            },
+            "to": {
+              "x": 2,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "P",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 4
+            },
+            "to": {
+              "x": 1,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "I",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "to": {
+              "x": 1,
+              "y": 0
+            }
+          }
+        ]
+      },
+      {
+        "bud": "A",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 4
+          }
+        ],
+        "saved": [
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 0
+            },
+            "to": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Pip"
+          }
+        ]
+      },
+      {
+        "bud": "S",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 3
+          }
+        ],
+        "saved": [
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 1,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "M",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 3
+          }
+        ],
+        "saved": [
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 2,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 3
+          }
+        ],
+        "saved": [
+          "Nori",
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 3
+            },
+            "to": {
+              "x": 3,
+              "y": 3
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Nori"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 24,
+    "name": "The garden symphony",
+    "min": 18,
+    "minDecisions": 16,
+    "minDelayed": 16,
+    "winningSequences": 672,
+    "states": 2618,
+    "necessary": {
+      "water": true,
+      "rock": true,
+      "lily": true,
+      "current": true,
+      "bell": true,
+      "gate": true,
+      "echo": true
+    },
+    "solution": [
+      "D",
+      "G",
+      "J",
+      "C",
+      "G",
+      "N",
+      "S",
+      "K",
+      "B",
+      "F",
+      "I",
+      "P",
+      "H",
+      "N",
+      "S",
+      "Q",
+      "M",
+      "P"
+    ],
+    "trace": [
+      {
+        "bud": "D",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 1
+            },
+            "to": {
+              "x": 4,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "water",
+            "phase": "bloom",
+            "id": "C",
+            "from": {
+              "x": 3,
+              "y": 1
+            },
+            "to": {
+              "x": 3,
+              "y": 0,
+              "id": "C",
+              "bell": true,
+              "thirsty": true
+            }
+          },
+          {
+            "type": "stop",
+            "phase": "push",
+            "id": "Nori",
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "bud": "J",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 4,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "C",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "G",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 3,
+              "y": 1
+            },
+            "to": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "type": "sink",
+            "x": 3,
+            "y": 1
+          },
+          {
+            "type": "drift",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 1
+            },
+            "to": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 2,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "S",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 4
+            },
+            "to": {
+              "x": 2,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "K",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 2,
+              "y": 3
+            },
+            "to": {
+              "x": 3,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "B",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          }
+        ]
+      },
+      {
+        "bud": "F",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 3
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 1,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "I",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 3
+            },
+            "to": {
+              "x": 3,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "P",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 3,
+              "y": 4
+            },
+            "to": {
+              "x": 4,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "H",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 1,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 1,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "N",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 4
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 2,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "S",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 4
+            },
+            "to": {
+              "x": 2,
+              "y": 3
+            }
+          }
+        ]
+      },
+      {
+        "bud": "Q",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 5,
+            "y": 4
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 3
+          }
+        ],
+        "saved": [],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "to": {
+              "x": 5,
+              "y": 4
+            }
+          }
+        ]
+      },
+      {
+        "bud": "M",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 5,
+            "y": 5
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 3
+          }
+        ],
+        "saved": [
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Pip",
+            "from": {
+              "x": 5,
+              "y": 4
+            },
+            "to": {
+              "x": 5,
+              "y": 5
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Pip"
+          }
+        ]
+      },
+      {
+        "bud": "P",
+        "pets": [
+          {
+            "id": "Pip",
+            "x": 5,
+            "y": 5
+          },
+          {
+            "id": "Nori",
+            "x": 2,
+            "y": 2
+          }
+        ],
+        "saved": [
+          "Nori",
+          "Pip"
+        ],
+        "events": [
+          {
+            "type": "push",
+            "id": "Nori",
+            "from": {
+              "x": 2,
+              "y": 3
+            },
+            "to": {
+              "x": 2,
+              "y": 2
+            }
+          },
+          {
+            "type": "rescue",
+            "id": "Nori"
+          }
+        ]
+      }
+    ]
+  }
+]

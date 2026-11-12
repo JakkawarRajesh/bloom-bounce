@@ -36,6 +36,53 @@ namespace BloomBounce
                 Circle(p, s, 12, 12, 9, false); Circle(p, s, 12, 7.4f, 1.1f, true);
                 Line(p, s, 12, 11, 12, 17);
             }
+            else if (kind == "hint-bulb")
+            {
+                // Rounded honey-yellow glass and a sage base match the garden palette.
+                p.strokeColor = new Color(.65f, .47f, .20f); p.lineWidth = 1.35f * s;
+                p.fillColor = new Color(1f, .83f, .36f);
+                p.BeginPath(); p.MoveTo(new Vector2(9, 16.5f) * s);
+                p.BezierCurveTo(new Vector2(9, 14.3f) * s, new Vector2(5.3f, 13) * s, new Vector2(5.3f, 8.9f) * s);
+                p.BezierCurveTo(new Vector2(5.3f, 5.2f) * s, new Vector2(8.2f, 2.5f) * s, new Vector2(12, 2.5f) * s);
+                p.BezierCurveTo(new Vector2(15.8f, 2.5f) * s, new Vector2(18.7f, 5.2f) * s, new Vector2(18.7f, 8.9f) * s);
+                p.BezierCurveTo(new Vector2(18.7f, 13) * s, new Vector2(15, 14.3f) * s, new Vector2(15, 16.5f) * s);
+                p.ClosePath(); p.Fill(); p.Stroke();
+                p.strokeColor = new Color(1f, .97f, .77f); p.lineWidth = 1.8f * s;
+                p.BeginPath(); p.MoveTo(new Vector2(8, 8.5f) * s);
+                p.BezierCurveTo(new Vector2(8, 6.5f) * s, new Vector2(9.2f, 5.3f) * s, new Vector2(10.6f, 5.1f) * s); p.Stroke();
+                p.strokeColor = new Color(.71f, .48f, .18f); p.lineWidth = 1.2f * s;
+                Line(p, s, 10, 11, 12, 13, 14, 11); Line(p, s, 12, 13, 12, 16);
+                p.fillColor = new Color(.66f, .77f, .58f); p.strokeColor = new Color(.34f, .49f, .34f);
+                p.BeginPath(); p.MoveTo(new Vector2(9, 16.5f) * s); p.LineTo(new Vector2(15, 16.5f) * s);
+                p.LineTo(new Vector2(15, 19) * s); p.BezierCurveTo(new Vector2(15, 21) * s, new Vector2(9, 21) * s, new Vector2(9, 19) * s);
+                p.ClosePath(); p.Fill(); p.Stroke(); Line(p, s, 9.5f, 18.5f, 14.5f, 18.5f); Line(p, s, 10.8f, 22, 13.2f, 22);
+                p.strokeColor = new Color(.81f, .61f, .26f); p.lineWidth = 1.4f * s;
+                Line(p, s, 1, 9, 2.8f, 9); Line(p, s, 21.2f, 9, 23, 9);
+                Line(p, s, 3, 2.7f, 4.4f, 4); Line(p, s, 19.6f, 4, 21, 2.7f);
+            }
+            else if (kind == "chevron") { Line(p, s, 6, 9, 12, 15, 18, 9); }
+            else if (kind == "lock") { Line(p, s, 7, 10, 7, 6, 9, 3, 15, 3, 17, 6, 17, 10); Line(p, s, 5, 10, 19, 10, 19, 21, 5, 21, 5, 10); Circle(p, s, 12, 15, 1.4f, true); }
+            else if (kind == "drop")
+            {
+                p.fillColor = new Color(.36f,.70f,.75f); p.strokeColor = new Color(.22f,.49f,.53f);
+                p.BeginPath(); p.MoveTo(new Vector2(12,2)*s);
+                p.BezierCurveTo(new Vector2(10,7)*s,new Vector2(5,11)*s,new Vector2(5,15)*s);
+                p.BezierCurveTo(new Vector2(5,23)*s,new Vector2(19,23)*s,new Vector2(19,15)*s);
+                p.BezierCurveTo(new Vector2(19,11)*s,new Vector2(14,7)*s,new Vector2(12,2)*s);
+                p.ClosePath(); p.Fill(); p.Stroke();
+            }
+            else if (kind == "leaf") { Line(p, s, 5, 19, 7, 7, 19, 4, 17, 16, 5, 19); Line(p, s, 6, 18, 15, 9); }
+            else if (kind == "cards")
+            {
+                Line(p,s,4,16,2,5,15,2,16,5);
+                Line(p,s,7,6,21,6,21,22,7,22,7,6);
+                Line(p,s,14,9,17,13,14,17,11,13,14,9);
+            }
+            else if (kind == "insight")
+            {
+                Line(p,s,3,14,7,10,12,14,20,5); Circle(p,s,20,5,2,true);
+                Line(p,s,4,20,20,20);
+            }
             else if (kind == "close") { Line(p, s, 6, 6, 18, 18); Line(p, s, 18, 6, 6, 18); }
             else if (kind == "music")
             {

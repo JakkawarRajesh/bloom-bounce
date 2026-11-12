@@ -81,6 +81,7 @@ namespace BloomBounce.Editor
             }
             if (updated == 0) throw new InvalidOperationException("Android adaptive launcher resources were not generated.");
             MobileLaunchTheme.Configure(unityLibraryPath);
+            TimeOfDayIcons.ConfigureAndroid(unityLibraryPath);
             Debug.Log("Bloom Bounce branding applied to " + updated + " adaptive launcher resources.");
         }
     }

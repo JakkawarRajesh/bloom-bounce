@@ -14,24 +14,28 @@ namespace BloomBounce.Core
         public static bool Same(Point a, Point b) => a != null && b != null && a.x == b.x && a.y == b.y;
         public static int Distance(Point a, Point b) => Math.Abs(a.x - b.x) + Math.Abs(a.y - b.y);
     }
-    [Serializable] public class Bud : Point { public string id; public bool thirsty; }
+    // Keep legacy serialized names: bell = honey pot; echo = rose opening in two stages.
+    [Serializable] public class Bud : Point { public string id; public bool thirsty, bell, echo; }
     [Serializable] public class Pond : Point { public string waters; }
+    [Serializable] public class Link : Point { public string link; }
     [Serializable] public class Current : Point { public string dir; }
     [Serializable] public class Pet : Point
     {
         public string id;
         public Point home;
+        public static string GardenName(string id, int garden) => id == "Nori" && garden >= 13 ? "Mallow" : id;
         public Pet Clone() => new Pet { id = id, x = x, y = y, home = home.Copy() };
     }
     [Serializable] public class Level
     {
         public string id, name, charm, intro, lesson;
-        public int number, size, revision;
+        public int number, size, revision, optimalMoves;
         public Bud[] buds;
         public Pet[] pets;
         public Point[] rocks, lilies;
         public Pond[] ponds;
         public Current[] currents;
+        public Link[] gates = new Link[0], plates = new Link[0];
         public string[] hints;
     }
     [Serializable] public class LevelCatalog { public Level[] levels; }

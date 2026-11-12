@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace BloomBounce
 {
-    public enum GardenCue { Bloom, Jump, Land, Water, Drift, Stone, Lily, Home, Complete, Ui, Undo, Unavailable }
+    public enum GardenCue { Bloom, Jump, Land, Water, Drift, Stone, Lily, Home, Complete, Ui, Undo, Unavailable, HoneyOpen }
     // Bundled CC0 music/effects with independent character voices. No network at runtime.
     public sealed class GardenFeedback : IDisposable
     {
@@ -16,7 +16,7 @@ namespace BloomBounce
         readonly AudioSource[] effects;
         readonly Dictionary<GardenCue, AudioClip> clips = new Dictionary<GardenCue, AudioClip>();
         readonly Dictionary<GardenCue, float> nextCue = new Dictionary<GardenCue, float>();
-        readonly AudioClip tune, pipHappy, noriHappy, concerned;
+        readonly AudioClip tune, pipHappy, noriHappy, mallowHappy, concerned;
         public const float MusicGain = .045f;
         SaveData settings;
         bool paused;
@@ -38,9 +38,10 @@ namespace BloomBounce
             foreach (var effect in effects) { effect.playOnAwake = false; effect.spatialBlend = 0; effect.loop = false; }
             tune = Load("garden-music"); music.clip = tune;
             foreach (GardenCue cue in Enum.GetValues(typeof(GardenCue)))
-                clips[cue] = Load(cue == GardenCue.Drift || cue == GardenCue.Lily ? "water" : cue.ToString().ToLowerInvariant());
+                clips[cue] = Load(cue == GardenCue.HoneyOpen ? "ui" : cue == GardenCue.Drift || cue == GardenCue.Lily ? "water" : cue.ToString().ToLowerInvariant());
             pipHappy = Chatter("Pip · wee oo!", 330, true);
             noriHappy = Chatter("Nori · woo hoo!", 265, true);
+            mallowHappy = Chatter("Mallow · peep oo!", 390, true);
             concerned = Chatter("A little oops", 260, false);
         }
         public void Apply(SaveData data)
@@ -73,7 +74,7 @@ namespace BloomBounce
             // Let the full one-second blossom sparkle finish beneath movement cues.
             channel = channel ?? effects.FirstOrDefault(s => s.clip != clips[GardenCue.Bloom]) ?? effects[nextEffect++ % effects.Length];
             channel.Stop(); channel.clip = clips[cue];
-            channel.pitch = cue == GardenCue.Drift ? .82f : cue == GardenCue.Lily ? .9f : 1;
+            channel.pitch = cue == GardenCue.HoneyOpen ? .8f : cue == GardenCue.Drift ? .82f : cue == GardenCue.Lily ? .9f : 1;
             channel.volume = Gain(cue); channel.Play();
             duckUntil = Mathf.Max(duckUntil, now + .55f);
             CuePlayed?.Invoke(cue); return true;
@@ -104,7 +105,7 @@ namespace BloomBounce
         public bool React(bool happy, string friend = "Pip")
         {
             if (paused || settings == null || !settings.voice) return false;
-            voice.Stop(); voice.PlayOneShot(happy ? (friend == "Nori" ? noriHappy : pipHappy) : concerned);
+            voice.Stop(); voice.PlayOneShot(happy ? (friend == "Mallow" ? mallowHappy : friend == "Nori" ? noriHappy : pipHappy) : concerned);
             duckUntil = Time.unscaledTime + .8f;
             return true;
         }
@@ -158,7 +159,7 @@ namespace BloomBounce
         {
             if (holder != null) { holder.SetActive(false); UnityEngine.Object.Destroy(holder); }
             StopEffects();
-            foreach (var clip in new[] { pipHappy, noriHappy, concerned }) if (clip != null) UnityEngine.Object.Destroy(clip);
+            foreach (var clip in new[] { pipHappy, noriHappy, mallowHappy, concerned }) if (clip != null) UnityEngine.Object.Destroy(clip);
         }
     }
 }

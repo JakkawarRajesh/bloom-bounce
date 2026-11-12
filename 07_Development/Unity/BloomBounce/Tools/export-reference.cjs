@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const project=path.resolve(__dirname,'..'),source=path.resolve(project,'../../../02_Playable_Preview/Validation_12');
+const project=path.resolve(__dirname,'..'),source=path.resolve(project,'../../../02_Playable_Preview/Expansion_24');
 const R=require(path.join(source,'rules.js')),levels=require(path.join(source,'levels.json'));
 const pos=p=>p?p.x+','+p.y:'';
 function signature(s){
@@ -18,8 +18,8 @@ for(const b of levels){
  visit(R.initial(b),[]);const sol=R.solver(b).solve(R.initial(b));solutions.push({level:b.number,count:sol.count,path:sol.path,min:sol.min});
 }
 const files={
- 'Assets/Resources/Levels.json':JSON.stringify({levels},null,2),
- 'Assets/Editor/Fixtures/reference.json':JSON.stringify({rulesVersion:5,revision:4,cases,solutions})
+ 'Assets/Resources/Levels.json':JSON.stringify({levels:levels.map((level,i)=>({optimalMoves:solutions[i].min,...level}))},null,2),
+ 'Assets/Editor/Fixtures/reference.json':JSON.stringify({rulesVersion:7,revision:4,cases,solutions})
 };
 if(process.argv.includes('--stdout'))process.stdout.write(JSON.stringify(files));
 else{for(const [name,text]of Object.entries(files)){const file=path.join(project,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text+'\n');}console.log(JSON.stringify({levels:levels.length,cases:cases.length,changed:cases.filter(c=>c.changed).length}));}
