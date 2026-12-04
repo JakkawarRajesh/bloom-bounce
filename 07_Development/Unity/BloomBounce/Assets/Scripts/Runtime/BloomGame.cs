@@ -33,6 +33,7 @@ namespace BloomBounce
         int completionLevel = -1;
         bool appPaused, appFocused = true, completionClockResumed;
         double lastThinkingTick = -1;
+        double nextIconRefresh, nextMetricsCheckpoint;
         VisualElement modalFocusReturn;
         readonly Dictionary<string, VisualElement> pets = new Dictionary<string, VisualElement>();
         readonly List<PetFace> faces = new List<PetFace>();
@@ -48,12 +49,16 @@ namespace BloomBounce
         AudioSource audioSource;
         public GardenFeedback Feedback { get; private set; }
         Rect previousSafe;
+        Vector2 lastInsetViewport;
         // Hot reload preserves this string so isolated checks keep their temporary save.
         string sessionSaveDirectory;
 
         void OnEnable()
         {
-            if (Application.isPlaying) StartCoroutine(Initialize());
+            if (!Application.isPlaying) return;
+            appFocused = Application.isFocused;
+            UpdateScreenTimeout(true);
+            StartCoroutine(Initialize());
         }
         IEnumerator Initialize()
         {
@@ -74,7 +79,7 @@ namespace BloomBounce
 #endif
             if (runSmoke && chooseSaveDirectory) sessionSaveDirectory = Path.Combine(Application.temporaryCachePath, "BloomSmoke-" + Guid.NewGuid().ToString("N"));
 #endif
-            store = new SaveStore(sessionSaveDirectory);
+            RestoreAccountDirectory();
             Campaign = new Campaign(levels, store.Load());
             reminders = new GardenReminders();
             if (!launchIntroShown) Campaign.ResumeOnLaunch();
@@ -131,12 +136,13 @@ namespace BloomBounce
             taps = Text("", "play-caption", dock); taps.name = "play-caption";
             stage.RegisterCallback<GeometryChangedEvent>(_ => ResizeBoard());
             root.RegisterCallback<GeometryChangedEvent>(_ => ApplySafeArea());
-            root.RegisterCallback<KeyDownEvent>(e => { if (e.keyCode == KeyCode.Escape) { if (intro == null && Ready) { if (overlay != null) CloseOverlay(); else ShowOptions(); } e.StopPropagation(); } });
+            root.RegisterCallback<KeyDownEvent>(e => { if (e.keyCode == KeyCode.Escape) { if (intro == null && Ready && !cloudBusy) { if (overlay?.name == "sign-in-dialog") PlayAsGuest(); else if (overlay != null) CloseOverlay(); else ShowOptions(); } e.StopPropagation(); } });
             audioSource = gameObject.GetComponent<AudioSource>();
             if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
             audioSource.playOnAwake = false;
             Feedback = new GardenFeedback(transform, audioSource); Feedback.Apply(Campaign.data);
             Mount(); Save();
+            if (!sessionSaveDirectory.Contains("BloomSmoke-")) StartCloud();
             if (!launchIntroShown)
             {
                 launchIntroShown = true;
@@ -149,6 +155,12 @@ namespace BloomBounce
             }
             Ready = true;
             ReminderForeground();
+            bool showAccountOnLaunch = !sessionSaveDirectory.Contains("BloomSmoke-");
+#if UNITY_EDITOR
+            showAccountOnLaunch |= Environment.GetCommandLineArgs().Contains("--bloom-account-ui");
+            showAccountOnLaunch |= UnityEditor.SessionState.GetString("BloomBounce.AuditStage", "") == "accounts";
+#endif
+            if (showAccountOnLaunch) ShowLaunchAccount();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (runSmoke && GetComponent<RuntimeSmoke>() == null) gameObject.AddComponent<RuntimeSmoke>();
 #endif
@@ -171,6 +183,7 @@ namespace BloomBounce
         {
             if (store == null || Campaign == null) return;
             if (!store.Write(Campaign.data) && status != null) status.text = store.LastError;
+            QueueCloudSave();
         }
         public void SelectLevel(int index) { if (!Ready || !Campaign.IsUnlocked(index)) return; CancelTurn(); Campaign.Select(index); CloseOverlay(); Mount(); Save(); }
         void AdvanceNextLevel()
@@ -192,10 +205,24 @@ namespace BloomBounce
         void Update()
         {
             Feedback?.Tick(Time.unscaledDeltaTime);
+            if (!appPaused && appFocused && Time.realtimeSinceStartupAsDouble >= nextIconRefresh)
+            {
+                nextIconRefresh = Time.realtimeSinceStartupAsDouble + 60;
+                LauncherIcons.Refresh();
+            }
             if (!Ready) return;
+            TickCloud();
             if (!Busy && !appPaused && appFocused && overlay == null && Campaign.data.unopenedCards.Count > 0)
                 RevealNextCard();
             TickMasteryClock();
+            // Keep recent thinking time on disk even if Android kills the process without a pause callback.
+            // This local checkpoint does not create a cloud write every thirty seconds.
+            if (Time.realtimeSinceStartupAsDouble >= nextMetricsCheckpoint)
+            {
+                nextMetricsCheckpoint = Time.realtimeSinceStartupAsDouble + 30;
+                if (Campaign.data.masteryEnabled && Campaign.Current.firstTry == FirstTry.Open &&
+                    !appPaused && appFocused && store != null) store.Write(Campaign.data);
+            }
             TickCompletion();
             foreach (var face in faces) face.Pose(Time.unscaledTime, Campaign.data.reducedMotion);
             if (Screen.safeArea != previousSafe) ApplySafeArea();
@@ -232,9 +259,18 @@ namespace BloomBounce
         internal void LayoutWithinSafeArea(Rect pixels)
         {
             if (root == null || safe == null) return;
-            pieceInspector?.Cancel();
             float scale = root.resolvedStyle.width / Math.Max(1, Screen.width);
             if (!float.IsFinite(scale) || scale <= 0) return;
+            var viewport = new Vector2(root.resolvedStyle.width, root.resolvedStyle.height);
+            bool moved = (viewport - lastInsetViewport).sqrMagnitude > .25f ||
+                Mathf.Abs(safe.style.paddingTop.value.value - (Screen.height - pixels.yMax) * scale) > .5f ||
+                Mathf.Abs(safe.style.paddingBottom.value.value - pixels.y * scale) > .5f ||
+                Mathf.Abs(safe.style.paddingLeft.value.value - pixels.x * scale) > .5f ||
+                Mathf.Abs(safe.style.paddingRight.value.value - (Screen.width - pixels.xMax) * scale) > .5f;
+            // Root geometry notifications also arrive after closing dialogs. An unchanged layout
+            // must not cancel a fresh hold or dismiss the explanation the player is reading.
+            if (moved) pieceInspector?.Cancel();
+            lastInsetViewport = viewport;
             safe.style.paddingTop = (Screen.height - pixels.yMax) * scale;
             safe.style.paddingBottom = pixels.y * scale;
             safe.style.paddingLeft = pixels.x * scale;
@@ -616,7 +652,7 @@ namespace BloomBounce
             var dialog = Box("dialog", overlay);
             var headingRow = Box("dialog-heading", dialog);
             Text(heading, "dialog-title", headingRow);
-            var close = IconButton("close", "Close", CloseOverlay, headingRow); close.name = "close-dialog";
+            var close = IconButton("close", "Close", () => { if (!cloudBusy) CloseOverlay(); }, headingRow); close.name = "close-dialog";
             var scroll = new ScrollView(ScrollViewMode.Vertical); scroll.AddToClassList("dialog-scroll");
             scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             scroll.verticalScrollerVisibility = ScrollerVisibility.Auto;
@@ -667,6 +703,7 @@ namespace BloomBounce
             Button("Garden IQ  " + RatingLabel, ShowMastery, dialog, "action settings-action").name = "mastery-button";
             Button("Play with friends", () => ShowFriends(), dialog, "action settings-action").name = "friends-button";
             Button("Garden reminders", ShowReminders, dialog, "action settings-action").name = "reminders-button";
+            Button("Account & cloud save", ShowAccount, dialog, "action settings-action").name = "account-button";
 #if UNITY_IOS && !UNITY_EDITOR
             Button("Pip's app icon", ShowIconChoices, dialog, "action settings-action").name = "app-icon-button";
 #endif
@@ -711,11 +748,48 @@ namespace BloomBounce
             Button("Let's play", CloseOverlay, dialog, "action primary settings-action").name = "info-play";
         }
         void FinishTurn() { if (!Ready || Campaign == null) return; bool finishing = Busy; CancelTurn(); state = Campaign.State; Paint(state); message = OutcomeMessage(); UpdateControls(finishing); }
-        void OnApplicationPause(bool paused) { lastThinkingTick = -1; appPaused = paused; if (!paused) completionClockResumed = true; Feedback?.SetPaused(appPaused || !appFocused); if (paused) { intro?.FinishForBackground(); FinishTurn(); Save(); reminders?.Schedule(Campaign); } else ReminderForeground(); }
-        void OnApplicationFocus(bool focused) { lastThinkingTick = -1; appFocused = focused; if (focused) { completionClockResumed = true; LauncherIcons.Refresh(); } Feedback?.SetPaused(appPaused || !appFocused); if (!focused) { pieceInspector?.Cancel(); Save(); } }
-        void OnApplicationQuit() { Save(); reminders?.Schedule(Campaign); }
+        void UpdateScreenTimeout(bool gameActive)
+        {
+            if (Application.isMobilePlatform)
+                Screen.sleepTimeout = gameActive && appFocused && !appPaused
+                    ? SleepTimeout.NeverSleep
+                    : SleepTimeout.SystemSetting;
+        }
+        void OnApplicationPause(bool paused)
+        {
+            if (!appPaused && appFocused) LauncherIcons.Refresh();
+            lastThinkingTick = -1;
+            appPaused = paused;
+            UpdateScreenTimeout(isActiveAndEnabled);
+            if (!paused) completionClockResumed = true;
+            Feedback?.SetPaused(appPaused || !appFocused);
+            if (paused) { intro?.FinishForBackground(); FinishTurn(); Save(); reminders?.Schedule(Campaign); }
+            else ReminderForeground();
+        }
+        void OnApplicationFocus(bool focused)
+        {
+#if UNITY_EDITOR
+            // The isolated fixture explicitly simulates foreground/background transitions.
+            // A desktop tool taking focus must not cancel the fixture's simulated phone touch.
+            if (!focused && GetComponent<RuntimeSmoke>()?.KeepForegroundForChecks == true) return;
+#endif
+            if (!appPaused && appFocused && !focused) LauncherIcons.Refresh();
+            lastThinkingTick = -1;
+            appFocused = focused;
+            UpdateScreenTimeout(isActiveAndEnabled);
+            if (focused) { completionClockResumed = true; LauncherIcons.Refresh(); }
+            Feedback?.SetPaused(appPaused || !appFocused);
+            if (!focused) { pieceInspector?.Cancel(); Save(); }
+        }
+        void OnApplicationQuit()
+        {
+            UpdateScreenTimeout(false);
+            Save();
+            reminders?.Schedule(Campaign);
+        }
         void OnDisable()
         {
+            UpdateScreenTimeout(false);
             // Unity invokes this before a script reload. Save the committed turn before
             // releasing the UI; OnEnable rebuilds it from that save after the reload.
             Save();
@@ -723,6 +797,7 @@ namespace BloomBounce
         }
         void ReleaseRuntime()
         {
+            ++cloudGeneration; cloud = null; cloudBusy = false; syncRunning = false;
             Ready = false;
             pieceInspector?.Dispose(); pieceInspector = null;
             StopAllCoroutines(); turn = null; quickSound = null;

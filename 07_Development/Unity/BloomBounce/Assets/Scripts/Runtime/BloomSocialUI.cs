@@ -38,6 +38,7 @@ namespace BloomBounce
             Button("Copy invitation", () => { GUIUtility.systemCopyBuffer = invitation; feedback.text = "Copied. Paste the invitation into a message."; }, dialog, "action settings-action").name = "copy-challenge";
             Text("Your friend needs Bloom Bounce installed. Share through WhatsApp or any app you choose.", "settings-note", dialog);
             Button("Enter a code", ShowChallengeEntry, dialog, "action settings-action").name = "enter-challenge";
+            Button("Challenge by player ID", ShowCloudFriends, dialog, "action settings-action");
         }
         public void ShowChallengeEntry()
         {

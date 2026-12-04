@@ -17,8 +17,18 @@ namespace BloomBounce.Editor
             var manifest = XDocument.Load(manifestPath);
             if (!manifest.Root.Elements("uses-permission").Any(e => (string)e.Attribute(Android + "name") == "android.permission.VIBRATE"))
                 manifest.Root.AddFirst(new XElement("uses-permission", new XAttribute(Android + "name", "android.permission.VIBRATE")));
-            var activity = manifest.Root.Element("application").Elements("activity").FirstOrDefault(a =>
+            var application = manifest.Root.Element("application");
+            var activity = application.Elements("activity").FirstOrDefault(a =>
                 a.Elements("intent-filter").Elements("action").Any(i => (string)i.Attribute(Android + "name") == "android.intent.action.MAIN"));
+            // Incremental builds may retain the time-of-day launcher aliases. Follow
+            // their target instead of requiring MAIN on the original Unity activity.
+            if (activity == null)
+            {
+                var alias = application.Elements("activity-alias").FirstOrDefault(a =>
+                    a.Elements("intent-filter").Elements("action").Any(i => (string)i.Attribute(Android + "name") == "android.intent.action.MAIN"));
+                if (alias != null) activity = application.Elements("activity").FirstOrDefault(a =>
+                    (string)a.Attribute(Android + "name") == (string)alias.Attribute(Android + "targetActivity"));
+            }
             if (activity == null) throw new InvalidOperationException("Bloom Bounce launch activity was not found.");
             string parent = (string)activity.Attribute(Android + "theme");
             if (string.IsNullOrEmpty(parent)) throw new InvalidOperationException("The Unity activity has no base theme.");

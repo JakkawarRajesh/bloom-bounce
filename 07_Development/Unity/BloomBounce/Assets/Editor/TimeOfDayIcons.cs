@@ -10,13 +10,23 @@ namespace BloomBounce.Editor
     // Called after Unity's standard icon and launch-theme setup. Safe to run twice.
     public static class TimeOfDayIcons
     {
-        public static readonly string[] Themes = { "Morning", "Afternoon", "Night" };
+        public static readonly string[] Themes = { "Morning", "Afternoon", "Night", "Missing" };
         static readonly XNamespace A = "http://schemas.android.com/apk/res/android";
         public static void ConfigureAndroid(string unityLibraryPath)
         {
             var manifestPath = Path.Combine(unityLibraryPath, "src/main/AndroidManifest.xml");
             var manifest = XDocument.Load(manifestPath);
             var app = manifest.Root.Element("application");
+            // A fixed application roundIcon can override an alias on round-icon launchers.
+            // Each alias already supplies a maskable adaptive icon for every launcher shape.
+            app.Attribute(A + "roundIcon")?.Remove();
+            string launcherManifest = Path.GetFullPath(Path.Combine(unityLibraryPath, "../launcher/src/main/AndroidManifest.xml"));
+            if (File.Exists(launcherManifest))
+            {
+                var launcher = XDocument.Load(launcherManifest);
+                launcher.Root.Element("application")?.Attribute(A + "roundIcon")?.Remove();
+                launcher.Save(launcherManifest);
+            }
             var existing = app.Elements("activity-alias").FirstOrDefault(e => ((string)e.Attribute(A + "name"))?.EndsWith(".launcher.Morning") == true);
             var activity = existing == null ? app.Elements("activity").FirstOrDefault(e => e.Elements("intent-filter").Elements("category").Any(c => (string)c.Attribute(A + "name") == "android.intent.category.LAUNCHER")) : app.Elements("activity").FirstOrDefault(e => (string)e.Attribute(A + "name") == (string)existing.Attribute(A + "targetActivity"));
             if (activity == null) throw new InvalidOperationException("No Unity launcher activity for icon aliases.");

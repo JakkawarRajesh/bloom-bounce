@@ -125,6 +125,9 @@
 .challenge-input, .reminder-picker { flex-direction: column; align-items: stretch; margin: 12px 0; flex-shrink: 0; }
 .challenge-input > .unity-base-field__label, .reminder-picker > .unity-base-field__label { min-width: 0; font-size: 14px; margin: 0 0 6px; }
 .challenge-input > .unity-base-field__input, .reminder-picker > .unity-base-field__input { min-height: 48px; font-size: 17px; padding: 10px; border-radius: 12px; background-color: rgb(255,253,245); border-width: 1px; border-color: rgb(181,203,154); color: rgb(47,83,63); }
+.account-import { min-height: 48px; margin: 8px 0; flex-shrink: 0; align-items: center; }
+.account-import > .unity-toggle__label { min-width: 0; flex-shrink: 1; white-space: normal; font-size: 14px; color: rgb(47,83,63); }
+.account-player-code { font-size: 14px; white-space: normal; color: rgb(47,83,63); padding: 12px; margin: 8px 0; border-radius: 12px; border-width: 1px; border-color: rgb(181,203,154); background-color: rgb(255,253,245); flex-shrink: 0; }
 
 
 /* Chapter two: distinct shape, text and counters as well as color. */
@@ -287,3 +290,17 @@
 .album-progress { margin: 14px 0 7px; }
 .mastery-summary { background-color: rgb(230,240,217); padding: 13px; border-radius: 16px; }
 .mastery-number { -unity-font-definition: resource("Fonts/NotoSans-Bold"); font-size: 30px; color: rgb(43,82,57); margin: 0 0 4px; }
+
+/* The opening account choice stays short, readable and entirely password-free. */
+#sign-in-dialog .dialog-title { font-size: 23px; white-space: normal; -unity-text-align: middle-center; flex-grow: 1; }
+.sign-in-pip { width: 82px; height: 82px; align-self: center; flex-shrink: 0; margin: 2px 0 8px; }
+.sign-in-copy, .sign-in-note, .sign-in-feedback { white-space: normal; -unity-text-align: middle-center; margin: 0; padding: 0; }
+.sign-in-copy { font-size: 15px; margin-bottom: 12px; }
+.sign-in-note { font-size: 12px; color: rgb(94,110,92); margin-top: 6px; }
+.sign-in-feedback { font-size: 13px; color: rgb(151,68,61); margin-bottom: 6px; }
+.provider-button { height: 52px; min-height: 52px; flex-shrink: 0; margin: 0 0 10px; font-size: 16px; -unity-font-definition: resource("Fonts/NotoSans-Bold"); }
+.google-provider { background-color: white; border-color: rgb(116,119,117); color: rgb(31,31,31); border-radius: 26px; }
+.google-provider { padding-left: 38px; padding-right: 12px; }
+.provider-logo { position: absolute; left: 12px; top: 15px; width: 20px; height: 20px; }
+.facebook-provider { background-color: rgb(8,102,255); border-color: rgb(8,102,255); color: white; border-radius: 26px; }
+.guest-provider { background-color: rgb(238,244,224); border-color: rgb(199,215,180); color: rgb(48,83,55); border-radius: 26px; }

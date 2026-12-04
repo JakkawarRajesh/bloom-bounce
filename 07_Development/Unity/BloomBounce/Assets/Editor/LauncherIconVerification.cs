@@ -13,6 +13,9 @@ namespace BloomBounce.Editor
         {
             string folder = Path.GetFullPath("Logs/LauncherIconValidation/unityLibrary");
             Directory.CreateDirectory(Path.Combine(folder, "src/main"));
+            string launcher = Path.GetFullPath(Path.Combine(folder, "../launcher/src/main/AndroidManifest.xml"));
+            Directory.CreateDirectory(Path.GetDirectoryName(launcher));
+            File.WriteAllText(launcher, "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"><application android:roundIcon=\"@mipmap/fixed_round_icon\"/></manifest>");
             const string target = "com.unity3d.player.UnityPlayerGameActivity";
             File.WriteAllText(Path.Combine(folder, "src/main/AndroidManifest.xml"),
                 "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"><application><activity android:name=\"" + target + "\" android:exported=\"true\" android:theme=\"@style/BaseUnityGameActivityTheme\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter><intent-filter><action android:name=\"android.intent.action.VIEW\"/><data android:scheme=\"bloom\"/></intent-filter></activity></application></manifest>");
@@ -25,7 +28,8 @@ namespace BloomBounce.Editor
             Check(!activity.Elements("intent-filter").Elements("category").Any(e => (string)e.Attribute(a + "name") == "android.intent.category.LAUNCHER"), "Real activity is not a duplicate launcher.");
             Check(activity.Descendants("data").Any(e => (string)e.Attribute(a + "scheme") == "bloom"), "Deep-link filter survives.");
             var aliases = app.Elements("activity-alias").ToArray();
-            Check(aliases.Length == 3 && aliases.Count(e => (string)e.Attribute(a + "enabled") == "true") == 1, "Exactly three looks, one default launcher.");
+            Check(aliases.Length == 4 && aliases.Count(e => (string)e.Attribute(a + "enabled") == "true") == 1, "Exactly four looks, one default launcher.");
+            Check(XDocument.Load(launcher).Root.Element("application").Attribute(a + "roundIcon") == null, "No fixed round icon overrides the changing alias.");
             Check(aliases.All(e => (string)e.Attribute(a + "targetActivity") == target && (string)e.Attribute(a + "exported") == "true"), "All aliases point to real Unity activity.");
             Check(app.Elements("receiver").Count(e => (string)e.Attribute(a + "name") == "com.bloombounce.icons.IconReceiver") == 1, "Exactly one schedule receiver after repeated setup.");
             Check(doc.Root.Elements("uses-permission").All(e => !((string)e.Attribute(a + "name")).Contains("EXACT_ALARM")), "No exact-alarm permission.");
@@ -47,7 +51,7 @@ namespace BloomBounce.Editor
                         Check(File.Exists(Path.Combine(folder, "src/main/res/drawable-nodpi/" + ((string)layer.Attribute(a + "drawable")).Substring("@drawable/".Length) + ".png")), "Every adaptive layer exists.");
                 }
             }
-            File.WriteAllText("Logs/LauncherIconValidation/report.txt", "PASS: all three 1024px scenes, adaptive/themed resources, single launcher, target activity, preserved deep link, receiver, no exact alarms, idempotent setup. " + DateTime.UtcNow.ToString("o"));
+            File.WriteAllText("Logs/LauncherIconValidation/report.txt", "PASS: all four 1024px scenes, adaptive/themed resources, single launcher, no fixed round override, target activity, preserved deep link, receiver, no exact alarms, idempotent setup. " + DateTime.UtcNow.ToString("o"));
             Debug.Log("BLOOM LAUNCHER ICON PACKAGING PASSED");
         }
         // Compiles platform-only C# paths without building a player or APK.

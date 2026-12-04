@@ -11,6 +11,9 @@
 *.ps1 text eol=crlf
 *.unity text eol=lf
 *.meta text eol=lf
+*.meta whitespace=-blank-at-eol
+# Preserve third-party SDK formatting; Unity rewrites empty metadata fields with spaces.
+07_Development/Unity/BloomBounce/Assets/FacebookSDK/** -whitespace
 *.asset text eol=lf
 *.svg text eol=lf
 *.png binary

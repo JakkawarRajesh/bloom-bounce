@@ -44,11 +44,18 @@ namespace BloomBounce
             }
             return null;
         }
-        IEnumerator RunHoney()
+        IEnumerator RunHoney(bool includePrerequisites = true)
         {
             // Reuse the full real-UI route/lock suite and the hold gesture suite.
-            var polish=RunPolish();while(polish.MoveNext())yield return polish.Current;
-            var inspection=RunInspection();while(inspection.MoveNext())yield return inspection.Current;
+            if (includePrerequisites)
+            {
+                var polish=RunPolish();while(polish.MoveNext())yield return polish.Current;
+                var inspection=RunInspection();while(inspection.MoveNext())yield return inspection.Current;
+            }
+            else
+            {
+                while (!game.Ready) { game.Intro?.FinishForBackground(); yield return null; }
+            }
             PreviewSize(390,844);yield return Settle();
             yield return PrepareHoneyTurn();
             string id=honeyForChecks, before=Rules.Key(game.Campaign.State);

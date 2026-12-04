@@ -5,35 +5,56 @@ import android.app.PendingIntent;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.os.SystemClock;
+import android.provider.Settings;
 import android.util.Log;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
 public final class LauncherIcon {
-    private static final String[] THEMES = {"Morning", "Afternoon", "Night"};
+    private static final String[] THEMES = {"Morning", "Afternoon", "Night", "Missing"};
     private LauncherIcon() {}
-    public static void refresh(Context context) {
+    public static synchronized void refresh(Context context) {
         Context app = context.getApplicationContext();
-        app.getSharedPreferences("bloom_launcher", 0).edit().putBoolean("started", true).apply();
+        app.getSharedPreferences("bloom_launcher", 0).edit().putBoolean("started", true)
+                .putLong("last_wall", System.currentTimeMillis()).putLong("last_elapsed", SystemClock.elapsedRealtime())
+                .putInt("last_boot", bootCount(app)).apply();
         update(app);
     }
-    static void onBroadcast(Context context) {
+    static synchronized void onBroadcast(Context context) {
         if (context.getSharedPreferences("bloom_launcher", 0).getBoolean("started", false)) update(context);
     }
     private static void update(Context context) {
         Calendar now = Calendar.getInstance();
-        try { apply(context, IconClock.theme(now.get(Calendar.HOUR_OF_DAY))); }
+        long elapsed = SystemClock.elapsedRealtime();
+        int boot = bootCount(context);
+        SharedPreferences prefs = context.getSharedPreferences("bloom_launcher", 0);
+        long age = IconClock.awayMillis(now.getTimeInMillis(), elapsed, boot,
+                prefs.getLong("last_wall", 0), prefs.getLong("last_elapsed", 0), prefs.getInt("last_boot", -1));
+        // Re-anchor after clock edits/reboots without treating a receiver as a player visit.
+        prefs.edit().putLong("last_wall", now.getTimeInMillis() - age)
+                .putLong("last_elapsed", elapsed - age).putInt("last_boot", boot).apply();
+        try { apply(context, IconClock.theme(now.get(Calendar.HOUR_OF_DAY), age)); }
         catch (RuntimeException ex) { Log.w("BloomIcon", "Icon update postponed", ex); }
         try {
             Intent intent = new Intent(context, IconReceiver.class).setAction(context.getPackageName() + ".ICON_TIME");
             PendingIntent pending = PendingIntent.getBroadcast(context, 1906, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
             // Cosmetic update: never wake the phone or request exact-alarm access. Reconciled on resume.
-            if (alarms != null) alarms.setWindow(AlarmManager.RTC, IconClock.nextBoundary(now), 30 * 60 * 1000L, pending);
+            if (alarms != null) {
+                long delay = IconClock.nextDelay(now, age);
+                if (delay < 0) alarms.cancel(pending);
+                else alarms.setWindow(AlarmManager.ELAPSED_REALTIME, elapsed + delay, 10 * 60 * 1000L, pending);
+            }
         } catch (RuntimeException ex) { Log.w("BloomIcon", "Next update will run on app resume", ex); }
+    }
+    private static int bootCount(Context context) {
+        try { return Settings.Global.getInt(context.getContentResolver(), Settings.Global.BOOT_COUNT, -1); }
+        catch (RuntimeException ignored) { return -1; }
     }
     private static void apply(Context context, String selected) {
         PackageManager pm = context.getPackageManager();

@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "76537981122",
+    "project_id": "bloom-bounce-6d3f0",
+    "storage_bucket": "bloom-bounce-6d3f0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:76537981122:android:a56ad6ff899c4cefb6735b",
+        "android_client_info": {
+          "package_name": "com.bloombounce.garden"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "76537981122-s0ka8bbqm9j8c35ls40j234am2fnk006.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bloombounce.garden",
+            "certificate_hash": "ed1a55171a016911676a169c751814fccf5ad0cc"
+          }
+        },
+        {
+          "client_id": "76537981122-cbbsst7u42jkcb2gd3a84real4ihqrvi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCyVsidJ-ezevsU8gSBsfFeDCSKJOXW-40"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "76537981122-cbbsst7u42jkcb2gd3a84real4ihqrvi.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "76537981122-l5nmnl5n81678lbjcomo74i1dhltf96c.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.bloombounce.garden"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -47,6 +47,14 @@ Thumbs.db
 progress-0.json
 progress-1.json
 *.log
+# Recreated from the pinned Firebase packages by CloudSetup.PrepareAndroidLibraries.
+**/Assets/GeneratedLocalRepo/
+**/Assets/GeneratedLocalRepo.meta
+**/ProjectSettings/AndroidResolverDependencies.xml
+**/ProjectSettings/GvhProjectSettings.xml
+# Firebase deployment caches and per-device account bindings are machine local.
+**/.firebase/
+account-id.txt
 .authoring/
 .venv/
 

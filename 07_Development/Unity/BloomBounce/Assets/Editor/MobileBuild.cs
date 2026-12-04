@@ -17,7 +17,7 @@ namespace BloomBounce.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Stop Play mode before preparing or building Bloom Bounce.");
             PlayerSettings.companyName = "Bloom Bounce"; PlayerSettings.productName = "Bloom Bounce";
-            PlayerSettings.bundleVersion = "0.1.8";
+            PlayerSettings.bundleVersion = "0.1.10";
             PlayerSettings.SplashScreen.showUnityLogo = false;
             PlayerSettings.SplashScreen.show = false;
             PlayerSettings.SplashScreen.backgroundColor = new Color(1f, 249f / 255f, 237f / 255f);
@@ -31,7 +31,7 @@ namespace BloomBounce.Editor
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel36;
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-            PlayerSettings.Android.bundleVersionCode = 9;
+            PlayerSettings.Android.bundleVersionCode = 11;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
             PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Android, ManagedStrippingLevel.Low);
@@ -56,6 +56,7 @@ namespace BloomBounce.Editor
         static void Build(BuildTarget target, string output)
         {
             Prepare(); NativeVerification.RunAll(); ExpansionVerification.RunAll(); SocialVerification.RunAll(); ProgressionVerification.RunAll();
+            if (target == BuildTarget.Android) CloudSetup.PrepareAndroidLibraries();
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { Scene }, locationPathName = output, target = target, options = target == BuildTarget.Android ? BuildOptions.None : BuildOptions.Development });
             Directory.CreateDirectory("Logs");
@@ -67,8 +68,16 @@ namespace BloomBounce.Editor
         public static void Android()
         {
             EditorUserBuildSettings.buildAppBundle = false;
+            EditorUserBuildSettings.development = false;
+            EditorUserBuildSettings.allowDebugging = false;
+            EditorUserBuildSettings.connectProfiler = false;
             Build(BuildTarget.Android, "Builds/Android/BloomBounce.apk");
             File.Copy("Builds/Android/BloomBounce.apk", "Builds/Android/BloomBounce-" + PlayerSettings.bundleVersion + ".apk", true);
+        }
+        public static void AndroidAndExit()
+        {
+            try { CloudSetup.Configure(); Android(); EditorApplication.Exit(0); }
+            catch (Exception error) { Debug.LogException(error); EditorApplication.Exit(1); }
         }
         [MenuItem("Bloom Bounce/4. Export iOS Xcode project")]
         public static void IOS()

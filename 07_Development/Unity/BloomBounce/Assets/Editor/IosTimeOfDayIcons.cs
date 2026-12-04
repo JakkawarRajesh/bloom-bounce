@@ -11,7 +11,8 @@ namespace BloomBounce.Editor
         public static void Configure(BuildTarget target, string output)
         {
             if (target != BuildTarget.iOS) return;
-            foreach (string theme in TimeOfDayIcons.Themes)
+            // iOS alternate icons remain an explicit in-app choice; no background inactivity switch.
+            foreach (string theme in new[] { "Morning", "Afternoon", "Night" })
             {
                 string source = "Tools/AppIcon/iOS/Bloom" + theme + ".appiconset";
                 string destination = Path.Combine(output, "Unity-iPhone/Images.xcassets/Bloom" + theme + ".appiconset");

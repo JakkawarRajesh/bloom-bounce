@@ -17,6 +17,7 @@ namespace BloomBounce.Core
     [Serializable] public class SaveData
     {
         public int schema = 1, active;
+        public long cloudSequence;
         public bool reducedMotion, sound = true;
         public int settingsVersion;
         public bool gardenReminders;
@@ -76,6 +77,16 @@ namespace BloomBounce.Core
             foreach (var b in levels)
             {
                 var p = old.FirstOrDefault(v => v != null && v.id == b.id);
+                bool missingHistory = p != null && !migrate && (p.attempt == null ||
+                    (p.firstTry == FirstTry.Open && p.attempt.moves < (p.moves?.Count ?? 0)));
+                if (p != null && (missingHistory || (p.attempt != null && !p.attempt.IsValid) ||
+                    !Enum.IsDefined(typeof(FirstTry), p.firstTry) || p.gardenRating < 0 || p.gardenRating > 100))
+                {
+                    // Exclude damaged history before a revision migration can reset its counters.
+                    p.firstTry = FirstTry.Unavailable;
+                    p.gardenRating = 0;
+                    p.attempt = new PlayMetrics();
+                }
                 var replay = p != null && p.revision == b.revision ? Rules.Replay(b, p.moves) : null;
                 if (replay == null)
                 {
@@ -192,8 +203,9 @@ namespace BloomBounce.Core
         }
         public void CountActiveTime(double seconds)
         {
-            if (!data.masteryEnabled || Current.firstTry != FirstTry.Open || seconds <= 0) return;
-            Current.attempt.seconds += seconds;
+            if (!data.masteryEnabled || Current.firstTry != FirstTry.Open || seconds <= 0 ||
+                double.IsNaN(seconds) || double.IsInfinity(seconds)) return;
+            Current.attempt.seconds = Math.Min(double.MaxValue, Current.attempt.seconds + seconds);
         }
         public string RouteFeedback()
         {

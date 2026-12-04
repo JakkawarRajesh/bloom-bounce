@@ -7,7 +7,8 @@ namespace BloomBounce.Core
     {
         public int moves, hints, undos;
         public double seconds;
-
+        public bool IsValid => moves >= 0 && hints >= 0 && undos >= 0 && undos <= moves &&
+            seconds >= 0 && !double.IsNaN(seconds) && !double.IsInfinity(seconds);
     }
 
     // Points describe a recorded solution under the game's own rubric.
@@ -20,6 +21,8 @@ namespace BloomBounce.Core
 
         public PuzzleMastery(int shortest, PlayMetrics run)
         {
+            if (shortest <= 0) throw new ArgumentOutOfRangeException(nameof(shortest));
+            if (run == null || !run.IsValid) throw new ArgumentException("Invalid first-attempt metrics.", nameof(run));
             // The final route and its revisions are separate parts of the score.
             int finalMoves = Math.Max(shortest, run.moves - run.undos);
             route = 60.0 * shortest / finalMoves;

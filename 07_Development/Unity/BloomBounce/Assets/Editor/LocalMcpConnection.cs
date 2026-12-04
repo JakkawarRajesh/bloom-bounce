@@ -20,7 +20,8 @@ namespace BloomBounce.Editor
 
         static void ConnectOnce()
         {
-            if (Application.isBatchMode || SessionState.GetBool(Attempted, false)) return;
+            if (Application.isBatchMode || SessionState.GetBool(Attempted, false) ||
+                Array.Exists(Environment.GetCommandLineArgs(), arg => arg.StartsWith("BloomBounce.Editor.FeatureAuditVerification."))) return;
             if (EditorApplication.isCompiling || EditorApplication.isUpdating)
             {
                 EditorApplication.delayCall += ConnectOnce;

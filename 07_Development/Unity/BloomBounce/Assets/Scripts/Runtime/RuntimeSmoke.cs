@@ -19,6 +19,7 @@ namespace BloomBounce
         readonly List<string> checks = new List<string>();
         readonly List<string> runtimeErrors = new List<string>();
         bool simulateForeground = true;
+        internal bool KeepForegroundForChecks => simulateForeground;
         bool masteryOnly;
         bool expansionVisualOnly, introOnly, polishOnly, inspectionOnly, honeyOnly;
         static readonly System.Reflection.FieldInfo FocusField = typeof(BloomGame).GetField("appFocused", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
@@ -46,6 +47,8 @@ namespace BloomBounce
             output = arg >= 0 && arg + 1 < args.Length ? args[arg + 1] : Path.Combine(Application.temporaryCachePath, "BloomSmoke");
 #if UNITY_EDITOR
             output = Path.GetFullPath("Logs/RuntimeSmoke");
+            string auditStage = UnityEditor.SessionState.GetString("BloomBounce.AuditStage", "");
+            if (auditStage.Length > 0) output = Path.GetFullPath("Logs/FeatureAuditDecember04/" + auditStage);
 #endif
             Directory.CreateDirectory(output);
 #if UNITY_EDITOR
@@ -67,6 +70,30 @@ namespace BloomBounce
             masteryOnly = args.Contains("--bloom-mastery-only");
             if (masteryOnly) routine = RunMastery();
             if (args.Contains("--bloom-portrait-audit")) routine = RunPortraitAudit();
+#if UNITY_EDITOR
+            if (args.Contains("--bloom-account-ui")) routine = RunAccountUi();
+            if (auditStage.Length > 0)
+            {
+                reportName = "runtime-report.json";
+                masteryOnly = auditStage == "mastery";
+                switch (auditStage)
+                {
+                    case "runtime": routine = Run(); break;
+                    case "mastery": routine = RunMastery(); break;
+                    case "portrait": routine = RunPortraitAudit(); break;
+                    case "typography": routine = RunTypography(false); break;
+                    case "inspection": routine = RunInspection(); break;
+                    case "polish": routine = RunPolish(); break;
+                    case "honey": routine = RunHoney(false); break;
+                    case "mallow": routine = RunMallow(); break;
+                    case "occupied": routine = RunOccupiedBuds(); break;
+                    case "garden-features": routine = RunGardenFeatures(); break;
+                    case "expansion": routine = RunExpansionVisuals(); break;
+                    case "accounts": routine = RunAccountUi(); break;
+                    default: throw new InvalidOperationException("Unknown audit stage " + auditStage);
+                }
+            }
+#endif
             var pending = new Stack<IEnumerator>();pending.Push(routine);
             while (pending.Count>0)
             {
@@ -107,8 +134,11 @@ namespace BloomBounce
                 index = (int)group.GetType().GetMethod("GetTotalCount", flags).Invoke(group, null) - 1;
             }
             var view = UnityEditor.EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView"));
+            view.Show();
+            view.Focus();
             view.GetType().GetProperty("selectedSizeIndex", flags).SetValue(view, index);
             view.Repaint();
+            UnityEditor.EditorApplication.QueuePlayerLoopUpdate();
 #else
             Screen.SetResolution(width, height, false);
 #endif
@@ -204,7 +234,7 @@ namespace BloomBounce
                     {
                         bool occupied = game.Campaign.State.pets.Any(p => game.Campaign.State.Active(p) && Point.Same(p, bud));
                         var badge = game.Root.Q<Button>("bud-" + bud.id).Q<Label>(className: "echo-count");
-                        Require(occupied ? badge == null : badge != null && badge.text == "2/2", "Echo counter is readable and never overlays a friend.");
+                        Require(occupied ? badge == null : badge != null && badge.text == "0/2", "Rose starts with zero completed opening steps and never overlays a friend.");
                     }
                     yield return Capture("expansion-final-" + (index + 1) + "-" + size.x);
                 }

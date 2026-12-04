@@ -11,11 +11,18 @@ namespace BloomBounce
 {
     public sealed partial class RuntimeSmoke
     {
-        void PointerDown(VisualElement target, int id = 0)
+        // Use touch IDs for mobile gesture fixtures. Editor mouse hover/movement (ID 0)
+        // must not masquerade as a player's finger during a synthetic long press.
+        static void TouchPointer<T>(T e, int id = 1) where T : PointerEventBase<T>, new()
+        {
+            typeof(T).GetProperty("pointerId").SetValue(e, id);
+            typeof(T).GetProperty("pointerType").SetValue(e, "touch");
+        }
+        void PointerDown(VisualElement target, int id = 1)
         {
             using (var e = PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, button = 0, mousePosition = target.worldBound.center }))
             {
-                if (id != 0) typeof(PointerDownEvent).GetProperty("pointerId").SetValue(e,id);
+                TouchPointer(e, id);
                 e.target = target.panel.Pick(target.worldBound.center) ?? target; target.SendEvent(e);
             }
         }
@@ -23,18 +30,18 @@ namespace BloomBounce
         {
             var board = game.Root.Q("garden");
             using (var e = PointerUpEvent.GetPooled(new Event { type = EventType.MouseUp, button = 0, mousePosition = at }))
-            { e.target = board; board.SendEvent(e); }
+            { TouchPointer(e); e.target = board; board.SendEvent(e); }
         }
         void DragPointer(Vector2 at)
         {
             var board = game.Root.Q("garden");
             using (var e = PointerMoveEvent.GetPooled(new Event { type = EventType.MouseDrag, button = 0, mousePosition = at }))
-            { e.target = board; board.SendEvent(e); }
+            { TouchPointer(e); e.target = board; board.SendEvent(e); }
         }
         void CancelPointer()
         {
             var board = game.Root.Q("garden");
-            using (var e = PointerCancelEvent.GetPooled()) { e.target = board; board.SendEvent(e); }
+            using (var e = PointerCancelEvent.GetPooled()) { TouchPointer(e); e.target = board; board.SendEvent(e); }
         }
         void CheckExplanation()
         {
@@ -93,6 +100,7 @@ namespace BloomBounce
                     string before=Rules.Key(game.Campaign.State);
                     Vector2 away=target.worldBound.center+new Vector2(40,35);
                     PointerDown(target);yield return new WaitForSecondsRealtime(.58f);CheckExplanation();
+                    game.LayoutWithinSafeArea(Screen.safeArea);yield return null;CheckExplanation();
                     DragPointer(away);yield return null;CheckExplanation();PointerUp(away);yield return null;yield return null;
                     CheckExplanation();Require(Rules.Key(game.Campaign.State)==before,"Drifting after a shown hold keeps the explanation and cannot spend a move.");
                     PointerDown(target);PointerUp(target.worldBound.center);yield return null;
