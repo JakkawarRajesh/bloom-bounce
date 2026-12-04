@@ -2,7 +2,7 @@
 
 **Current source: 0.1.10 / Android code 11, 4 December 2026.** Start with the [repository handoff](../../../README.md) for architecture, folder structure, invariants and change workflows. This file covers Unity operations; dated sections near the end are historical records.
 
-The current source includes Google/Facebook/guest choices after the intro, optional account cloud saves and player-ID challenges, screen-awake handling, all 24 gardens, earned character cards, first-attempt Garden IQ, readable hold explanations and Android's morning/afternoon/night/sad-away icons. The 0.1.10 APK build is now authorized; its verified result will be recorded here after completion.
+The current source includes Google/Facebook/guest choices after the intro, optional account cloud saves and player-ID challenges, screen-awake handling, all 24 gardens, earned character cards, first-attempt Garden IQ, readable hold explanations and Android's morning/afternoon/night/sad-away icons. APK **0.1.10/code 11** is built and package-verified: **35,470,498 bytes**, with the same signer as 0.1.9. Download the local Builds/Android/BloomBounce-0.1.10.apk (or identical BloomBounce.apk). See the [build record, checksum and phone checklist](BUILD_0.1.10.md).
 
 All 24 core levels, ten runtime suites / 52 check groups, six backend security tests, Firebase SDK integration and Android C#/Java/resources passed the 4 December audit. See the [audit and scoring rubric](FEATURE_AUDIT_2026-12-04.md) and [authentication launch checklist](../../Backend/AUTHENTICATION_LAUNCH.md). Native provider authorization, launcher delivery and notifications still need a phone. Facebook remains limited to eligible app-role testers; iOS native providers and device validation are unfinished.
 

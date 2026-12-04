@@ -21,7 +21,7 @@ The Android bridge compiled successfully with the game's cached Gradle project u
 
 The native provider adapters currently target **Android**. iOS provider SDK integration/device validation remains outstanding. Existing email/password service methods and the enabled backend provider remain for compatibility with earlier builds and legacy-account checks; the new game UI does not offer email login. A legacy password-only account can link an authorized provider while still signed in before using provider-based deletion. Do not remove old backend accounts to migrate them.
 
-The 0.1.10 APK build was authorized on 4 December and is pending package verification. The previous APK 0.1.9 contains the older email/Facebook entry screen.
+APK **0.1.10/code 11** was built and package-verified on 4 December; it includes the new provider-only entry. See the [build record and phone checks](../Unity/BloomBounce/BUILD_0.1.10.md). The previous APK 0.1.9 contains the older email/Facebook entry screen.
 
 ## Current service state
 

@@ -42,4 +42,4 @@ This Windows Editor has no iOS Build Support or Xcode, so native iOS compilation
 
 References: [Android activity aliases](https://developer.android.com/guide/topics/manifest/activity-alias-element), [inexact alarms](https://developer.android.com/develop/background-work/services/alarms), [Apple alternate icons](https://developer.apple.com/documentation/xcode/configuring-your-app-to-use-alternate-app-icons).
 
-The original three scenes were packaged in Android 0.1.5. The 4 December inactivity, scheduling and round-icon fixes are source-only until another APK is approved. Device launcher behavior still needs phone testing.
+The original three scenes were packaged in Android 0.1.5. The 4 December inactivity, scheduling and round-icon fixes are included in the verified [0.1.10 APK](../../BUILD_0.1.10.md). Device launcher behavior still needs phone testing.

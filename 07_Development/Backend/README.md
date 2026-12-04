@@ -2,7 +2,7 @@
 
 **Current source: 0.1.10, 4 December 2026.** After the intro, players choose Google, Facebook or guest; no email/password fields appear. Returning authenticated owners skip the chooser. Guest progress remains local until the player explicitly imports it into an account. Older email service methods remain for backward compatibility.
 
-The 0.1.10 APK build is authorized and pending verification. The previous 0.1.9 APK uses the older email/Facebook entry. Native Google/Facebook pickers and live two-device restoration still need phone testing; emulator success is not real-provider certification.
+APK **0.1.10** is built and package-verified; see the [build record](../Unity/BloomBounce/BUILD_0.1.10.md). The previous 0.1.9 APK uses the older email/Facebook entry. Native Google/Facebook pickers and live two-device restoration still need phone testing; emulator success is not real-provider certification.
 
 All six security tests and the actual Firebase Unity SDK integration passed against loopback emulators on 4 December. The provider UI passed at four phone sizes, including Google fixture exchange, cancellation, explicit import, returning identity, inbox and provider deletion. See the [full audit](../Unity/BloomBounce/FEATURE_AUDIT_2026-12-04.md).
 

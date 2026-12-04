@@ -1,6 +1,6 @@
 # Feature audit — 4 December 2026
 
-Scope: verify Garden IQ, repair time-based Android icons, add sad Pip after two days away, and check the current feature set. No APK is produced by this audit.
+Scope: verify Garden IQ, repair time-based Android icons, add sad Pip after two days away, and check the current feature set. No APK was produced during this audit. The owner subsequently approved packaging: see the separate [verified 0.1.10 build record](BUILD_0.1.10.md).
 
 ## Changes
 
@@ -56,6 +56,6 @@ Gradle's native Java compilation and Android resource/manifest processing passed
 - First install defaults to Morning. An upgrade without a timestamp starts a new inactivity interval instead of guessing past activity.
 - iOS retains three explicit icon choices; Android's automatic background switching does not apply. Windows cannot validate Xcode/iOS binaries.
 - Native Google/Facebook login, real notification delivery, launcher switching, hardware audio/haptics and native cutouts need phone acceptance testing. Meta remains unpublished, restricting Facebook to app-role testers.
-- The existing APK is unchanged; these fixes require a newly approved build to reach the phone.
+- At audit completion the existing APK was unchanged. These fixes were subsequently packaged in the approved 0.1.10 build; physical-phone acceptance remains pending.
 
 References: [Android alarm timing](https://developer.android.com/develop/background-work/services/alarms), [launcher notes](Tools/AppIcon/README.md), [authentication launch checklist](../../Backend/AUTHENTICATION_LAUNCH.md).

@@ -17,7 +17,7 @@ This README describes the **current source as of 4 December 2026**. Read it befo
 | Item | Current state |
 | --- | --- |
 | Source version | **0.1.10**, Android version code **11** |
-| Android build | Requested on 4 December; build result will be recorded below when verified |
+| Android build | **0.1.10 verified on 4 December**, 35,470,498 bytes; [build record and checksum](07_Development/Unity/BloomBounce/BUILD_0.1.10.md) |
 | Previous verified APK | 0.1.9 / code 10, retained locally for comparison |
 | Game | 24 gardens; deterministic rules, offline guest play and persistent progression |
 | Accounts | Google, Facebook or guest after the intro; no email/password entry fields |
